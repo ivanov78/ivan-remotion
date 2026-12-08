@@ -10,7 +10,7 @@ import {
   useCurrentFrame,
 } from "remotion";
 import { useProgress } from "./anim";
-import { END_MS, Scene, SCENES, Word } from "./scenes";
+import { AUDIO, END_MS, PENUTUP, Scene, SCENES, Word } from "./scenes";
 import { Band, Mark } from "./shapes";
 import { C, dmSans, lora, msToFrame } from "./theme";
 
@@ -221,7 +221,7 @@ const EndCard: React.FC = () => {
             color: C.marker,
           }}
         >
-          JAGA RAHASIA
+          {PENUTUP.judul}
         </FadeUp>
         <FadeUp
           at={END_MS + 300}
@@ -233,48 +233,51 @@ const EndCard: React.FC = () => {
             color: C.cream,
           }}
         >
-          Jadilah orang yang sama, di depan maupun di belakang.
+          {PENUTUP.pesan}
         </FadeUp>
-        <FadeUp
-          at={END_MS + 900}
-          style={{
-            marginTop: 40,
-            borderTop: `4px solid ${C.yellow}`,
-            paddingTop: 60,
-            fontFamily: dmSans,
-            fontWeight: 700,
-            fontSize: 30,
-            letterSpacing: 5,
-            color: "#CFE3D7",
-          }}
-        >
-          SABDA HARI INI
-        </FadeUp>
-        <FadeUp
-          at={END_MS + 1100}
-          style={{
-            fontFamily: lora,
-            fontStyle: "italic",
-            fontWeight: 700,
-            fontSize: 84,
-            lineHeight: 1.18,
-            color: C.white,
-          }}
-        >
-          &ldquo;Siapa mengumpat, membuka rahasia, tetapi siapa yang setia,
-          menutupi perkara.&rdquo;
-        </FadeUp>
-        <FadeUp
-          at={END_MS + 1400}
-          style={{
-            fontFamily: dmSans,
-            fontWeight: 700,
-            fontSize: 44,
-            color: C.marker,
-          }}
-        >
-          Amsal 11:13
-        </FadeUp>
+        {PENUTUP.ayat ? (
+          <>
+            <FadeUp
+              at={END_MS + 900}
+              style={{
+                marginTop: 40,
+                borderTop: `4px solid ${C.yellow}`,
+                paddingTop: 60,
+                fontFamily: dmSans,
+                fontWeight: 700,
+                fontSize: 30,
+                letterSpacing: 5,
+                color: "#CFE3D7",
+              }}
+            >
+              SABDA HARI INI
+            </FadeUp>
+            <FadeUp
+              at={END_MS + 1100}
+              style={{
+                fontFamily: lora,
+                fontStyle: "italic",
+                fontWeight: 700,
+                fontSize: 84,
+                lineHeight: 1.18,
+                color: C.white,
+              }}
+            >
+              &ldquo;{PENUTUP.ayat}&rdquo;
+            </FadeUp>
+            <FadeUp
+              at={END_MS + 1400}
+              style={{
+                fontFamily: dmSans,
+                fontWeight: 700,
+                fontSize: 44,
+                color: C.marker,
+              }}
+            >
+              {PENUTUP.rujukan}
+            </FadeUp>
+          </>
+        ) : null}
         <FadeUp
           at={END_MS + 2000}
           style={{
@@ -329,7 +332,7 @@ export const Renungan: React.FC<{ kartun: boolean }> = ({ kartun }) => {
   ];
   return (
     <AbsoluteFill style={{ background: C.cream }}>
-      <Audio src={staticFile("jaga-rahasia.mp4")} />
+      {AUDIO ? <Audio src={staticFile(AUDIO)} /> : null}
 
       <div style={{ position: "absolute", top: 0 }}>
         <Band id="pita-atas" width={1080} height={22} />

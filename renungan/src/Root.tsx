@@ -1,12 +1,12 @@
 import { Composition } from "remotion";
 import { Renungan } from "./Renungan";
-import { CarouselSlide, RenunganCarousel } from "./RenunganCarousel";
-import { SCENES, TOTAL_MS } from "./scenes";
+import { TOTAL_MS } from "./scenes";
 import { FPS, msToFrame } from "./theme";
 
+// RenunganKartun memakai public/kartun/01.png dan seterusnya bila ada.
 const versi = [
-  { id: "JagaRahasia", kartun: false },
-  { id: "JagaRahasiaKartun", kartun: true },
+  { id: "Renungan", kartun: false },
+  { id: "RenunganKartun", kartun: true },
 ];
 
 export const RemotionRoot: React.FC = () => {
@@ -24,22 +24,6 @@ export const RemotionRoot: React.FC = () => {
           height={1920}
         />
       ))}
-      <Composition
-        id="JagaRahasiaCarousel"
-        component={RenunganCarousel}
-        durationInFrames={msToFrame(TOTAL_MS)}
-        fps={FPS}
-        width={1080}
-        height={1920}
-      />
-      <Composition
-        id="JagaRahasiaSlide"
-        component={CarouselSlide}
-        durationInFrames={SCENES.length + 1}
-        fps={1}
-        width={1080}
-        height={1350}
-      />
     </>
   );
 };

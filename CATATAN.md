@@ -31,3 +31,8 @@
 
 - Diubah: memeriksa 15 gambar di dalam video, merender ulang `renungan/out/jaga-rahasia-kartun.mp4`.
 - Belum selesai: menunggu pengguna menonton.
+
+## 2026-12-08, Claude Code (bersih-bersih)
+
+- Diubah: atas permintaan pengguna, hasil proyek Jaga Rahasia dihapus (video, gambar, carousel). `renungan/` kini templat kosong. Proyek lama masih bisa dipulihkan dari riwayat Git.
+- Belum selesai: menunggu rekaman untuk proyek baru.
