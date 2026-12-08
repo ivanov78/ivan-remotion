@@ -29,7 +29,9 @@
     "dev": "remotion studio",
     "build": "remotion bundle",
     "upgrade": "remotion upgrade",
-    "lint": "eslint src && tsc"
+    "lint": "eslint src && tsc",
+    "render:carousel": "remotion render JagaRahasiaCarousel out/jaga-rahasia-carousel.mp4 --concurrency=2",
+    "render:slide": "remotion render JagaRahasiaSlide out/carousel --sequence --image-format=png --concurrency=2"
   },
   "allowScripts": {
     "esbuild": false
