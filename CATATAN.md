@@ -51,3 +51,8 @@
 
 - Diubah: tata letak `renungan/src/Renungan.tsx` dirapikan agar teks tidak tertutup tombol TikTok, Reels, dan Shorts (konstanta `AMAN` di `theme.ts`). Gambar diperkecil dan dinaikkan, label menjadi 30 px. Lint lolos; diuji dengan gambar diam.
 - Belum selesai: belum dicoba di aplikasi media sosial; ayat yang jauh lebih panjang dari sekitar 100 huruf perlu diperiksa lagi.
+
+## 2026-12-08, Claude Code (hapus percobaan)
+
+- Diubah: atas permintaan pengguna, folder `coba-hyperframes/` dihapus. Tetap memakai Remotion.
+- Belum selesai: menunggu rekaman untuk proyek baru.
