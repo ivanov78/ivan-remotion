@@ -17,7 +17,7 @@ import {
 import { useProgress } from "./anim";
 import { AUDIO, END_MS, PENUTUP, Scene, SCENES, Word } from "./scenes";
 import { Band, Mark } from "./shapes";
-import { C, dmSans, lora, msToFrame } from "./theme";
+import { AMAN, C, dmSans, lora, msToFrame } from "./theme";
 
 const clamp = {
   extrapolateLeft: "clamp",
@@ -27,8 +27,17 @@ const out = { ...clamp, easing: Easing.out(Easing.cubic) };
 
 const textSize = (words: Word[]) => {
   const n = words.map((w) => w[0]).join(" ").length;
-  return n < 36 ? 96 : n < 60 ? 84 : n < 80 ? 74 : n < 100 ? 66 : 60;
+  return n < 36 ? 84 : n < 60 ? 72 : n < 80 ? 64 : n < 100 ? 58 : 52;
 };
+
+/** Judul mengecil bila ada kata panjang, supaya tidak keluar area aman. */
+const titleSize = (words: Word[]) => {
+  const terpanjang = Math.max(...words.map((w) => w[0].length));
+  return Math.min(136, Math.floor(AMAN.width / (terpanjang * 0.62)));
+};
+
+const verseSize = (ayat: string) =>
+  ayat.length < 60 ? 64 : ayat.length < 110 ? 54 : 46;
 
 /** Satu kata: naik dan menajam tepat saat diucapkan. */
 const SpokenWord: React.FC<{ word: Word }> = ({ word: [text, ms, key] }) => {
@@ -88,10 +97,10 @@ const Kartun: React.FC<{
       src={src}
       style={{
         position: "absolute",
-        left: 130,
-        top: 270,
-        width: 820,
-        height: 820,
+        left: 250,
+        top: 250,
+        width: 580,
+        height: 580,
         objectFit: "contain",
         scale: String((0.9 + 0.1 * pop) * drift),
         translate: `0px ${float}px`,
@@ -167,12 +176,13 @@ const SceneView: React.FC<{
       ) : (
         <svg
           viewBox="0 0 900 780"
-          width={900}
-          height={780}
+          width={630}
+          height={546}
           style={{
             position: "absolute",
-            left: 90,
-            top: 280,
+            // Adegan judul sejajar dengan tengah judulnya.
+            left: scene.title ? AMAN.left + AMAN.width / 2 - 315 : 225,
+            top: 260,
             overflow: "visible",
             fontFamily: lora,
             scale: String(drift),
@@ -182,43 +192,51 @@ const SceneView: React.FC<{
           {scene.art}
         </svg>
       )}
-      {scene.label ? (
-        <div
-          style={{
-            position: "absolute",
-            left: 90,
-            top: 1115,
-            fontFamily: dmSans,
-            fontWeight: 700,
-            fontSize: 27,
-            letterSpacing: 4,
-            textTransform: "uppercase",
-            background: C.ink,
-            color: C.cream,
-            borderRadius: 40,
-            padding: "10px 26px",
-          }}
-        >
-          {scene.label}
-        </div>
-      ) : null}
       <div
         style={{
           position: "absolute",
-          left: 90,
-          top: scene.title ? 1180 : 1205,
-          width: 900,
-          fontFamily: lora,
-          fontWeight: scene.title ? 700 : 500,
-          fontSize: scene.title ? 150 : textSize(scene.words),
-          lineHeight: scene.title ? 1.05 : 1.18,
-          textAlign: scene.title ? "center" : "left",
-          color: C.ink,
+          left: AMAN.left,
+          width: AMAN.width,
+          bottom: 1920 - AMAN.bottom,
+          display: "flex",
+          flexDirection: "column",
+          gap: 30,
         }}
       >
-        {scene.words.map((word, i) => (
-          <SpokenWord key={i} word={word} />
-        ))}
+        {scene.label ? (
+          <div
+            style={{
+              alignSelf: "flex-start",
+              fontFamily: dmSans,
+              fontWeight: 700,
+              fontSize: 30,
+              letterSpacing: 4,
+              textTransform: "uppercase",
+              background: C.ink,
+              color: C.cream,
+              borderRadius: 40,
+              padding: "10px 26px",
+            }}
+          >
+            {scene.label}
+          </div>
+        ) : null}
+        <div
+          style={{
+            fontFamily: lora,
+            fontWeight: scene.title ? 700 : 500,
+            fontSize: scene.title
+              ? titleSize(scene.words)
+              : textSize(scene.words),
+            lineHeight: scene.title ? 1.05 : 1.18,
+            textAlign: scene.title ? "center" : "left",
+            color: C.ink,
+          }}
+        >
+          {scene.words.map((word, i) => (
+            <SpokenWord key={i} word={word} />
+          ))}
+        </div>
       </div>
     </AbsoluteFill>
   );
@@ -245,12 +263,12 @@ const EndCard: React.FC = () => {
       <div
         style={{
           position: "absolute",
-          left: 96,
-          width: 888,
-          top: 250,
+          left: AMAN.left,
+          width: AMAN.width,
+          top: AMAN.top,
           display: "flex",
           flexDirection: "column",
-          gap: 40,
+          gap: 22,
         }}
       >
         <FadeUp
@@ -270,7 +288,7 @@ const EndCard: React.FC = () => {
           style={{
             fontFamily: lora,
             fontWeight: 500,
-            fontSize: 54,
+            fontSize: 46,
             lineHeight: 1.3,
             color: C.cream,
           }}
@@ -282,9 +300,9 @@ const EndCard: React.FC = () => {
             <FadeUp
               at={END_MS + 900}
               style={{
-                marginTop: 40,
+                marginTop: 20,
                 borderTop: `4px solid ${C.yellow}`,
-                paddingTop: 60,
+                paddingTop: 36,
                 fontFamily: dmSans,
                 fontWeight: 700,
                 fontSize: 30,
@@ -300,7 +318,7 @@ const EndCard: React.FC = () => {
                 fontFamily: lora,
                 fontStyle: "italic",
                 fontWeight: 700,
-                fontSize: 84,
+                fontSize: verseSize(PENUTUP.ayat),
                 lineHeight: 1.18,
                 color: C.white,
               }}
@@ -312,7 +330,7 @@ const EndCard: React.FC = () => {
               style={{
                 fontFamily: dmSans,
                 fontWeight: 700,
-                fontSize: 44,
+                fontSize: 40,
                 color: C.marker,
               }}
             >
@@ -323,21 +341,21 @@ const EndCard: React.FC = () => {
         <FadeUp
           at={END_MS + 2000}
           style={{
-            marginTop: 50,
+            marginTop: 10,
             display: "flex",
             alignItems: "center",
-            gap: 30,
+            gap: 24,
             background: C.cream,
             borderRadius: 34,
-            padding: "30px 36px",
+            padding: "26px 28px",
           }}
         >
-          <Mark size={120} />
+          <Mark size={90} />
           <span
             style={{
               fontFamily: lora,
               fontWeight: 700,
-              fontSize: 46,
+              fontSize: 38,
               color: C.ink,
             }}
           >

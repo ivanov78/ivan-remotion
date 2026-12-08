@@ -25,5 +25,11 @@ export const C = {
   white: "#FFFDF8",
 };
 
+/**
+ * Area teks yang tidak tertutup tombol TikTok, Reels, dan Shorts:
+ * x 120 sampai 780, y 288 sampai 1248 (kanvas 1080 x 1920).
+ */
+export const AMAN = { left: 120, width: 660, top: 290, bottom: 1248 };
+
 export const FPS = 30;
 export const msToFrame = (ms: number) => Math.round((ms * FPS) / 1000);

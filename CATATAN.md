@@ -41,3 +41,13 @@
 
 - Diubah: memasang `@remotion/transitions` dan `roughjs` di templat, dengan tiga adegan contoh di `scenes.tsx`.
 - Belum selesai: menunggu rekaman untuk proyek baru.
+
+## 2026-12-08, Claude Code (coba HyperFrames)
+
+- Diubah: membuat `coba-hyperframes/` (salinan tiga adegan contoh dengan HyperFrames 0.10.23, FFmpeg lokal) dan merender `hasil-hyperframes.mp4` serta `hasil-remotion.mp4`. `renungan/` tidak diubah.
+- Belum selesai: menunggu pengguna menonton dan memutuskan; folder percobaan boleh dihapus.
+
+## 2026-12-08, Claude Code (area aman teks)
+
+- Diubah: tata letak `renungan/src/Renungan.tsx` dirapikan agar teks tidak tertutup tombol TikTok, Reels, dan Shorts (konstanta `AMAN` di `theme.ts`). Gambar diperkecil dan dinaikkan, label menjadi 30 px. Lint lolos; diuji dengan gambar diam.
+- Belum selesai: belum dicoba di aplikasi media sosial; ayat yang jauh lebih panjang dari sekitar 100 huruf perlu diperiksa lagi.
