@@ -36,3 +36,8 @@
 
 - Diubah: atas permintaan pengguna, hasil proyek Jaga Rahasia dihapus (video, gambar, carousel). `renungan/` kini templat kosong. Proyek lama masih bisa dipulihkan dari riwayat Git.
 - Belum selesai: menunggu rekaman untuk proyek baru.
+
+## 2026-12-08, Claude Code (transisi dan Rough.js)
+
+- Diubah: memasang `@remotion/transitions` dan `roughjs` di templat, dengan tiga adegan contoh di `scenes.tsx`.
+- Belum selesai: menunggu rekaman untuk proyek baru.

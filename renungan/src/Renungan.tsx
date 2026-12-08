@@ -1,4 +1,8 @@
 import { Audio } from "@remotion/media";
+import { linearTiming, TransitionSeries } from "@remotion/transitions";
+import { fade } from "@remotion/transitions/fade";
+import { slide } from "@remotion/transitions/slide";
+import { wipe } from "@remotion/transitions/wipe";
 import React from "react";
 import {
   AbsoluteFill,
@@ -6,6 +10,7 @@ import {
   getStaticFiles,
   Img,
   interpolate,
+  Sequence,
   staticFile,
   useCurrentFrame,
 } from "remotion";
@@ -95,6 +100,54 @@ const Kartun: React.FC<{
   );
 };
 
+/** Lama peralihan antaradegan (bingkai). */
+const TRANSISI = 10;
+
+const peralihan = {
+  pudar: () => fade(),
+  geser: () => slide({ direction: "from-right" }),
+  usap: () => wipe({ direction: "from-left" }),
+};
+
+/**
+ * Adegan i mulai tepat pada scene.start dan menimpa adegan sebelumnya selama
+ * TRANSISI bingkai. <Sequence from={-from}> menjaga hitungan waktu tetap
+ * mengikuti audio.
+ */
+const Adegan: React.FC<{ kartun: boolean }> = ({ kartun }) => (
+  <TransitionSeries>
+    {SCENES.map((scene, i) => {
+      const end = SCENES[i + 1]?.start ?? END_MS;
+      const from = msToFrame(scene.start);
+      const tambahan = i < SCENES.length - 1 ? TRANSISI : 0;
+      const jenis = peralihan[scene.transisi ?? "pudar"]() as ReturnType<
+        typeof fade
+      >;
+      return (
+        <React.Fragment key={scene.start}>
+          {i > 0 ? (
+            <TransitionSeries.Transition
+              presentation={jenis}
+              timing={linearTiming({ durationInFrames: TRANSISI })}
+            />
+          ) : null}
+          <TransitionSeries.Sequence
+            durationInFrames={msToFrame(end) - from + tambahan}
+          >
+            <Sequence from={-from} layout="none">
+              <SceneView
+                scene={scene}
+                end={end}
+                kartun={kartun ? cariKartun(i + 1) : null}
+              />
+            </Sequence>
+          </TransitionSeries.Sequence>
+        </React.Fragment>
+      );
+    })}
+  </TransitionSeries>
+);
+
 const SceneView: React.FC<{
   scene: Scene;
   end: number;
@@ -103,23 +156,12 @@ const SceneView: React.FC<{
   const frame = useCurrentFrame();
   const from = msToFrame(scene.start);
   const to = msToFrame(end);
-  const tail = 8;
-  if (frame < from || frame >= to + tail) return null;
-
-  const enter =
-    from === 0 ? 1 : interpolate(frame, [from, from + 9], [0, 1], out);
-  const leave = interpolate(frame, [to, to + tail], [0, 1], out);
   // Gambar terus bergerak halus supaya tidak terasa diam.
-  const drift = interpolate(frame, [from, to + tail], [1, 1.045], clamp);
+  const drift = interpolate(frame, [from, to + TRANSISI], [1, 1.045], clamp);
   const float = Math.sin(frame / 22) * 6;
 
   return (
-    <AbsoluteFill
-      style={{
-        opacity: 1 - leave,
-        translate: `0px ${(1 - enter) * 30 - leave * 40}px`,
-      }}
-    >
+    <AbsoluteFill style={{ background: C.cream }}>
       {kartun ? (
         <Kartun src={kartun} at={scene.start} drift={drift} float={float} />
       ) : (
@@ -334,21 +376,14 @@ export const Renungan: React.FC<{ kartun: boolean }> = ({ kartun }) => {
     <AbsoluteFill style={{ background: C.cream }}>
       {AUDIO ? <Audio src={staticFile(AUDIO)} /> : null}
 
+      <Adegan kartun={kartun} />
+
       <div style={{ position: "absolute", top: 0 }}>
         <Band id="pita-atas" width={1080} height={22} />
       </div>
       <div style={{ position: "absolute", top: 80, left: 90 }}>
         <Mark size={64} />
       </div>
-
-      {SCENES.map((scene, i) => (
-        <SceneView
-          key={scene.start}
-          scene={scene}
-          end={SCENES[i + 1]?.start ?? END_MS}
-          kartun={kartun ? cariKartun(i + 1) : null}
-        />
-      ))}
 
       <EndCard />
 

@@ -8,6 +8,7 @@ Berlaku untuk Claude Code, Codex, dan Antigravity di proyek ini.
 - Sistem: Windows 11, terminal PowerShell, Node.js.
 - Proyek ada di `renungan/`. Pratinjau: `npm run dev`. Periksa kode: `npm run lint`.
 - Teks, waktu, dan gambar tiap adegan ada di `renungan/src/scenes.tsx`.
+- Peralihan adegan: `transisi` (`pudar`, `geser`, `usap`). Gambar goresan tangan: `renungan/src/rough.tsx` (Rough.js).
 - Transkrip per kata: `node transkrip.mjs public/nama-video.mp4`.
 - Gaya songke: latar krem, huruf Lora dan DM Sans, tanpa nomor halaman. Nama Romo hanya di kartu penutup. Hijau khusus Sabda dan kartu penutup. Jangan menambah teks identitas atau ayat tanpa persetujuan.
 
