@@ -20,3 +20,14 @@
 
 - Diubah: komposisi `JagaRahasiaKartun` memakai `public/kartun/NN.png` bila ada; video `renungan/out/jaga-rahasia-kartun.mp4`. Arahan lanjutan ditulis di `TUGAS-CODEX.md`.
 - Belum selesai: Codex membuat 04 sampai 15, lalu video dirender ulang.
+
+## 2026-12-08, Codex (ilustrasi lanjutan)
+
+- Diubah: membuat 04.png hingga 15.png dengan ImageGen berdasarkan gaya dan tokoh 01-03 yang disetujui. Adegan satu atau dua orang menggunakan komposisi setengah badan. Gambar 08 diberi ruang transparan tambahan di tepi, dan piksel hampir transparan di batas kanvas beberapa gambar baru dibersihkan.
+- Diperiksa: semua 15 file di `renungan/public/kartun/` adalah PNG persegi dengan kanal alfa dan tepi transparan. Ukuran 1254 x 1254, kecuali 08.png berukuran 1318 x 1318.
+- Belum selesai: video versi kartun belum dirender ulang dengan set gambar lengkap.
+
+## 2026-12-08, Claude Code (kartun lengkap)
+
+- Diubah: memeriksa 15 gambar di dalam video, merender ulang `renungan/out/jaga-rahasia-kartun.mp4`.
+- Belum selesai: menunggu pengguna menonton.
