@@ -4,3 +4,5 @@ build/
 out/
 .env
 *.log
+*.mp4
+whisper.cpp/

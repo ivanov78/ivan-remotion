@@ -6,7 +6,10 @@ Berlaku untuk Claude Code, Codex, dan Antigravity di proyek ini.
 
 - Membuat video dengan Remotion (React).
 - Sistem: Windows 11, terminal PowerShell, Node.js.
-- Folder ini belum berisi proyek Remotion. Perbarui bagian ini setelah proyek dibuat.
+- Proyek ada di `renungan/`. Pratinjau: `npm run dev`. Periksa kode: `npm run lint`.
+- Teks, waktu, dan gambar tiap adegan ada di `renungan/src/scenes.tsx`.
+- Transkrip per kata: `node transkrip.mjs public/nama-video.mp4`.
+- Gaya songke: latar krem, huruf Lora dan DM Sans, tanpa nomor halaman. Nama Romo hanya di kartu penutup. Hijau khusus Sabda dan kartu penutup. Jangan menambah teks identitas atau ayat tanpa persetujuan.
 
 ## Cara berkomunikasi
 

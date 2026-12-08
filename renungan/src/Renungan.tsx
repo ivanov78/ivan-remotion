@@ -1,0 +1,252 @@
+import { Audio } from "@remotion/media";
+import React from "react";
+import {
+  AbsoluteFill,
+  Easing,
+  interpolate,
+  staticFile,
+  useCurrentFrame,
+} from "remotion";
+import { useProgress } from "./anim";
+import { END_MS, Scene, SCENES, Word } from "./scenes";
+import { Band, Mark } from "./shapes";
+import { C, dmSans, lora, msToFrame } from "./theme";
+
+const clamp = {
+  extrapolateLeft: "clamp",
+  extrapolateRight: "clamp",
+} as const;
+const out = { ...clamp, easing: Easing.out(Easing.cubic) };
+
+const textSize = (words: Word[]) => {
+  const n = words.map((w) => w[0]).join(" ").length;
+  return n < 36 ? 96 : n < 60 ? 84 : n < 80 ? 74 : n < 100 ? 66 : 60;
+};
+
+/** Satu kata: naik dan menajam tepat saat diucapkan. */
+const SpokenWord: React.FC<{ word: Word }> = ({ word: [text, ms, key] }) => {
+  const frame = useCurrentFrame();
+  const at = msToFrame(ms);
+  const p = interpolate(frame, [at - 2, at + 8], [0, 1], out);
+  const bar = interpolate(frame, [at + 5, at + 17], [0, 1], out);
+  return (
+    <span
+      style={{
+        display: "inline-block",
+        position: "relative",
+        marginRight: "0.24em",
+        opacity: p,
+        translate: `0px ${(1 - p) * 34}px`,
+        filter: p < 0.98 ? `blur(${(1 - p) * 7}px)` : undefined,
+        ...(key ? { color: C.red, fontStyle: "italic", fontWeight: 700 } : {}),
+      }}
+    >
+      {key ? (
+        <span
+          style={{
+            position: "absolute",
+            left: -5,
+            right: -5,
+            bottom: "0.08em",
+            height: "0.36em",
+            borderRadius: 6,
+            background: C.marker,
+            transformOrigin: "left center",
+            transform: `scaleX(${bar})`,
+          }}
+        />
+      ) : null}
+      <span style={{ position: "relative" }}>{text}</span>
+    </span>
+  );
+};
+
+const SceneView: React.FC<{ scene: Scene; end: number }> = ({ scene, end }) => {
+  const frame = useCurrentFrame();
+  const from = msToFrame(scene.start);
+  const to = msToFrame(end);
+  const tail = 8;
+  if (frame < from || frame >= to + tail) return null;
+
+  const enter = from === 0 ? 1 : interpolate(frame, [from, from + 9], [0, 1], out);
+  const leave = interpolate(frame, [to, to + tail], [0, 1], out);
+  // Gambar terus bergerak halus supaya tidak terasa diam.
+  const drift = interpolate(frame, [from, to + tail], [1, 1.045], clamp);
+  const float = Math.sin(frame / 22) * 6;
+
+  return (
+    <AbsoluteFill
+      style={{ opacity: 1 - leave, translate: `0px ${(1 - enter) * 30 - leave * 40}px` }}
+    >
+      <svg
+        viewBox="0 0 900 780"
+        width={900}
+        height={780}
+        style={{
+          position: "absolute",
+          left: 90,
+          top: 280,
+          overflow: "visible",
+          fontFamily: lora,
+          scale: String(drift),
+          translate: `0px ${float}px`,
+        }}
+      >
+        {scene.art}
+      </svg>
+      {scene.label ? (
+        <div
+          style={{
+            position: "absolute",
+            left: 90,
+            top: 1115,
+            fontFamily: dmSans,
+            fontWeight: 700,
+            fontSize: 27,
+            letterSpacing: 4,
+            textTransform: "uppercase",
+            background: C.ink,
+            color: C.cream,
+            borderRadius: 40,
+            padding: "10px 26px",
+          }}
+        >
+          {scene.label}
+        </div>
+      ) : null}
+      <div
+        style={{
+          position: "absolute",
+          left: 90,
+          top: scene.title ? 1180 : 1205,
+          width: 900,
+          fontFamily: lora,
+          fontWeight: scene.title ? 700 : 500,
+          fontSize: scene.title ? 150 : textSize(scene.words),
+          lineHeight: scene.title ? 1.05 : 1.18,
+          textAlign: scene.title ? "center" : "left",
+          color: C.ink,
+        }}
+      >
+        {scene.words.map((word, i) => (
+          <SpokenWord key={i} word={word} />
+        ))}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+const FadeUp: React.FC<{ at: number; children: React.ReactNode; style?: React.CSSProperties }> = ({
+  at,
+  children,
+  style,
+}) => {
+  const p = useProgress(at, 14);
+  return <div style={{ ...style, opacity: p, translate: `0px ${(1 - p) * 40}px` }}>{children}</div>;
+};
+
+/** Kartu penutup. Nama hanya muncul di sini. */
+const EndCard: React.FC = () => {
+  if (useCurrentFrame() < msToFrame(END_MS)) return null;
+  return (
+    <AbsoluteFill style={{ background: C.green }}>
+      <div
+        style={{
+          position: "absolute",
+          left: 96,
+          width: 888,
+          top: 420,
+          display: "flex",
+          flexDirection: "column",
+          gap: 44,
+        }}
+      >
+        <FadeUp
+          at={END_MS + 150}
+          style={{
+            fontFamily: dmSans,
+            fontWeight: 700,
+            fontSize: 32,
+            letterSpacing: 6,
+            color: C.marker,
+          }}
+        >
+          JAGA RAHASIA
+        </FadeUp>
+        <FadeUp
+          at={END_MS + 300}
+          style={{
+            fontFamily: lora,
+            fontStyle: "italic",
+            fontWeight: 700,
+            fontSize: 100,
+            lineHeight: 1.14,
+            color: C.white,
+          }}
+        >
+          Jadilah orang yang sama, di depan maupun di belakang.
+        </FadeUp>
+        <FadeUp
+          at={END_MS + 1100}
+          style={{
+            marginTop: 90,
+            display: "flex",
+            alignItems: "center",
+            gap: 30,
+            background: C.cream,
+            borderRadius: 34,
+            padding: "30px 36px",
+          }}
+        >
+          <Mark size={120} />
+          <span style={{ fontFamily: lora, fontWeight: 700, fontSize: 46, color: C.ink }}>
+            RD Frederik Ivan Haryanto
+          </span>
+        </FadeUp>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+/** Tirai songke: menutup penuh tepat di titik pergantian babak. */
+const Curtain: React.FC<{ at: number }> = ({ at }) => {
+  const frame = useCurrentFrame();
+  const cut = msToFrame(at);
+  if (frame < cut - 6 || frame > cut + 6) return null;
+  const y = interpolate(frame, [cut - 6, cut, cut + 6], [1920, 0, -1920], clamp);
+  return (
+    <AbsoluteFill style={{ translate: `0px ${y}px` }}>
+      <Band id={`tirai-${at}`} width={1080} height={1920} tile={96} />
+    </AbsoluteFill>
+  );
+};
+
+export const Renungan: React.FC = () => {
+  const curtains = [...SCENES.filter((s) => s.curtain).map((s) => s.start), END_MS];
+  return (
+    <AbsoluteFill style={{ background: C.cream }}>
+      <Audio src={staticFile("jaga-rahasia.mp4")} />
+
+      <div style={{ position: "absolute", top: 0 }}>
+        <Band id="pita-atas" width={1080} height={22} />
+      </div>
+      <div style={{ position: "absolute", top: 80, left: 90 }}>
+        <Mark size={64} />
+      </div>
+
+      {SCENES.map((scene, i) => (
+        <SceneView key={scene.start} scene={scene} end={SCENES[i + 1]?.start ?? END_MS} />
+      ))}
+
+      <EndCard />
+
+      <div style={{ position: "absolute", bottom: 0 }}>
+        <Band id="pita-bawah" width={1080} height={44} />
+      </div>
+
+      {curtains.map((at) => (
+        <Curtain key={at} at={at} />
+      ))}
+    </AbsoluteFill>
+  );
+};
