@@ -3,6 +3,8 @@ import React from "react";
 import {
   AbsoluteFill,
   Easing,
+  getStaticFiles,
+  Img,
   interpolate,
   staticFile,
   useCurrentFrame,
@@ -61,14 +63,51 @@ const SpokenWord: React.FC<{ word: Word }> = ({ word: [text, ms, key] }) => {
   );
 };
 
-const SceneView: React.FC<{ scene: Scene; end: number }> = ({ scene, end }) => {
+/** Kartun PNG nomor `nomor` dari public/kartun, atau null bila belum ada. */
+const cariKartun = (nomor: number) => {
+  const nama = `kartun/${String(nomor).padStart(2, "0")}.png`;
+  return getStaticFiles().some((f) => f.name === nama)
+    ? staticFile(nama)
+    : null;
+};
+
+const Kartun: React.FC<{
+  src: string;
+  at: number;
+  drift: number;
+  float: number;
+}> = ({ src, at, drift, float }) => {
+  const pop = useProgress(at, 16, Easing.out(Easing.back(1.5)));
+  return (
+    <Img
+      src={src}
+      style={{
+        position: "absolute",
+        left: 130,
+        top: 270,
+        width: 820,
+        height: 820,
+        objectFit: "contain",
+        scale: String((0.9 + 0.1 * pop) * drift),
+        translate: `0px ${float}px`,
+      }}
+    />
+  );
+};
+
+const SceneView: React.FC<{
+  scene: Scene;
+  end: number;
+  kartun: string | null;
+}> = ({ scene, end, kartun }) => {
   const frame = useCurrentFrame();
   const from = msToFrame(scene.start);
   const to = msToFrame(end);
   const tail = 8;
   if (frame < from || frame >= to + tail) return null;
 
-  const enter = from === 0 ? 1 : interpolate(frame, [from, from + 9], [0, 1], out);
+  const enter =
+    from === 0 ? 1 : interpolate(frame, [from, from + 9], [0, 1], out);
   const leave = interpolate(frame, [to, to + tail], [0, 1], out);
   // Gambar terus bergerak halus supaya tidak terasa diam.
   const drift = interpolate(frame, [from, to + tail], [1, 1.045], clamp);
@@ -76,24 +115,31 @@ const SceneView: React.FC<{ scene: Scene; end: number }> = ({ scene, end }) => {
 
   return (
     <AbsoluteFill
-      style={{ opacity: 1 - leave, translate: `0px ${(1 - enter) * 30 - leave * 40}px` }}
+      style={{
+        opacity: 1 - leave,
+        translate: `0px ${(1 - enter) * 30 - leave * 40}px`,
+      }}
     >
-      <svg
-        viewBox="0 0 900 780"
-        width={900}
-        height={780}
-        style={{
-          position: "absolute",
-          left: 90,
-          top: 280,
-          overflow: "visible",
-          fontFamily: lora,
-          scale: String(drift),
-          translate: `0px ${float}px`,
-        }}
-      >
-        {scene.art}
-      </svg>
+      {kartun ? (
+        <Kartun src={kartun} at={scene.start} drift={drift} float={float} />
+      ) : (
+        <svg
+          viewBox="0 0 900 780"
+          width={900}
+          height={780}
+          style={{
+            position: "absolute",
+            left: 90,
+            top: 280,
+            overflow: "visible",
+            fontFamily: lora,
+            scale: String(drift),
+            translate: `0px ${float}px`,
+          }}
+        >
+          {scene.art}
+        </svg>
+      )}
       {scene.label ? (
         <div
           style={{
@@ -136,13 +182,17 @@ const SceneView: React.FC<{ scene: Scene; end: number }> = ({ scene, end }) => {
   );
 };
 
-const FadeUp: React.FC<{ at: number; children: React.ReactNode; style?: React.CSSProperties }> = ({
-  at,
-  children,
-  style,
-}) => {
+const FadeUp: React.FC<{
+  at: number;
+  children: React.ReactNode;
+  style?: React.CSSProperties;
+}> = ({ at, children, style }) => {
   const p = useProgress(at, 14);
-  return <div style={{ ...style, opacity: p, translate: `0px ${(1 - p) * 40}px` }}>{children}</div>;
+  return (
+    <div style={{ ...style, opacity: p, translate: `0px ${(1 - p) * 40}px` }}>
+      {children}
+    </div>
+  );
 };
 
 /** Kartu penutup. Nama hanya muncul di sini. */
@@ -175,7 +225,13 @@ const EndCard: React.FC = () => {
         </FadeUp>
         <FadeUp
           at={END_MS + 300}
-          style={{ fontFamily: lora, fontWeight: 500, fontSize: 54, lineHeight: 1.3, color: C.cream }}
+          style={{
+            fontFamily: lora,
+            fontWeight: 500,
+            fontSize: 54,
+            lineHeight: 1.3,
+            color: C.cream,
+          }}
         >
           Jadilah orang yang sama, di depan maupun di belakang.
         </FadeUp>
@@ -205,11 +261,17 @@ const EndCard: React.FC = () => {
             color: C.white,
           }}
         >
-          &ldquo;Siapa mengumpat, membuka rahasia, tetapi siapa yang setia, menutupi perkara.&rdquo;
+          &ldquo;Siapa mengumpat, membuka rahasia, tetapi siapa yang setia,
+          menutupi perkara.&rdquo;
         </FadeUp>
         <FadeUp
           at={END_MS + 1400}
-          style={{ fontFamily: dmSans, fontWeight: 700, fontSize: 44, color: C.marker }}
+          style={{
+            fontFamily: dmSans,
+            fontWeight: 700,
+            fontSize: 44,
+            color: C.marker,
+          }}
         >
           Amsal 11:13
         </FadeUp>
@@ -226,7 +288,14 @@ const EndCard: React.FC = () => {
           }}
         >
           <Mark size={120} />
-          <span style={{ fontFamily: lora, fontWeight: 700, fontSize: 46, color: C.ink }}>
+          <span
+            style={{
+              fontFamily: lora,
+              fontWeight: 700,
+              fontSize: 46,
+              color: C.ink,
+            }}
+          >
             RD Frederik Ivan Haryanto
           </span>
         </FadeUp>
@@ -240,7 +309,12 @@ const Curtain: React.FC<{ at: number }> = ({ at }) => {
   const frame = useCurrentFrame();
   const cut = msToFrame(at);
   if (frame < cut - 6 || frame > cut + 6) return null;
-  const y = interpolate(frame, [cut - 6, cut, cut + 6], [1920, 0, -1920], clamp);
+  const y = interpolate(
+    frame,
+    [cut - 6, cut, cut + 6],
+    [1920, 0, -1920],
+    clamp,
+  );
   return (
     <AbsoluteFill style={{ translate: `0px ${y}px` }}>
       <Band id={`tirai-${at}`} width={1080} height={1920} tile={96} />
@@ -248,8 +322,11 @@ const Curtain: React.FC<{ at: number }> = ({ at }) => {
   );
 };
 
-export const Renungan: React.FC = () => {
-  const curtains = [...SCENES.filter((s) => s.curtain).map((s) => s.start), END_MS];
+export const Renungan: React.FC<{ kartun: boolean }> = ({ kartun }) => {
+  const curtains = [
+    ...SCENES.filter((s) => s.curtain).map((s) => s.start),
+    END_MS,
+  ];
   return (
     <AbsoluteFill style={{ background: C.cream }}>
       <Audio src={staticFile("jaga-rahasia.mp4")} />
@@ -262,7 +339,12 @@ export const Renungan: React.FC = () => {
       </div>
 
       {SCENES.map((scene, i) => (
-        <SceneView key={scene.start} scene={scene} end={SCENES[i + 1]?.start ?? END_MS} />
+        <SceneView
+          key={scene.start}
+          scene={scene}
+          end={SCENES[i + 1]?.start ?? END_MS}
+          kartun={kartun ? cariKartun(i + 1) : null}
+        />
       ))}
 
       <EndCard />
