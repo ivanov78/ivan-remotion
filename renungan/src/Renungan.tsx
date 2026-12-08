@@ -155,10 +155,10 @@ const EndCard: React.FC = () => {
           position: "absolute",
           left: 96,
           width: 888,
-          top: 420,
+          top: 250,
           display: "flex",
           flexDirection: "column",
-          gap: 44,
+          gap: 40,
         }}
       >
         <FadeUp
@@ -175,21 +175,48 @@ const EndCard: React.FC = () => {
         </FadeUp>
         <FadeUp
           at={END_MS + 300}
-          style={{
-            fontFamily: lora,
-            fontStyle: "italic",
-            fontWeight: 700,
-            fontSize: 100,
-            lineHeight: 1.14,
-            color: C.white,
-          }}
+          style={{ fontFamily: lora, fontWeight: 500, fontSize: 54, lineHeight: 1.3, color: C.cream }}
         >
           Jadilah orang yang sama, di depan maupun di belakang.
         </FadeUp>
         <FadeUp
+          at={END_MS + 900}
+          style={{
+            marginTop: 40,
+            borderTop: `4px solid ${C.yellow}`,
+            paddingTop: 60,
+            fontFamily: dmSans,
+            fontWeight: 700,
+            fontSize: 30,
+            letterSpacing: 5,
+            color: "#CFE3D7",
+          }}
+        >
+          SABDA HARI INI
+        </FadeUp>
+        <FadeUp
           at={END_MS + 1100}
           style={{
-            marginTop: 90,
+            fontFamily: lora,
+            fontStyle: "italic",
+            fontWeight: 700,
+            fontSize: 84,
+            lineHeight: 1.18,
+            color: C.white,
+          }}
+        >
+          &ldquo;Siapa mengumpat, membuka rahasia, tetapi siapa yang setia, menutupi perkara.&rdquo;
+        </FadeUp>
+        <FadeUp
+          at={END_MS + 1400}
+          style={{ fontFamily: dmSans, fontWeight: 700, fontSize: 44, color: C.marker }}
+        >
+          Amsal 11:13
+        </FadeUp>
+        <FadeUp
+          at={END_MS + 2000}
+          style={{
+            marginTop: 50,
             display: "flex",
             alignItems: "center",
             gap: 30,

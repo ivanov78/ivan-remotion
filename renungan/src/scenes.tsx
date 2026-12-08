@@ -57,7 +57,7 @@ const Balance: React.FC<{ lightAt: number; heavyAt: number }> = ({ lightAt, heav
 
 /** Suara selesai sekitar 54,16 detik; sesudahnya kartu penutup. */
 export const END_MS = 54300;
-export const TOTAL_MS = END_MS + 4600;
+export const TOTAL_MS = END_MS + 7000;
 
 // Area gambar: 900 x 780. Waktu kata berasal dari src/transkrip.json,
 // awal tiap frasa ditepatkan dengan jeda pada audio.

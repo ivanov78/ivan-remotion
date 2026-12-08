@@ -9,3 +9,4 @@
 
 - Diubah: membuat proyek `renungan/`, transkrip audio "Jaga Rahasia", dan video `renungan/out/jaga-rahasia-songke.mp4`.
 - Belum selesai: menunggu pengguna menonton; ayat untuk kartu penutup belum dipilih.
+- Lanjutan: Amsal 11:13 (TB) sudah dipasang di kartu penutup dan video dirender ulang.
