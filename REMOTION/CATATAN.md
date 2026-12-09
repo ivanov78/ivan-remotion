@@ -152,3 +152,13 @@
 - Diubah: membuat folder `KLIP-BROLL/` di samping `REMOTION/` dan menyiapkan proyek Remotion terpisah di dalamnya (commit `4a16f9a`): komposisi `Klip` dengan cut, teks kata demi kata, B-roll penuh, dan PiP; pengaturan per klip di `KLIP-BROLL/src/proyek.ts`; `transkrip.mjs` disalin dari `renungan`. `npm install` dijalankan atas permintaan pengguna. Diuji dengan klip dan foto sementara (sudah dihapus); `proyek.ts` dan `transkrip.json` dikembalikan kosong. Bagian baru "Proyek KLIP-BROLL" ditambahkan ke `.github/copilot-instructions.md`.
 - Catatan: proyek ini sengaja terpisah dari `REMOTION/renungan/` (komposisi `Klip` yang sempat dicoba di `renungan/` dibatalkan). Titik cut sebaiknya di batas kata agar teks tidak terpotong.
 - Belum selesai: belum ada klip asli; menunggu pengguna mengirim klip dan menentukan potongan serta penempatan B-roll dan PiP.
+
+## 2026-12-09, Codex (foto Binusian)
+
+- Membuat `KLIP-BROLL/public/foto/binusian-pro.png` dan `binusian-potongan.png` dari foto asli. Keduanya 1080 × 1920 dengan posisi orang yang sama. Cahaya dan kontras dikoreksi ringan, latar taman diperlebar dan dilembutkan.
+- Memeriksa tampilan kedua foto, kepala dan sepatu, serta kanal alpha pada potongan. Menunggu persetujuan pengguna sebelum menulis tiga pilihan layout.
+
+## 2026-12-09, Codex (revisi 1 foto Binusian)
+
+- Menyimpan `KLIP-BROLL/public/foto/binusian-pro-v2.png` dan `binusian-potongan-v2.png`, masing-masing 1080 × 1920. Mengolah foto asli dengan blur latar ringan yang berkurang ke arah lantai, menguatkan bayangan kontak di sol, dan mempertajam subjek sedikit. Membersihkan warna latar di tepi potongan.
+- Memeriksa kepala, bahu, dan sepatu dalam pembesaran serta transparansi potongan. Detail rambut halus masih terbatas oleh resolusi sumber. Menunggu persetujuan pengguna sebelum Bagian 2.
