@@ -101,3 +101,8 @@
 
 - Diubah: folder `.git` dipindah dari `REMOTION/` ke `KONTEN/`. Riwayat commit utuh. Semua jalur kini berawalan `REMOTION/`, jadi `git status` menampilkan berkas lama sebagai terhapus dan yang baru sebagai belum dilacak sampai di-commit.
 - Belum selesai: commit penyesuaian jalur; `.gitignore` masih di `REMOTION/` sehingga `OUTPUT-REMOTION/*.mp4` tidak diabaikan di tingkat `KONTEN/`.
+
+## 2026-12-09, Claude Code (commit setelah pindah Git)
+
+- Diubah: penyesuaian jalur di-commit (`5065f4d`); `git status` bersih. `.gitignore` di akar `KONTEN/` mengabaikan `*.mp4`, `node_modules/`, `out/`, dan `whisper.cpp/`, jadi video di `OUTPUT-REMOTION/` tidak masuk Git. Catatan "belum selesai" pada entri pindah Git di atas sudah selesai.
+- Belum selesai: foto/ dan proyek-video/ belum dibuat; video lepas di akar `REMOTION/` belum dipindah ke `OUTPUT-REMOTION/`.
