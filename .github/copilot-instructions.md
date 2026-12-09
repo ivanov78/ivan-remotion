@@ -26,7 +26,7 @@ KONTEN/
 │     ├─ out/                   render percobaan (diabaikan Git)
 │     └─ transkrip.mjs          transkrip per kata
 ├─ OUTPUT-REMOTION/             hasil render yang sudah jadi (MP4)
-├─ KLIP-BROLL/                  proyek terpisah: klip mentah + cut, teks, B-roll, PiP (belum ada proyek di dalamnya)
+├─ KLIP-BROLL/                  proyek Remotion terpisah: klip mentah + cut, teks, B-roll, PiP
 ├─ proyek-video/                (belum ada) proyek Shotcut / Kdenlive + klip mentah
 └─ foto/                        (belum ada) berkas kerja GIMP + foto asli
 ```
@@ -85,6 +85,18 @@ node transkrip.mjs public/nama-video.mp4
 ```
 
 Catatan lisensi: Remotion gratis untuk individu dan perusahaan kecil. Ia bukan sumber terbuka murni. Jangan menganggapnya begitu.
+
+---
+
+## 3b. Proyek KLIP-BROLL
+
+Proyek terpisah dari `REMOTION/renungan/` (jangan dicampur). Semua perintah dari `KLIP-BROLL/`.
+
+- Isi `src/proyek.ts`: nama video di `public/`, `potongan` (bagian yang dipakai), `broll` (foto/klip, `pip: true` untuk pembicara mengecil di sudut), `teks`.
+- Teks kata demi kata: `node transkrip.mjs public/nama-video.mp4` (hasil di `src/transkrip.json`).
+- Titik cut sebaiknya di batas kata supaya teks tidak terpotong.
+- Pratinjau: `npm run dev`, komposisi `Klip`. Render: `npx remotion render Klip ../OUTPUT-REMOTION/nama.mp4`.
+- Ukuran 1080×1920 pada 30 fps; teks berada di area aman yang sama.
 
 ---
 

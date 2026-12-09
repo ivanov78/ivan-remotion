@@ -1,0 +1,7 @@
+node_modules
+dist
+.DS_Store
+.env
+out
+whisper.cpp/
+audio-16k.wav
