@@ -118,3 +118,8 @@
 
 - Diubah: `PALET` di `renungan/src/scenes.tsx` menjadi `songke` (commit `286df48`); merender `OUTPUT-REMOTION/jaga-rahasia-songke-v2.mp4` (61,3 detik). Nama `-v2` dipakai karena `jaga-rahasia-songke.mp4` dari proyek lama sudah ada. Entri sebelumnya yang menyebut palet `krem` kini diganti oleh entri ini; `jaga-rahasia-krem.mp4` tetap ada.
 - Belum selesai: menunggu pengguna menonton; ayat kartu penutup (dulu Amsal 11:13 TB) dan gaya gambar (sederhana atau kartun PNG) belum diputuskan; warna ilustrasi belum disesuaikan dengan latar gelap.
+
+## 2026-12-09, Claude Code (ayat Amsal 11:13)
+
+- Diubah: kartu penutup di `renungan/src/scenes.tsx` memakai Amsal 11:13 (bunyi sama dengan yang disetujui di versi pertama); merender `OUTPUT-REMOTION/jaga-rahasia-songke-v3.mp4` (61,3 detik). `-v2` dan `-krem` tetap ada.
+- Belum selesai: bunyi ayat belum dicocokkan ulang dengan Alkitab TB (pencarian web tidak menampilkan teksnya); menunggu pengguna menonton; gaya gambar (sederhana atau kartun PNG) dan warna ilustrasi untuk latar gelap belum diputuskan.
