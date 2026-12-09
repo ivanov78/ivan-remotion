@@ -1,5 +1,6 @@
 import React from "react";
 import { Pop } from "./anim";
+import type { NamaPalet } from "./palet";
 import { RoughCircle, RoughPath, RoughRect } from "./rough";
 import { Face } from "./shapes";
 import { C } from "./theme";
@@ -20,6 +21,9 @@ export type Scene = {
   art: React.ReactNode;
 };
 
+/** Warna video: "krem" (gaya lama), "songke", atau "lingko". */
+export const PALET: NamaPalet = "krem";
+
 /** Nama file suara di folder public/, atau null bila belum ada. */
 export const AUDIO: string | null = null;
 
@@ -33,6 +37,9 @@ export const PENUTUP = {
   pesan: "Pesan utama renungan.",
   ayat: "",
   rujukan: "",
+  /** Tirai dua sisi di akhir video. Isi true hanya bila diminta. */
+  tirai: false,
+  tulisanTirai: "Terima kasih",
 };
 
 // Contoh tiga adegan. Ganti dengan isi renungan yang baru.

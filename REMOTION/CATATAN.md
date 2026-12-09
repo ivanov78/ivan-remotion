@@ -56,3 +56,48 @@
 
 - Diubah: atas permintaan pengguna, folder `coba-hyperframes/` dihapus. Tetap memakai Remotion.
 - Belum selesai: menunggu rekaman untuk proyek baru.
+
+## 2026-12-08, Claude Code (video kolase, teks besar)
+
+- Diubah: membuat `goodness of God - photo collage - teks besar.mp4` (31 detik) dengan teks lebih besar di area aman. Video asli dan skrip Antigravity tidak diubah. Pengubah skrip disimpan di `D:\MOTION-GRAPHIC-PROJECT\EFEK KHUSUS\versi-teks-besar\teks_besar.py` (dijalankan pada salinan skrip).
+- Belum selesai: menunggu pengguna menonton.
+
+## 2026-12-08, Claude Code (catatan palet dan tirai)
+
+- Diubah: menambah aturan di `AGENTS.md`: tirai penutup dan tulisan tertentu ditambahkan saat diminta.
+- Belum selesai: nama dan kode warna tiga palet baru belum diterima. Kode templat masih memasang tirai penutup secara otomatis.
+
+## 2026-12-08, Claude Code (tirai penutup opsional)
+
+- Diubah: tirai penutup kini mati secara bawaan; nyalakan dengan `PENUTUP.tirai: true` di `renungan/src/scenes.tsx`.
+- Belum selesai: nama dan kode warna tiga palet baru belum diterima.
+
+## 2026-12-08, Claude Code (tiga palet diterima)
+
+- Diubah: membaca tiga file palet dan `tirai-penutup.html`, lalu mencatatnya di `AGENTS.md`.
+- Belum selesai: palet dan tirai baru belum dipasang di templat Remotion; menunggu keputusan pengguna.
+
+## 2026-12-08, Claude Code (pasang palet dan tirai dua sisi)
+
+- Diubah: `PALET` (krem, songke, lingko, adven) dan tirai penutup dua sisi di templat; file baru `palet.ts` dan `TiraiPenutup.tsx`. Lint lolos; diuji dengan gambar diam.
+- Belum selesai: belum dirender sebagai video penuh; warna gambar ilustrasi belum disesuaikan per palet.
+
+## 2026-12-08, Claude Code (hapus palet Adven)
+
+- Diubah: atas permintaan pengguna, palet Adven dihapus dari templat dan `AGENTS.md`, beserta `palet-adven.md` dan video contohnya.
+- Belum selesai: `tirai-penutup.html` masih memuat tombol Adven.
+
+## 2026-12-08, Claude Code (jeda, lanjut besok)
+
+- Diubah: merender `renungan/out/contoh-tirai-songke.mp4` dan `contoh-tirai-krem.mp4`.
+- Belum selesai: menunggu pendapat pengguna, termasuk apakah tirai versi krem perlu dibuat terang. Perubahan hari ini belum disimpan di Git.
+
+## 2026-12-09, Claude Code (satukan folder KONTEN)
+
+- Diubah: copilot-instructions dipindah ke `KONTEN/.github/` dan disesuaikan dengan struktur `REMOTION/renungan/` + `OUTPUT-REMOTION/`; `AGENTS.md` diberi rujukan ke sana.
+- Belum selesai: `foto/` dan `proyek-video/` belum dibuat; Git masih berada di `REMOTION/`; video lepas di akar `REMOTION/` belum dipindah.
+
+## 2026-12-09, Claude Code (pindah Git ke KONTEN)
+
+- Diubah: folder `.git` dipindah dari `REMOTION/` ke `KONTEN/`. Riwayat commit utuh. Semua jalur kini berawalan `REMOTION/`, jadi `git status` menampilkan berkas lama sebagai terhapus dan yang baru sebagai belum dilacak sampai di-commit.
+- Belum selesai: commit penyesuaian jalur; `.gitignore` masih di `REMOTION/` sehingga `OUTPUT-REMOTION/*.mp4` tidak diabaikan di tingkat `KONTEN/`.
