@@ -67,3 +67,20 @@ Keluaran revisi (nama baru, **jangan menimpa** berkas versi pertama):
 - `public/foto/binusian-potongan-v2.png` (latar transparan, tepi bersih, tanpa halo; hanya bila potongan lama juga perlu diperbaiki, misalnya tepi bahu kanan yang tampak bergerigi).
 
 Periksa kembali dengan memperbesar tepi kepala, bahu, dan sepatu. Setelah selesai, **berhenti dan minta persetujuan pengguna** sebelum menulis Bagian 2, lalu catat di `../REMOTION/CATATAN.md`.
+
+---
+
+## Persetujuan Revisi 1 dan lanjut ke Bagian 2 (2026-12-09)
+
+Hasil revisi sudah diperiksa oleh Claude Code dan **disetujui**:
+- `public/foto/binusian-pro-v2.png` dan `public/foto/binusian-potongan-v2.png` dipakai sebagai foto utama. Halo hilang, latar menyatu, orang menapak di lantai, wajah tetap asli.
+- Perbaikan kecil yang tidak perlu dikerjakan Codex: latar akan dikaburkan di Remotion bila layout memerlukannya (gunakan `binusian-potongan-v2.png` di depan dan `binusian-pro-v2.png` sebagai latar). Tepi lengan kanan blazer pada potongan sedikit bergerigi; abaikan.
+
+Sekarang kerjakan **Bagian 2** di atas: tulis `REKOMENDASI-LAYOUT.md` (di folder ini) dengan tiga pilihan layout dan satu rekomendasi utama.
+
+Tambahan untuk Bagian 2:
+- Gunakan `binusian-pro-v2.png` dan `binusian-potongan-v2.png`, bukan versi pertama.
+- Tulisan tetap hanya **"Binusian"**. Tulis tiap layout dengan mengingat area aman (x 120 sampai 780, y 290 sampai 1248) dan posisi kepala orang (sekitar y 110 sampai 330) supaya tulisan tidak menutup wajah.
+- Manfaatkan potongan: salah satu pilihan sebaiknya menaruh tulisan di belakang orang (orang menimpa sebagian huruf).
+- Jangan membuat komposisi Remotion; setelah pengguna memilih layout, Claude Code yang mengerjakannya di `src/Foto.tsx`.
+- Setelah selesai, **berhenti dan minta persetujuan pengguna**, lalu catat di `../REMOTION/CATATAN.md`.
