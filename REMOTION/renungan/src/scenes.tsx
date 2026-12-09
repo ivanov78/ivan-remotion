@@ -39,8 +39,8 @@ export const TOTAL_MS = END_MS + 7000;
 export const PENUTUP = {
   judul: "JAGA RAHASIA",
   pesan: "Wajah yang utuh tak perlu diingat-ingat.",
-  ayat: "",
-  rujukan: "",
+  ayat: "Siapa mengumpat, membuka rahasia, tetapi siapa yang setia, menutupi perkara.",
+  rujukan: "Amsal 11:13",
   /** Tirai dua sisi di akhir video. Isi true hanya bila diminta. */
   tirai: false,
   tulisanTirai: "Terima kasih",
