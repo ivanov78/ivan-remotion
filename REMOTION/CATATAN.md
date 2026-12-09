@@ -123,3 +123,8 @@
 
 - Diubah: kartu penutup di `renungan/src/scenes.tsx` memakai Amsal 11:13 (bunyi sama dengan yang disetujui di versi pertama); merender `OUTPUT-REMOTION/jaga-rahasia-songke-v3.mp4` (61,3 detik). `-v2` dan `-krem` tetap ada.
 - Belum selesai: bunyi ayat belum dicocokkan ulang dengan Alkitab TB (pencarian web tidak menampilkan teksnya); menunggu pengguna menonton; gaya gambar (sederhana atau kartun PNG) dan warna ilustrasi untuk latar gelap belum diputuskan.
+
+## 2026-12-09, Claude Code (gaya kartun PNG)
+
+- Diubah: memulihkan 15 ilustrasi kartun (buatan Codex) dari commit `bc16277` ke `renungan/public/kartun/01.png` sampai `15.png` (commit `57697d2`); merender komposisi `RenunganKartun` ke `OUTPUT-REMOTION/jaga-rahasia-kartun-v2.mp4` (61,3 detik, palet songke, dengan ayat Amsal 11:13). Gambar ke-N cocok dengan adegan ke-N karena susunan 15 adegan sama dengan proyek lama. `-kartun.mp4` lama dan `-songke-v3.mp4` (gambar sederhana) tidak ditimpa.
+- Belum selesai: menunggu pengguna menonton; bunyi ayat belum dicocokkan ulang dengan Alkitab TB; warna kartun di latar gelap baru diperiksa pada dua adegan.
