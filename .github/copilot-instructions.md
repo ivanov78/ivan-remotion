@@ -26,6 +26,7 @@ KONTEN/
 │     ├─ out/                   render percobaan (diabaikan Git)
 │     └─ transkrip.mjs          transkrip per kata
 ├─ OUTPUT-REMOTION/             hasil render yang sudah jadi (MP4)
+├─ KLIP-BROLL/                  proyek terpisah: klip mentah + cut, teks, B-roll, PiP (belum ada proyek di dalamnya)
 ├─ proyek-video/                (belum ada) proyek Shotcut / Kdenlive + klip mentah
 └─ foto/                        (belum ada) berkas kerja GIMP + foto asli
 ```
