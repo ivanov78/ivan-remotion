@@ -146,3 +146,9 @@
 - Diubah: atas permintaan pengguna, menghapus `OUTPUT-REMOTION/jaga-rahasia-songke.mp4`, `-kartun.mp4`, dan `-carousel.mp4` (render proyek sebelumnya). Entri sebelumnya yang menyebut ketiganya kini tidak berlaku.
 - Isi `OUTPUT-REMOTION/` sekarang: `jaga-rahasia-kartun-v2.mp4` (songke), `jaga-rahasia-kartun-lingko.mp4`, dan `goodness of God - photo collage - teks besar.mp4`.
 - Belum selesai: menunggu pengguna menonton dan memilih versi; bunyi ayat belum dicocokkan ulang dengan Alkitab TB.
+
+## 2026-12-09, Claude Code (proyek KLIP-BROLL)
+
+- Diubah: membuat folder `KLIP-BROLL/` di samping `REMOTION/` dan menyiapkan proyek Remotion terpisah di dalamnya (commit `4a16f9a`): komposisi `Klip` dengan cut, teks kata demi kata, B-roll penuh, dan PiP; pengaturan per klip di `KLIP-BROLL/src/proyek.ts`; `transkrip.mjs` disalin dari `renungan`. `npm install` dijalankan atas permintaan pengguna. Diuji dengan klip dan foto sementara (sudah dihapus); `proyek.ts` dan `transkrip.json` dikembalikan kosong. Bagian baru "Proyek KLIP-BROLL" ditambahkan ke `.github/copilot-instructions.md`.
+- Catatan: proyek ini sengaja terpisah dari `REMOTION/renungan/` (komposisi `Klip` yang sempat dicoba di `renungan/` dibatalkan). Titik cut sebaiknya di batas kata agar teks tidak terpotong.
+- Belum selesai: belum ada klip asli; menunggu pengguna mengirim klip dan menentukan potongan serta penempatan B-roll dan PiP.
