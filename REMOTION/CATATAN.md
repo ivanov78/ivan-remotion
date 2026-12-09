@@ -113,3 +113,8 @@
 - Dicoba lalu dibatalkan: komposisi `Klip` (video + teks kata-per-kata). Pekerjaan klip dan B-roll nanti dibuat di folder proyek terpisah, bukan di `renungan/`.
 - Catatan: kalimat "Sampai jumpa di video selanjutnya" di akhir transkrip adalah tebakan Whisper pada bagian hening, bukan ucapan.
 - Belum selesai: menunggu pengguna menonton; palet (`krem`, `songke`, `lingko`), ayat kartu penutup (dulu Amsal 11:13 TB), dan gaya gambar (sederhana atau kartun PNG) belum diputuskan.
+
+## 2026-12-09, Claude Code (palet songke)
+
+- Diubah: `PALET` di `renungan/src/scenes.tsx` menjadi `songke` (commit `286df48`); merender `OUTPUT-REMOTION/jaga-rahasia-songke-v2.mp4` (61,3 detik). Nama `-v2` dipakai karena `jaga-rahasia-songke.mp4` dari proyek lama sudah ada. Entri sebelumnya yang menyebut palet `krem` kini diganti oleh entri ini; `jaga-rahasia-krem.mp4` tetap ada.
+- Belum selesai: menunggu pengguna menonton; ayat kartu penutup (dulu Amsal 11:13 TB) dan gaya gambar (sederhana atau kartun PNG) belum diputuskan; warna ilustrasi belum disesuaikan dengan latar gelap.
