@@ -1,4 +1,5 @@
-// Foto dengan efek (warna hangat, cahaya, vinyet) dan satu tulisan.
+// Foto profesional dengan judul di bidang marun (layout 1, disetujui pengguna).
+// Foto: public/foto/binusian-pro-v2.png (1080 x 1920). Tulisan hanya "Binusian".
 import { loadFont as loadAnton } from "@remotion/google-fonts/Anton";
 import React from "react";
 import {
@@ -16,10 +17,14 @@ const anton = loadAnton("normal", {
 }).fontFamily;
 
 export const FOTO = {
-  berkas: "foto/binusian.jpg",
+  berkas: "foto/binusian-pro-v2.png",
   tulisan: "Binusian",
-  /** Bagian foto yang dijaga saat dipotong ke 1080 x 1920. */
-  posisi: "50% 62%",
+  /** Warna diambil dari foto: marun blazer dan krem celana. */
+  marun: "#542F49",
+  krem: "#F7EDE8",
+  fontSize: 170,
+  /** Bidang berada di dalam area aman (x 120-780, y 290-1248). */
+  bidang: { x: 130, bawah: 1236, lebar: 640, tinggi: 200 },
 };
 
 const klem = {
@@ -29,112 +34,75 @@ const klem = {
 
 export const Foto: React.FC = () => {
   const frame = useCurrentFrame();
+  const { bidang } = FOTO;
 
-  // Foto diperbesar pelan-pelan.
-  const zoom = interpolate(frame, [0, 150], [1.0, 1.04], klem);
+  // Foto bergerak sangat pelan supaya terasa hidup.
+  const zoom = interpolate(frame, [0, 150], [1.0, 1.025], klem);
 
-  // Tulisan naik dan muncul.
-  const masuk = interpolate(frame, [14, 38], [0, 1], {
+  // Frame 0-11: bidang terbuka dari kiri ke kanan.
+  const buka = interpolate(frame, [0, 11], [0, 1], {
     ...klem,
     easing: Easing.out(Easing.cubic),
   });
 
-  // Kilau cahaya melintasi tulisan sekali.
-  const kilau = interpolate(frame, [44, 84], [-30, 130], {
-    ...klem,
-    easing: Easing.inOut(Easing.quad),
-  });
-
-  // Garis emas memanjang.
-  const garis = interpolate(frame, [30, 62], [0, 1], {
+  // Frame 6-21: tulisan muncul sambil naik 12 px.
+  const masuk = interpolate(frame, [6, 21], [0, 1], {
     ...klem,
     easing: Easing.out(Easing.cubic),
   });
 
   return (
     <AbsoluteFill style={{ backgroundColor: "#0d0b0a", overflow: "hidden" }}>
-      <AbsoluteFill style={{ scale: String(zoom), transformOrigin: "50% 55%" }}>
+      <AbsoluteFill style={{ scale: String(zoom), transformOrigin: "50% 45%" }}>
         <Img
           src={staticFile(FOTO.berkas)}
-          style={{
-            width: "100%",
-            height: "100%",
-            objectFit: "cover",
-            objectPosition: FOTO.posisi,
-            filter: "contrast(1.08) saturate(1.12) brightness(1.03)",
-          }}
+          style={{ width: "100%", height: "100%", objectFit: "cover" }}
         />
       </AbsoluteFill>
 
-      {/* Cahaya hangat dari kiri atas. */}
+      {/* Vinyet lembut agar perhatian ke orangnya. */}
       <AbsoluteFill
         style={{
           background:
-            "radial-gradient(ellipse 80% 55% at 12% 4%, rgba(255,205,130,0.55), rgba(255,205,130,0) 70%)",
-          mixBlendMode: "soft-light",
-        }}
-      />
-      <AbsoluteFill
-        style={{
-          background:
-            "linear-gradient(160deg, rgba(255,190,110,0.16), rgba(120,30,50,0.14))",
-          mixBlendMode: "overlay",
-        }}
-      />
-
-      {/* Vinyet. */}
-      <AbsoluteFill
-        style={{
-          background:
-            "radial-gradient(ellipse 95% 80% at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.55) 100%)",
-        }}
-      />
-
-      {/* Bayangan bawah agar tulisan terbaca. */}
-      <AbsoluteFill
-        style={{
-          background:
-            "linear-gradient(to top, rgba(10,6,6,0.82) 0%, rgba(10,6,6,0.5) 18%, rgba(10,6,6,0) 40%)",
+            "radial-gradient(ellipse 100% 85% at 50% 42%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.38) 100%)",
         }}
       />
 
       <div
         style={{
           position: "absolute",
-          left: 90,
-          bottom: 250,
+          left: bidang.x,
+          top: bidang.bawah - bidang.tinggi,
+          width: bidang.lebar,
+          height: bidang.tinggi,
+          background: FOTO.marun,
+          opacity: 0.94,
+          borderRadius: 14,
+          transformOrigin: "left center",
+          scale: `${buka} 1`,
+          boxShadow: "0 18px 50px rgba(0,0,0,0.35)",
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          left: bidang.x,
+          top: bidang.bawah - bidang.tinggi,
+          width: bidang.lebar,
+          height: bidang.tinggi,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
           opacity: masuk,
-          translate: `0px ${(1 - masuk) * 50}px`,
-          filter: "drop-shadow(0 6px 24px rgba(0,0,0,0.6))",
+          translate: `0px ${(1 - masuk) * 12}px`,
+          fontFamily: anton,
+          fontSize: FOTO.fontSize,
+          lineHeight: 1,
+          letterSpacing: 3,
+          color: FOTO.krem,
         }}
       >
-        <div
-          style={{
-            position: "relative",
-            fontFamily: anton,
-            fontSize: 230,
-            lineHeight: 1,
-            letterSpacing: 4,
-            color: "#FFF8EC",
-            backgroundImage: `linear-gradient(105deg, #FFF8EC ${kilau - 14}%, #FFE2A0 ${kilau}%, #FFF8EC ${kilau + 14}%)`,
-            WebkitBackgroundClip: "text",
-            backgroundClip: "text",
-            WebkitTextFillColor: "transparent",
-          }}
-        >
-          {FOTO.tulisan}
-        </div>
-        <div
-          style={{
-            marginTop: 14,
-            height: 10,
-            width: 520,
-            borderRadius: 6,
-            background: "#E3A63A",
-            transformOrigin: "left center",
-            scale: `${garis} 1`,
-          }}
-        />
+        {FOTO.tulisan}
       </div>
     </AbsoluteFill>
   );

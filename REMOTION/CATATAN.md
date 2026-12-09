@@ -162,3 +162,14 @@
 
 - Menyimpan `KLIP-BROLL/public/foto/binusian-pro-v2.png` dan `binusian-potongan-v2.png`, masing-masing 1080 × 1920. Mengolah foto asli dengan blur latar ringan yang berkurang ke arah lantai, menguatkan bayangan kontak di sol, dan mempertajam subjek sedikit. Membersihkan warna latar di tepi potongan.
 - Memeriksa kepala, bahu, dan sepatu dalam pembesaran serta transparansi potongan. Detail rambut halus masih terbatas oleh resolusi sumber. Menunggu persetujuan pengguna sebelum Bagian 2.
+
+## 2026-12-09, Codex (layout Binusian)
+
+- Foto v2 disetujui. Menulis tiga pilihan di `KLIP-BROLL/REKOMENDASI-LAYOUT.md` lengkap dengan posisi teks, warna dari foto, lapisan dan gerak 150 frame. Pilihan utama adalah judul lebar di depan blazer.
+- Menunggu pilihan dan persetujuan layout dari pengguna. Setelah itu Claude Code mengerjakan komposisinya.
+
+## 2026-12-09, Claude Code (foto Binusian, layout 1)
+
+- Diubah: memeriksa hasil Codex (v1 ada halo dan latar terlalu buram; v2 disetujui) dan `KLIP-BROLL/REKOMENDASI-LAYOUT.md`. Pengguna memilih layout 1 versi Claude (bidang marun `#542F49` + judul Anton krem `#F7EDE8` 170 px, di dalam area aman, diturunkan ke y 1036-1236 agar tangan di saku tidak tertutup). `KLIP-BROLL/src/Foto.tsx` ditulis ulang memakai `public/foto/binusian-pro-v2.png`; merender `OUTPUT-REMOTION/binusian-v2.png` dan `binusian-v2.mp4` (5 detik). Komposisi `Foto` ada di `KLIP-BROLL`, bukan di `renungan/`.
+- Catatan: `binusian-potongan-v2.png` belum dipakai (layout 1 tidak menaruh tulisan di belakang orang). Hasil percobaan pertama `OUTPUT-REMOTION/binusian.png` dan `.mp4` sudah usang. Tulisan hanya "Binusian".
+- Belum selesai: menunggu pengguna menonton video; berkas `.png` di `OUTPUT-REMOTION/` tidak diabaikan Git sehingga tidak ikut di-commit.
