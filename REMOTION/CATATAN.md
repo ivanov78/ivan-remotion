@@ -106,3 +106,10 @@
 
 - Diubah: penyesuaian jalur di-commit (`5065f4d`); `git status` bersih. `.gitignore` di akar `KONTEN/` mengabaikan `*.mp4`, `node_modules/`, `out/`, dan `whisper.cpp/`, jadi video di `OUTPUT-REMOTION/` tidak masuk Git. Catatan "belum selesai" pada entri pindah Git di atas sudah selesai.
 - Belum selesai: foto/ dan proyek-video/ belum dibuat; video lepas di akar `REMOTION/` belum dipindah ke `OUTPUT-REMOTION/`.
+
+## 2026-12-09, Claude Code (video Jaga Rahasia dari transkrip)
+
+- Diubah: memindahkan rekaman ke `renungan/public/jaga-rahasia.mp4`; membuat `renungan/src/transkrip.json`; menyusun 15 adegan di `renungan/src/scenes.tsx` (audio dipasang, `END_MS` 54300, palet `krem`, kartu penutup tanpa ayat); merender `OUTPUT-REMOTION/jaga-rahasia-krem.mp4` (61,3 detik). Video lepas dipindah ke `OUTPUT-REMOTION/`; salinan lama "photo collage" (108 MB) dihapus atas permintaan pengguna.
+- Dicoba lalu dibatalkan: komposisi `Klip` (video + teks kata-per-kata). Pekerjaan klip dan B-roll nanti dibuat di folder proyek terpisah, bukan di `renungan/`.
+- Catatan: kalimat "Sampai jumpa di video selanjutnya" di akhir transkrip adalah tebakan Whisper pada bagian hening, bukan ucapan.
+- Belum selesai: menunggu pengguna menonton; palet (`krem`, `songke`, `lingko`), ayat kartu penutup (dulu Amsal 11:13 TB), dan gaya gambar (sederhana atau kartun PNG) belum diputuskan.
