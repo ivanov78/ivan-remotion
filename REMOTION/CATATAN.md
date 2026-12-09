@@ -128,3 +128,9 @@
 
 - Diubah: memulihkan 15 ilustrasi kartun (buatan Codex) dari commit `bc16277` ke `renungan/public/kartun/01.png` sampai `15.png` (commit `57697d2`); merender komposisi `RenunganKartun` ke `OUTPUT-REMOTION/jaga-rahasia-kartun-v2.mp4` (61,3 detik, palet songke, dengan ayat Amsal 11:13). Gambar ke-N cocok dengan adegan ke-N karena susunan 15 adegan sama dengan proyek lama. `-kartun.mp4` lama dan `-songke-v3.mp4` (gambar sederhana) tidak ditimpa.
 - Belum selesai: menunggu pengguna menonton; bunyi ayat belum dicocokkan ulang dengan Alkitab TB; warna kartun di latar gelap baru diperiksa pada dua adegan.
+
+## 2026-12-09, Claude Code (versi lingko)
+
+- Diubah: merender `OUTPUT-REMOTION/jaga-rahasia-kartun-lingko.mp4` (gaya kartun PNG, palet lingko, ayat Amsal 11:13, 61,3 detik). Palet dipilih lewat `--props='{"palet":"lingko","kartun":true,"tirai":false}'` saat render, jadi `scenes.tsx` tetap `songke`. Render pertama gagal dengan galat di `seek-to-frame`; diulang dengan perintah sama dan berhasil, penyebab belum diselidiki.
+- Daftar hasil Jaga Rahasia di `OUTPUT-REMOTION/`: `-krem`, `-songke-v2`, `-songke-v3` (gambar sederhana), `-kartun-v2` (songke), `-kartun-lingko`; berkas lama: `-songke`, `-kartun`, `-carousel`.
+- Belum selesai: menunggu pengguna menonton dan memilih versi; bunyi ayat belum dicocokkan ulang dengan Alkitab TB.
