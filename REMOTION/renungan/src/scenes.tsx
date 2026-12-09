@@ -22,7 +22,7 @@ export type Scene = {
 };
 
 /** Warna video: "krem" (gaya lama), "songke", atau "lingko". */
-export const PALET: NamaPalet = "krem";
+export const PALET: NamaPalet = "songke";
 
 /** Nama file suara di folder public/, atau null bila belum ada. */
 export const AUDIO: string | null = "jaga-rahasia.mp4";
