@@ -134,3 +134,9 @@
 - Diubah: merender `OUTPUT-REMOTION/jaga-rahasia-kartun-lingko.mp4` (gaya kartun PNG, palet lingko, ayat Amsal 11:13, 61,3 detik). Palet dipilih lewat `--props='{"palet":"lingko","kartun":true,"tirai":false}'` saat render, jadi `scenes.tsx` tetap `songke`. Render pertama gagal dengan galat di `seek-to-frame`; diulang dengan perintah sama dan berhasil, penyebab belum diselidiki.
 - Daftar hasil Jaga Rahasia di `OUTPUT-REMOTION/`: `-krem`, `-songke-v2`, `-songke-v3` (gambar sederhana), `-kartun-v2` (songke), `-kartun-lingko`; berkas lama: `-songke`, `-kartun`, `-carousel`.
 - Belum selesai: menunggu pengguna menonton dan memilih versi; bunyi ayat belum dicocokkan ulang dengan Alkitab TB.
+
+## 2026-12-09, Claude Code (hapus versi gambar sederhana)
+
+- Diubah: atas permintaan pengguna, menghapus `OUTPUT-REMOTION/jaga-rahasia-krem.mp4`, `-songke-v2.mp4`, dan `-songke-v3.mp4` (versi gambar sederhana). Entri sebelumnya yang menyebut ketiganya kini tidak berlaku. Susunan adegan sederhana tetap ada di `renungan/src/scenes.tsx`, jadi bisa dirender ulang.
+- Hasil Jaga Rahasia yang tersisa di `OUTPUT-REMOTION/`: `-kartun-v2` (songke), `-kartun-lingko`; berkas lama: `-songke`, `-kartun`, `-carousel`.
+- Belum selesai: menunggu pengguna menonton dan memilih versi; bunyi ayat belum dicocokkan ulang dengan Alkitab TB.
