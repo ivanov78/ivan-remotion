@@ -140,3 +140,9 @@
 - Diubah: atas permintaan pengguna, menghapus `OUTPUT-REMOTION/jaga-rahasia-krem.mp4`, `-songke-v2.mp4`, dan `-songke-v3.mp4` (versi gambar sederhana). Entri sebelumnya yang menyebut ketiganya kini tidak berlaku. Susunan adegan sederhana tetap ada di `renungan/src/scenes.tsx`, jadi bisa dirender ulang.
 - Hasil Jaga Rahasia yang tersisa di `OUTPUT-REMOTION/`: `-kartun-v2` (songke), `-kartun-lingko`; berkas lama: `-songke`, `-kartun`, `-carousel`.
 - Belum selesai: menunggu pengguna menonton dan memilih versi; bunyi ayat belum dicocokkan ulang dengan Alkitab TB.
+
+## 2026-12-09, Claude Code (hapus render proyek lama)
+
+- Diubah: atas permintaan pengguna, menghapus `OUTPUT-REMOTION/jaga-rahasia-songke.mp4`, `-kartun.mp4`, dan `-carousel.mp4` (render proyek sebelumnya). Entri sebelumnya yang menyebut ketiganya kini tidak berlaku.
+- Isi `OUTPUT-REMOTION/` sekarang: `jaga-rahasia-kartun-v2.mp4` (songke), `jaga-rahasia-kartun-lingko.mp4`, dan `goodness of God - photo collage - teks besar.mp4`.
+- Belum selesai: menunggu pengguna menonton dan memilih versi; bunyi ayat belum dicocokkan ulang dengan Alkitab TB.
