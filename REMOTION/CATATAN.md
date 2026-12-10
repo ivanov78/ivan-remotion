@@ -195,3 +195,13 @@
 - Bahan: `surat-dari-nazaret/surat dri nazareth.mp4` ternyata hanya audio (80 detik); disalin ke `renungan/public/surat-nazaret.mp4`. Berkas `suratdariNazareth.txt` (JSON adegan) dipakai sebagai acuan teks dan ejaan, tanpa dipakai langsung. `transkrip.mjs` kini menerima argumen ke-2 untuk nama berkas keluaran; transkrip di `src/transkrip-nazaret.json`.
 - Catatan: Whisper salah eja beberapa kata (Nasaret, gandung, tempaian, juruslamanku); teks layar memakai ejaan yang benar. Ujung kalimat pertama (setelah "lebih penuh") terdengar seperti "dari tas kantong ini" dan tidak ditampilkan di layar karena belum pasti. Waktu tulisan diselaraskan dengan jeda suara, bisa meleset sekitar 0,3 detik.
 - Belum selesai: menunggu pengguna menonton dan memberi catatan.
+
+## 2026-12-10, Codex (musik Surat dari Nazaret)
+
+- Menyiapkan kata kunci CapCut, kriteria dengar, acuan pencampuran, dan catatan izin lintas platform di `surat-dari-nazaret/MUSIK-CAPCUT.md`.
+- Belum ada trek terpilih. Pratinjau audio dan izin per trek belum dapat diperiksa.
+
+## 2026-12-10, Codex (lanjutan musik Surat dari Nazaret)
+
+- Memperbarui MUSIK-CAPCUT.md dengan lima trek web, durasi, kutipan izin komersial, dan tautan atribusi. Pilihan utama Summit, cadangan Dawn’s Break. Titik masuk diperkirakan dari grafik volume.
+- Menunggu pilihan dan pratinjau bersama suara Romo. Hasil berupa tautan untuk Claude.
