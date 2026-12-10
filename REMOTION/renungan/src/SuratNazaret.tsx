@@ -13,6 +13,15 @@ import { AMAN, C, msToFrame } from "./theme";
 export const NAZARET_MS = 84500;
 export const NAZARET_FRAME = msToFrame(NAZARET_MS);
 
+/** Musik 22 dB di bawah suara, naik ke 18 dB saat "Aku gembira"; pudar masuk 2 dtk dan keluar 4,5 dtk. */
+const volumeMusik = (frame: number) => {
+  const ms = (frame * 1000) / 30;
+  const dasar = 0.146 + 0.084 * prog(ms, 40000, 6000);
+  const masuk = prog(ms, 0, 2000);
+  const keluar = 1 - prog(ms, NAZARET_MS - 4500, 4500);
+  return dasar * masuk * keluar;
+};
+
 type Baris = {
   m: number;
   d: number;
@@ -318,6 +327,13 @@ export const SuratNazaret: React.FC = () => {
   return (
     <AbsoluteFill style={{ backgroundColor: C.cream }}>
       <Audio src={staticFile("surat-nazaret.mp4")} />
+      {/* Summit (Alex-Productions, CC BY 3.0): mulai 16 dtk trek agar jeda jatuh
+          sesudah "Ya." dan musik hangat kembali di detik 44 video. */}
+      <Audio
+        src={staticFile("summit.mp3")}
+        trimBefore={16 * 30}
+        volume={volumeMusik}
+      />
       {/* kertas: cahaya lembut di tengah, tepi sedikit gelap */}
       <AbsoluteFill
         style={{

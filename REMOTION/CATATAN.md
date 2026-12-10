@@ -205,3 +205,9 @@
 
 - Memperbarui MUSIK-CAPCUT.md dengan lima trek web, durasi, kutipan izin komersial, dan tautan atribusi. Pilihan utama Summit, cadangan Dawn’s Break. Titik masuk diperkirakan dari grafik volume.
 - Menunggu pilihan dan pratinjau bersama suara Romo. Hasil berupa tautan untuk Claude.
+
+## 2026-12-10, Claude (musik Summit di Surat dari Nazaret)
+
+- Diubah: atas pilihan pengguna, memasang trek "Summit" (Alex-Productions, CC BY 3.0, https://www.free-stock-music.com/alex-productions-summit.html) di komposisi `SuratNazaret`: berkas `renungan/public/summit.mp3`, mulai dari detik 16 trek, volume 22 dB di bawah suara Romo lalu naik ke 18 dB mulai detik 40 sampai 46 video, pudar masuk 2 detik dan keluar 4,5 detik (`volumeMusik` di `SuratNazaret.tsx`). Teks kredit wajib untuk deskripsi unggahan ada di `surat-dari-nazaret/KREDIT-MUSIK.txt`. Hasil render: `OUTPUT-REMOTION/surat-dari-nazaret-musik.mp4`; versi tanpa musik `surat-dari-nazaret.mp4` tidak ditimpa.
+- Diperiksa: tsc dan eslint lolos; volume diukur (suara -17,2 dBFS, musik -22,5 dBFS pada potongan), bukan didengar.
+- Belum selesai: pengguna belum mendengar hasilnya; titik mulai dan volume mungkin perlu disetel.
