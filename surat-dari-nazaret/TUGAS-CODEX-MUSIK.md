@@ -54,3 +54,12 @@ Tulis `MUSIK-CAPCUT.md` di folder ini berisi:
 5. **Hal yang tidak bisa dipastikan**, misalnya lisensi yang tidak terlihat atau trek yang tidak bisa didengar.
 
 Bahasa: Indonesia sederhana. Nama trek ditulis apa adanya dalam bahasa aslinya.
+
+## Lanjutan (10 Desember 2026): CapCut tidak bisa dibuka, cari di sumber web
+
+Kerjakan sekarang, jangan bertanya lagi. Ganti sumber dari CapCut ke situs yang bisa kamu buka sendiri: Pixabay Music, YouTube Audio Library, Free Music Archive, Incompetech, atau sejenisnya. Cari instrumen yang memenuhi kriteria di atas, lalu tulis ke `MUSIK-CAPCUT.md` (ganti bagian "belum ada judul"):
+
+- 5 trek asli yang benar-benar kamu temukan: judul, artis, tautan langsung, durasi, suasana, dan kutipan teks lisensinya dari halaman trek itu.
+- Hanya trek yang lisensinya menyebut boleh dipakai komersial di media sosial. Yang ragu, jangan dimasukkan.
+- Satu pilihan utama dan satu cadangan, dengan titik mulai trek agar suasana hangat jatuh di detik 44 video.
+- Jangan mengunduh ke proyek. Cukup tautan.
