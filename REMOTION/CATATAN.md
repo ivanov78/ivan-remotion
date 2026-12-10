@@ -173,3 +173,25 @@
 - Diubah: memeriksa hasil Codex (v1 ada halo dan latar terlalu buram; v2 disetujui) dan `KLIP-BROLL/REKOMENDASI-LAYOUT.md`. Pengguna memilih layout 1 versi Claude (bidang marun `#542F49` + judul Anton krem `#F7EDE8` 170 px, di dalam area aman, diturunkan ke y 1036-1236 agar tangan di saku tidak tertutup). `KLIP-BROLL/src/Foto.tsx` ditulis ulang memakai `public/foto/binusian-pro-v2.png`; merender `OUTPUT-REMOTION/binusian-v2.png` dan `binusian-v2.mp4` (5 detik). Komposisi `Foto` ada di `KLIP-BROLL`, bukan di `renungan/`.
 - Catatan: `binusian-potongan-v2.png` belum dipakai (layout 1 tidak menaruh tulisan di belakang orang). Hasil percobaan pertama `OUTPUT-REMOTION/binusian.png` dan `.mp4` sudah usang. Tulisan hanya "Binusian".
 - Belum selesai: menunggu pengguna menonton video; berkas `.png` di `OUTPUT-REMOTION/` tidak diabaikan Git sehingga tidak ikut di-commit.
+
+## 2026-12-09, Antigravity (video carousel foto-kolase)
+
+- Diubah: menyalin dan mengarahkan orientasi potret 10 foto dari `foto-kolase/` ke `REMOTION/renungan/public/foto-kolase/01.jpg` sampai `10.jpg` (1080 × 1918, tanpa mengubah foto asli); membuat komposisi 3D carousel baru `CarouselFoto` di `REMOTION/renungan/src/CarouselFoto.tsx` dan mendaftarkannya di `REMOTION/renungan/src/Root.tsx` (komposisi `Renungan` dan `RenunganKartun` tidak diubah); merender `OUTPUT-REMOTION/carousel-foto-kolase.mp4` (1080 × 1920, 30 fps, 650 frame / ~21,7 detik, 25 MB). Tanpa teks tambahan, nomor halaman, atau tirai penutup.
+- Diperiksa: `eslint` pada `CarouselFoto.tsx` dan `Root.tsx` lolos, `tsc` lolos tanpa galat, pratinjau diam (`out/preview-120.png`) diperiksa sebelum render penuh.
+- Belum selesai: menunggu pengguna menonton dan memutuskan apakah ingin menambah musik latar, teks/judul, atau mengubah kecepatan per foto; perubahan belum di-commit ke Git.
+
+## 2026-12-10, Claude (hapus carousel foto-kolase)
+
+- Diubah: atas permintaan pengguna, menghapus `foto-kolase/`, `REMOTION/renungan/public/foto-kolase/`, `REMOTION/renungan/src/CarouselFoto.tsx`, `OUTPUT-REMOTION/carousel-foto-kolase.mp4`, dan komposisi `CarouselFoto` di `Root.tsx`. Entri Antigravity 2026-12-09 (video carousel foto-kolase) kini tidak berlaku.
+
+## 2026-12-10, Claude (cek repo motion graphics)
+
+- Diubah: atas permintaan pengguna, memasang `tegaki@1.1.0` (MIT, animasi tulisan tangan, mendukung Remotion) lewat `npm install --save-exact --ignore-scripts` di `REMOTION/renungan` (`package.json`, `package-lock.json`). Belum dipakai di komposisi mana pun.
+- Diperiksa: 10 repo dari daftar pengguna semuanya ada dan dibaca isinya; `npm audit` 0 kerentanan, `tsc` lolos. Sembilan repo lain tidak dipasang (mesin HyperFrames, bukan Remotion, atau tidak relevan untuk renungan); rincian di memori `skill-github-motion-graphics`.
+
+## 2026-12-10, Claude (video Surat dari Nazaret)
+
+- Diubah: membuat komposisi baru `SuratNazaret` (`renungan/src/SuratNazaret.tsx`, `src/nazaret/alat.tsx`, `src/nazaret/seni.tsx`) dan mendaftarkannya di `Root.tsx`; `Renungan`, `RenunganKartun`, dan `scenes.tsx` tidak diubah. Tulisan tangan memakai tegaki (huruf Caveat, tanda tangan Italianno), 15 sketsa tergambar mengikuti suara, palet krem songke dengan pita songke atas dan bawah, tanpa tirai penutup. Hasil: `OUTPUT-REMOTION/surat-dari-nazaret.mp4` (1080 x 1920, 30 fps, 84,5 detik, 15,5 MB).
+- Bahan: `surat-dari-nazaret/surat dri nazareth.mp4` ternyata hanya audio (80 detik); disalin ke `renungan/public/surat-nazaret.mp4`. Berkas `suratdariNazareth.txt` (JSON adegan) dipakai sebagai acuan teks dan ejaan, tanpa dipakai langsung. `transkrip.mjs` kini menerima argumen ke-2 untuk nama berkas keluaran; transkrip di `src/transkrip-nazaret.json`.
+- Catatan: Whisper salah eja beberapa kata (Nasaret, gandung, tempaian, juruslamanku); teks layar memakai ejaan yang benar. Ujung kalimat pertama (setelah "lebih penuh") terdengar seperti "dari tas kantong ini" dan tidak ditampilkan di layar karena belum pasti. Waktu tulisan diselaraskan dengan jeda suara, bisa meleset sekitar 0,3 detik.
+- Belum selesai: menunggu pengguna menonton dan memberi catatan.

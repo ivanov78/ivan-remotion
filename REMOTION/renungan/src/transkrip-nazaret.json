@@ -1,0 +1,1906 @@
+[
+  {
+    "text": "Sur",
+    "startMs": 30,
+    "endMs": 800,
+    "timestampMs": 640,
+    "confidence": 0.757245
+  },
+  {
+    "text": "at",
+    "startMs": 800,
+    "endMs": 930,
+    "timestampMs": 1580,
+    "confidence": 0.998449
+  },
+  {
+    "text": " dari",
+    "startMs": 930,
+    "endMs": 1680,
+    "timestampMs": 2260,
+    "confidence": 0.968713
+  },
+  {
+    "text": " Nas",
+    "startMs": 1680,
+    "endMs": 2230,
+    "timestampMs": 2620,
+    "confidence": 0.796018
+  },
+  {
+    "text": "aret",
+    "startMs": 2230,
+    "endMs": 3000,
+    "timestampMs": 2980,
+    "confidence": 0.720733
+  },
+  {
+    "text": " El",
+    "startMs": 3000,
+    "endMs": 3430,
+    "timestampMs": 4240,
+    "confidence": 0.341452
+  },
+  {
+    "text": "is",
+    "startMs": 3430,
+    "endMs": 4010,
+    "timestampMs": 4520,
+    "confidence": 0.951669
+  },
+  {
+    "text": "abeth",
+    "startMs": 4010,
+    "endMs": 5080,
+    "timestampMs": 4840,
+    "confidence": 0.859409
+  },
+  {
+    "text": ",",
+    "startMs": 5080,
+    "endMs": 5160,
+    "timestampMs": 4840,
+    "confidence": 0.814996
+  },
+  {
+    "text": " aku",
+    "startMs": 5160,
+    "endMs": 5410,
+    "timestampMs": 5360,
+    "confidence": 0.629908
+  },
+  {
+    "text": " sed",
+    "startMs": 5410,
+    "endMs": 5660,
+    "timestampMs": 5640,
+    "confidence": 0.99017
+  },
+  {
+    "text": "ang",
+    "startMs": 5660,
+    "endMs": 5900,
+    "timestampMs": 5760,
+    "confidence": 0.99987
+  },
+  {
+    "text": " men",
+    "startMs": 5900,
+    "endMs": 6150,
+    "timestampMs": 5940,
+    "confidence": 0.789827
+  },
+  {
+    "text": "ge",
+    "startMs": 6150,
+    "endMs": 6310,
+    "timestampMs": 6040,
+    "confidence": 0.932307
+  },
+  {
+    "text": "mas",
+    "startMs": 6310,
+    "endMs": 6550,
+    "timestampMs": 6260,
+    "confidence": 0.992646
+  },
+  {
+    "text": " bek",
+    "startMs": 6550,
+    "endMs": 6910,
+    "timestampMs": 6620,
+    "confidence": 0.876859
+  },
+  {
+    "text": "al",
+    "startMs": 6910,
+    "endMs": 7020,
+    "timestampMs": 7380,
+    "confidence": 0.995116
+  },
+  {
+    "text": ",",
+    "startMs": 7020,
+    "endMs": 7590,
+    "timestampMs": 7660,
+    "confidence": 0.53743
+  },
+  {
+    "text": " tapi",
+    "startMs": 7590,
+    "endMs": 7610,
+    "timestampMs": 7840,
+    "confidence": 0.745798
+  },
+  {
+    "text": " hat",
+    "startMs": 7610,
+    "endMs": 7910,
+    "timestampMs": 8140,
+    "confidence": 0.994378
+  },
+  {
+    "text": "iku",
+    "startMs": 7910,
+    "endMs": 8220,
+    "timestampMs": 8340,
+    "confidence": 0.183695
+  },
+  {
+    "text": " lebih",
+    "startMs": 8220,
+    "endMs": 8720,
+    "timestampMs": 8680,
+    "confidence": 0.603534
+  },
+  {
+    "text": " pen",
+    "startMs": 8720,
+    "endMs": 9150,
+    "timestampMs": 8940,
+    "confidence": 0.988063
+  },
+  {
+    "text": "uh",
+    "startMs": 9150,
+    "endMs": 9220,
+    "timestampMs": 9120,
+    "confidence": 0.999865
+  },
+  {
+    "text": " dari",
+    "startMs": 9220,
+    "endMs": 9630,
+    "timestampMs": 9460,
+    "confidence": 0.989427
+  },
+  {
+    "text": " tas",
+    "startMs": 9630,
+    "endMs": 9930,
+    "timestampMs": 9900,
+    "confidence": 0.980862
+  },
+  {
+    "text": " kant",
+    "startMs": 9930,
+    "endMs": 10350,
+    "timestampMs": 10220,
+    "confidence": 0.890065
+  },
+  {
+    "text": "ong",
+    "startMs": 10350,
+    "endMs": 10640,
+    "timestampMs": 10340,
+    "confidence": 0.997759
+  },
+  {
+    "text": " ini",
+    "startMs": 10640,
+    "endMs": 10910,
+    "timestampMs": 11120,
+    "confidence": 0.986239
+  },
+  {
+    "text": ".",
+    "startMs": 10910,
+    "endMs": 11000,
+    "timestampMs": 11760,
+    "confidence": 0.791391
+  },
+  {
+    "text": " K",
+    "startMs": 11000,
+    "endMs": 11230,
+    "timestampMs": 11820,
+    "confidence": 0.885661
+  },
+  {
+    "text": "ata",
+    "startMs": 11230,
+    "endMs": 11660,
+    "timestampMs": 11960,
+    "confidence": 0.999744
+  },
+  {
+    "text": " mala",
+    "startMs": 11660,
+    "endMs": 12130,
+    "timestampMs": 12240,
+    "confidence": 0.666025
+  },
+  {
+    "text": "ikat",
+    "startMs": 12130,
+    "endMs": 12780,
+    "timestampMs": 12660,
+    "confidence": 0.976308
+  },
+  {
+    "text": ",",
+    "startMs": 12780,
+    "endMs": 13000,
+    "timestampMs": 12880,
+    "confidence": 0.915306
+  },
+  {
+    "text": " eng",
+    "startMs": 13000,
+    "endMs": 13300,
+    "timestampMs": 13020,
+    "confidence": 0.211116
+  },
+  {
+    "text": "k",
+    "startMs": 13300,
+    "endMs": 13330,
+    "timestampMs": 13020,
+    "confidence": 0.98873
+  },
+  {
+    "text": "au",
+    "startMs": 13330,
+    "endMs": 13600,
+    "timestampMs": 13060,
+    "confidence": 0.999872
+  },
+  {
+    "text": " dise",
+    "startMs": 13600,
+    "endMs": 13840,
+    "timestampMs": 13380,
+    "confidence": 0.978213
+  },
+  {
+    "text": "but",
+    "startMs": 13840,
+    "endMs": 14430,
+    "timestampMs": 13560,
+    "confidence": 0.999598
+  },
+  {
+    "text": " mand",
+    "startMs": 14430,
+    "endMs": 14480,
+    "timestampMs": 13900,
+    "confidence": 0.906036
+  },
+  {
+    "text": "ul",
+    "startMs": 14480,
+    "endMs": 14600,
+    "timestampMs": 14340,
+    "confidence": 0.75389
+  },
+  {
+    "text": ",",
+    "startMs": 14600,
+    "endMs": 14770,
+    "timestampMs": 14580,
+    "confidence": 0.777286
+  },
+  {
+    "text": " k",
+    "startMs": 14770,
+    "endMs": 14850,
+    "timestampMs": 14700,
+    "confidence": 0.981436
+  },
+  {
+    "text": "ini",
+    "startMs": 14850,
+    "endMs": 15130,
+    "timestampMs": 14780,
+    "confidence": 0.996746
+  },
+  {
+    "text": " meng",
+    "startMs": 15130,
+    "endMs": 15250,
+    "timestampMs": 15100,
+    "confidence": 0.991091
+  },
+  {
+    "text": "and",
+    "startMs": 15250,
+    "endMs": 15680,
+    "timestampMs": 15240,
+    "confidence": 0.973094
+  },
+  {
+    "text": "ung",
+    "startMs": 15680,
+    "endMs": 16000,
+    "timestampMs": 16000,
+    "confidence": 0.868666
+  },
+  {
+    "text": ".",
+    "startMs": 16000,
+    "endMs": 16000,
+    "timestampMs": 16240,
+    "confidence": 0.862462
+  },
+  {
+    "text": " Kab",
+    "startMs": 16000,
+    "endMs": 16270,
+    "timestampMs": 16460,
+    "confidence": 0.906582
+  },
+  {
+    "text": "ar",
+    "startMs": 16270,
+    "endMs": 16450,
+    "timestampMs": 16620,
+    "confidence": 0.998677
+  },
+  {
+    "text": " itu",
+    "startMs": 16450,
+    "endMs": 16730,
+    "timestampMs": 16760,
+    "confidence": 0.998315
+  },
+  {
+    "text": " mem",
+    "startMs": 16730,
+    "endMs": 16990,
+    "timestampMs": 17020,
+    "confidence": 0.99357
+  },
+  {
+    "text": "buat",
+    "startMs": 16990,
+    "endMs": 17420,
+    "timestampMs": 17180,
+    "confidence": 0.998569
+  },
+  {
+    "text": " k",
+    "startMs": 17420,
+    "endMs": 17550,
+    "timestampMs": 17460,
+    "confidence": 0.994198
+  },
+  {
+    "text": "ak",
+    "startMs": 17550,
+    "endMs": 17630,
+    "timestampMs": 17520,
+    "confidence": 0.959172
+  },
+  {
+    "text": "iku",
+    "startMs": 17630,
+    "endMs": 17900,
+    "timestampMs": 17780,
+    "confidence": 0.993581
+  },
+  {
+    "text": " ing",
+    "startMs": 17900,
+    "endMs": 18190,
+    "timestampMs": 18040,
+    "confidence": 0.984483
+  },
+  {
+    "text": "in",
+    "startMs": 18190,
+    "endMs": 18350,
+    "timestampMs": 18160,
+    "confidence": 0.999729
+  },
+  {
+    "text": " se",
+    "startMs": 18350,
+    "endMs": 18530,
+    "timestampMs": 18340,
+    "confidence": 0.970954
+  },
+  {
+    "text": "ger",
+    "startMs": 18530,
+    "endMs": 18800,
+    "timestampMs": 18500,
+    "confidence": 0.99902
+  },
+  {
+    "text": "a",
+    "startMs": 18800,
+    "endMs": 18890,
+    "timestampMs": 18560,
+    "confidence": 0.999767
+  },
+  {
+    "text": " ber",
+    "startMs": 18890,
+    "endMs": 19140,
+    "timestampMs": 18820,
+    "confidence": 0.986235
+  },
+  {
+    "text": "j",
+    "startMs": 19140,
+    "endMs": 19250,
+    "timestampMs": 18960,
+    "confidence": 0.992337
+  },
+  {
+    "text": "alan",
+    "startMs": 19250,
+    "endMs": 20000,
+    "timestampMs": 19540,
+    "confidence": 0.999949
+  },
+  {
+    "text": ".",
+    "startMs": 20000,
+    "endMs": 20000,
+    "timestampMs": 20180,
+    "confidence": 0.926199
+  },
+  {
+    "text": " Aku",
+    "startMs": 20000,
+    "endMs": 20240,
+    "timestampMs": 20380,
+    "confidence": 0.923943
+  },
+  {
+    "text": " pun",
+    "startMs": 20240,
+    "endMs": 20460,
+    "timestampMs": 20540,
+    "confidence": 0.984615
+  },
+  {
+    "text": " men",
+    "startMs": 20460,
+    "endMs": 20690,
+    "timestampMs": 20740,
+    "confidence": 0.350313
+  },
+  {
+    "text": "yim",
+    "startMs": 20690,
+    "endMs": 20920,
+    "timestampMs": 20940,
+    "confidence": 0.994012
+  },
+  {
+    "text": "pan",
+    "startMs": 20920,
+    "endMs": 21150,
+    "timestampMs": 21100,
+    "confidence": 0.999647
+  },
+  {
+    "text": " ses",
+    "startMs": 21150,
+    "endMs": 21380,
+    "timestampMs": 21400,
+    "confidence": 0.997586
+  },
+  {
+    "text": "u",
+    "startMs": 21380,
+    "endMs": 21600,
+    "timestampMs": 21560,
+    "confidence": 0.999693
+  },
+  {
+    "text": "atu",
+    "startMs": 21600,
+    "endMs": 21680,
+    "timestampMs": 21700,
+    "confidence": 0.999594
+  },
+  {
+    "text": " di",
+    "startMs": 21680,
+    "endMs": 21830,
+    "timestampMs": 21920,
+    "confidence": 0.580159
+  },
+  {
+    "text": " dalam",
+    "startMs": 21830,
+    "endMs": 22220,
+    "timestampMs": 22160,
+    "confidence": 0.994869
+  },
+  {
+    "text": " dir",
+    "startMs": 22220,
+    "endMs": 22450,
+    "timestampMs": 22380,
+    "confidence": 0.999811
+  },
+  {
+    "text": "iku",
+    "startMs": 22450,
+    "endMs": 23000,
+    "timestampMs": 22920,
+    "confidence": 0.995281
+  },
+  {
+    "text": ".",
+    "startMs": 23000,
+    "endMs": 23000,
+    "timestampMs": 23640,
+    "confidence": 0.640745
+  },
+  {
+    "text": " Bel",
+    "startMs": 23000,
+    "endMs": 23260,
+    "timestampMs": 23800,
+    "confidence": 0.877919
+  },
+  {
+    "text": "um",
+    "startMs": 23260,
+    "endMs": 23620,
+    "timestampMs": 23880,
+    "confidence": 0.991985
+  },
+  {
+    "text": " bisa",
+    "startMs": 23620,
+    "endMs": 23780,
+    "timestampMs": 24140,
+    "confidence": 0.989906
+  },
+  {
+    "text": " aku",
+    "startMs": 23780,
+    "endMs": 24040,
+    "timestampMs": 24340,
+    "confidence": 0.737921
+  },
+  {
+    "text": " j",
+    "startMs": 24040,
+    "endMs": 24120,
+    "timestampMs": 24520,
+    "confidence": 0.986965
+  },
+  {
+    "text": "el",
+    "startMs": 24120,
+    "endMs": 24290,
+    "timestampMs": 24640,
+    "confidence": 0.912654
+  },
+  {
+    "text": "ask",
+    "startMs": 24290,
+    "endMs": 24540,
+    "timestampMs": 24760,
+    "confidence": 0.999209
+  },
+  {
+    "text": "an",
+    "startMs": 24540,
+    "endMs": 24720,
+    "timestampMs": 24940,
+    "confidence": 0.999886
+  },
+  {
+    "text": " kepada",
+    "startMs": 24720,
+    "endMs": 25240,
+    "timestampMs": 25360,
+    "confidence": 0.934317
+  },
+  {
+    "text": " si",
+    "startMs": 25240,
+    "endMs": 25410,
+    "timestampMs": 25600,
+    "confidence": 0.994751
+  },
+  {
+    "text": "apa",
+    "startMs": 25410,
+    "endMs": 25670,
+    "timestampMs": 25860,
+    "confidence": 0.933481
+  },
+  {
+    "text": " pun",
+    "startMs": 25670,
+    "endMs": 26000,
+    "timestampMs": 26100,
+    "confidence": 0.997449
+  },
+  {
+    "text": ".",
+    "startMs": 26000,
+    "endMs": 26000,
+    "timestampMs": 26900,
+    "confidence": 0.755313
+  },
+  {
+    "text": " Sep",
+    "startMs": 26000,
+    "endMs": 26300,
+    "timestampMs": 27200,
+    "confidence": 0.492015
+  },
+  {
+    "text": "ert",
+    "startMs": 26300,
+    "endMs": 26590,
+    "timestampMs": 27320,
+    "confidence": 0.999077
+  },
+  {
+    "text": "i",
+    "startMs": 26590,
+    "endMs": 26860,
+    "timestampMs": 27400,
+    "confidence": 0.998917
+  },
+  {
+    "text": " bij",
+    "startMs": 26860,
+    "endMs": 26980,
+    "timestampMs": 27580,
+    "confidence": 0.829475
+  },
+  {
+    "text": "i",
+    "startMs": 26980,
+    "endMs": 27080,
+    "timestampMs": 27660,
+    "confidence": 0.988785
+  },
+  {
+    "text": " g",
+    "startMs": 27080,
+    "endMs": 27170,
+    "timestampMs": 27940,
+    "confidence": 0.967907
+  },
+  {
+    "text": "and",
+    "startMs": 27170,
+    "endMs": 27470,
+    "timestampMs": 28020,
+    "confidence": 0.983217
+  },
+  {
+    "text": "ung",
+    "startMs": 27470,
+    "endMs": 27750,
+    "timestampMs": 28140,
+    "confidence": 0.678711
+  },
+  {
+    "text": " di",
+    "startMs": 27750,
+    "endMs": 27950,
+    "timestampMs": 28320,
+    "confidence": 0.793129
+  },
+  {
+    "text": " baw",
+    "startMs": 27950,
+    "endMs": 28250,
+    "timestampMs": 28500,
+    "confidence": 0.98355
+  },
+  {
+    "text": "ah",
+    "startMs": 28250,
+    "endMs": 28430,
+    "timestampMs": 28620,
+    "confidence": 0.999897
+  },
+  {
+    "text": " tan",
+    "startMs": 28430,
+    "endMs": 28720,
+    "timestampMs": 28860,
+    "confidence": 0.983946
+  },
+  {
+    "text": "ah",
+    "startMs": 28720,
+    "endMs": 29000,
+    "timestampMs": 28980,
+    "confidence": 0.999882
+  },
+  {
+    "text": ".",
+    "startMs": 29000,
+    "endMs": 29000,
+    "timestampMs": 28980,
+    "confidence": 0.832237
+  },
+  {
+    "text": " Diam",
+    "startMs": 29600,
+    "endMs": 29660,
+    "timestampMs": 29860,
+    "confidence": 0.334427
+  },
+  {
+    "text": ",",
+    "startMs": 29660,
+    "endMs": 29980,
+    "timestampMs": 30340,
+    "confidence": 0.419818
+  },
+  {
+    "text": " tapi",
+    "startMs": 29980,
+    "endMs": 30650,
+    "timestampMs": 30660,
+    "confidence": 0.987843
+  },
+  {
+    "text": " hid",
+    "startMs": 30650,
+    "endMs": 31120,
+    "timestampMs": 30900,
+    "confidence": 0.995507
+  },
+  {
+    "text": "up",
+    "startMs": 31120,
+    "endMs": 31980,
+    "timestampMs": 31780,
+    "confidence": 0.997931
+  },
+  {
+    "text": ".",
+    "startMs": 31980,
+    "endMs": 32000,
+    "timestampMs": 32160,
+    "confidence": 0.972177
+  },
+  {
+    "text": " Sem",
+    "startMs": 32000,
+    "endMs": 32230,
+    "timestampMs": 32340,
+    "confidence": 0.96593
+  },
+  {
+    "text": "al",
+    "startMs": 32230,
+    "endMs": 32380,
+    "timestampMs": 32520,
+    "confidence": 0.709822
+  },
+  {
+    "text": "aman",
+    "startMs": 32380,
+    "endMs": 32680,
+    "timestampMs": 32640,
+    "confidence": 0.98268
+  },
+  {
+    "text": " lamp",
+    "startMs": 32680,
+    "endMs": 32980,
+    "timestampMs": 32920,
+    "confidence": 0.969979
+  },
+  {
+    "text": "u",
+    "startMs": 32980,
+    "endMs": 33050,
+    "timestampMs": 33080,
+    "confidence": 0.998974
+  },
+  {
+    "text": " min",
+    "startMs": 33050,
+    "endMs": 33280,
+    "timestampMs": 33260,
+    "confidence": 0.995533
+  },
+  {
+    "text": "y",
+    "startMs": 33280,
+    "endMs": 33350,
+    "timestampMs": 33280,
+    "confidence": 0.99979
+  },
+  {
+    "text": "ak",
+    "startMs": 33350,
+    "endMs": 33500,
+    "timestampMs": 33340,
+    "confidence": 0.999758
+  },
+  {
+    "text": " di",
+    "startMs": 33500,
+    "endMs": 33650,
+    "timestampMs": 33560,
+    "confidence": 0.991667
+  },
+  {
+    "text": " kam",
+    "startMs": 33650,
+    "endMs": 33890,
+    "timestampMs": 33800,
+    "confidence": 0.868139
+  },
+  {
+    "text": "ark",
+    "startMs": 33890,
+    "endMs": 34110,
+    "timestampMs": 33900,
+    "confidence": 0.503474
+  },
+  {
+    "text": "u",
+    "startMs": 34110,
+    "endMs": 34180,
+    "timestampMs": 34100,
+    "confidence": 0.999417
+  },
+  {
+    "text": " tidak",
+    "startMs": 34180,
+    "endMs": 34560,
+    "timestampMs": 34400,
+    "confidence": 0.992863
+  },
+  {
+    "text": " pad",
+    "startMs": 34560,
+    "endMs": 34670,
+    "timestampMs": 34660,
+    "confidence": 0.983586
+  },
+  {
+    "text": "am",
+    "startMs": 34670,
+    "endMs": 34990,
+    "timestampMs": 35600,
+    "confidence": 0.827568
+  },
+  {
+    "text": ".",
+    "startMs": 34990,
+    "endMs": 35000,
+    "timestampMs": 35680,
+    "confidence": 0.827307
+  },
+  {
+    "text": " Aku",
+    "startMs": 35000,
+    "endMs": 35720,
+    "timestampMs": 35980,
+    "confidence": 0.992055
+  },
+  {
+    "text": " tidak",
+    "startMs": 35720,
+    "endMs": 35890,
+    "timestampMs": 36280,
+    "confidence": 0.997164
+  },
+  {
+    "text": " meng",
+    "startMs": 35890,
+    "endMs": 36320,
+    "timestampMs": 36540,
+    "confidence": 0.989012
+  },
+  {
+    "text": "ert",
+    "startMs": 36320,
+    "endMs": 36680,
+    "timestampMs": 36760,
+    "confidence": 0.999114
+  },
+  {
+    "text": "i",
+    "startMs": 36680,
+    "endMs": 36760,
+    "timestampMs": 36860,
+    "confidence": 0.999767
+  },
+  {
+    "text": " sem",
+    "startMs": 36760,
+    "endMs": 37090,
+    "timestampMs": 37160,
+    "confidence": 0.981629
+  },
+  {
+    "text": "u",
+    "startMs": 37090,
+    "endMs": 37190,
+    "timestampMs": 37320,
+    "confidence": 0.99867
+  },
+  {
+    "text": "anya",
+    "startMs": 37190,
+    "endMs": 37610,
+    "timestampMs": 37640,
+    "confidence": 0.999474
+  },
+  {
+    "text": ".",
+    "startMs": 37610,
+    "endMs": 38000,
+    "timestampMs": 38400,
+    "confidence": 0.722436
+  },
+  {
+    "text": " Tapi",
+    "startMs": 38000,
+    "endMs": 38380,
+    "timestampMs": 38600,
+    "confidence": 0.990639
+  },
+  {
+    "text": " aku",
+    "startMs": 38380,
+    "endMs": 38660,
+    "timestampMs": 38920,
+    "confidence": 0.953664
+  },
+  {
+    "text": " sudah",
+    "startMs": 38660,
+    "endMs": 39130,
+    "timestampMs": 39160,
+    "confidence": 0.994382
+  },
+  {
+    "text": " ber",
+    "startMs": 39130,
+    "endMs": 39410,
+    "timestampMs": 39420,
+    "confidence": 0.983759
+  },
+  {
+    "text": "k",
+    "startMs": 39410,
+    "endMs": 39550,
+    "timestampMs": 39560,
+    "confidence": 0.972173
+  },
+  {
+    "text": "ata",
+    "startMs": 39550,
+    "endMs": 39780,
+    "timestampMs": 39700,
+    "confidence": 0.99931
+  },
+  {
+    "text": ",",
+    "startMs": 39780,
+    "endMs": 40030,
+    "timestampMs": 40500,
+    "confidence": 0.600855
+  },
+  {
+    "text": " \"",
+    "startMs": 40030,
+    "endMs": 40030,
+    "timestampMs": 40500,
+    "confidence": 0.634017
+  },
+  {
+    "text": "Ya",
+    "startMs": 40030,
+    "endMs": 40420,
+    "timestampMs": 40500,
+    "confidence": 0.869352
+  },
+  {
+    "text": ".\"",
+    "startMs": 40420,
+    "endMs": 41000,
+    "timestampMs": 41260,
+    "confidence": 0.403212
+  },
+  {
+    "text": " A",
+    "startMs": 41000,
+    "endMs": 41220,
+    "timestampMs": 41480,
+    "confidence": 0.965204
+  },
+  {
+    "text": "neh",
+    "startMs": 41220,
+    "endMs": 41460,
+    "timestampMs": 41620,
+    "confidence": 0.993178
+  },
+  {
+    "text": "nya",
+    "startMs": 41460,
+    "endMs": 42050,
+    "timestampMs": 41880,
+    "confidence": 0.978082
+  },
+  {
+    "text": ",",
+    "startMs": 42050,
+    "endMs": 42150,
+    "timestampMs": 42220,
+    "confidence": 0.742106
+  },
+  {
+    "text": " aku",
+    "startMs": 42150,
+    "endMs": 42410,
+    "timestampMs": 42520,
+    "confidence": 0.979645
+  },
+  {
+    "text": " tidak",
+    "startMs": 42410,
+    "endMs": 43060,
+    "timestampMs": 42860,
+    "confidence": 0.993081
+  },
+  {
+    "text": " tak",
+    "startMs": 43060,
+    "endMs": 43170,
+    "timestampMs": 43160,
+    "confidence": 0.996995
+  },
+  {
+    "text": "ut",
+    "startMs": 43170,
+    "endMs": 44000,
+    "timestampMs": 43500,
+    "confidence": 0.999405
+  },
+  {
+    "text": ".",
+    "startMs": 44000,
+    "endMs": 44000,
+    "timestampMs": 44140,
+    "confidence": 0.94391
+  },
+  {
+    "text": " Aku",
+    "startMs": 44000,
+    "endMs": 44370,
+    "timestampMs": 44500,
+    "confidence": 0.995566
+  },
+  {
+    "text": " gem",
+    "startMs": 44370,
+    "endMs": 44730,
+    "timestampMs": 44800,
+    "confidence": 0.998277
+  },
+  {
+    "text": "b",
+    "startMs": 44730,
+    "endMs": 44860,
+    "timestampMs": 44940,
+    "confidence": 0.997522
+  },
+  {
+    "text": "ira",
+    "startMs": 44860,
+    "endMs": 45220,
+    "timestampMs": 45460,
+    "confidence": 0.999687
+  },
+  {
+    "text": ",",
+    "startMs": 45220,
+    "endMs": 45650,
+    "timestampMs": 45740,
+    "confidence": 0.579637
+  },
+  {
+    "text": " just",
+    "startMs": 45650,
+    "endMs": 46000,
+    "timestampMs": 46060,
+    "confidence": 0.990373
+  },
+  {
+    "text": "ru",
+    "startMs": 46000,
+    "endMs": 46210,
+    "timestampMs": 46240,
+    "confidence": 0.995748
+  },
+  {
+    "text": " sel",
+    "startMs": 46210,
+    "endMs": 46580,
+    "timestampMs": 46420,
+    "confidence": 0.936561
+  },
+  {
+    "text": "agi",
+    "startMs": 46580,
+    "endMs": 46950,
+    "timestampMs": 46760,
+    "confidence": 0.999685
+  },
+  {
+    "text": " masih",
+    "startMs": 46950,
+    "endMs": 47570,
+    "timestampMs": 47360,
+    "confidence": 0.996613
+  },
+  {
+    "text": " men",
+    "startMs": 47570,
+    "endMs": 47960,
+    "timestampMs": 47620,
+    "confidence": 0.992029
+  },
+  {
+    "text": "ung",
+    "startMs": 47960,
+    "endMs": 48310,
+    "timestampMs": 47820,
+    "confidence": 0.999418
+  },
+  {
+    "text": "gu",
+    "startMs": 48310,
+    "endMs": 48970,
+    "timestampMs": 48080,
+    "confidence": 0.987522
+  },
+  {
+    "text": ".",
+    "startMs": 48970,
+    "endMs": 49000,
+    "timestampMs": 49000,
+    "confidence": 0.992737
+  },
+  {
+    "text": " P",
+    "startMs": 49000,
+    "endMs": 49080,
+    "timestampMs": 49180,
+    "confidence": 0.953283
+  },
+  {
+    "text": "agi",
+    "startMs": 49080,
+    "endMs": 49340,
+    "timestampMs": 49280,
+    "confidence": 0.993098
+  },
+  {
+    "text": " ini",
+    "startMs": 49340,
+    "endMs": 49600,
+    "timestampMs": 49500,
+    "confidence": 0.995725
+  },
+  {
+    "text": " tem",
+    "startMs": 49600,
+    "endMs": 49860,
+    "timestampMs": 49780,
+    "confidence": 0.921765
+  },
+  {
+    "text": "pa",
+    "startMs": 49860,
+    "endMs": 50030,
+    "timestampMs": 49940,
+    "confidence": 0.414072
+  },
+  {
+    "text": "ian",
+    "startMs": 50030,
+    "endMs": 50290,
+    "timestampMs": 50080,
+    "confidence": 0.984714
+  },
+  {
+    "text": " di",
+    "startMs": 50290,
+    "endMs": 50460,
+    "timestampMs": 50300,
+    "confidence": 0.982613
+  },
+  {
+    "text": " sum",
+    "startMs": 50460,
+    "endMs": 50720,
+    "timestampMs": 50540,
+    "confidence": 0.733675
+  },
+  {
+    "text": "ur",
+    "startMs": 50720,
+    "endMs": 50890,
+    "timestampMs": 50700,
+    "confidence": 0.937339
+  },
+  {
+    "text": " ter",
+    "startMs": 50890,
+    "endMs": 51140,
+    "timestampMs": 50900,
+    "confidence": 0.870612
+  },
+  {
+    "text": "asa",
+    "startMs": 51140,
+    "endMs": 51390,
+    "timestampMs": 51120,
+    "confidence": 0.76385
+  },
+  {
+    "text": " ring",
+    "startMs": 51390,
+    "endMs": 51750,
+    "timestampMs": 51340,
+    "confidence": 0.992856
+  },
+  {
+    "text": "an",
+    "startMs": 51750,
+    "endMs": 52000,
+    "timestampMs": 52000,
+    "confidence": 0.99946
+  },
+  {
+    "text": ".",
+    "startMs": 52000,
+    "endMs": 52000,
+    "timestampMs": 52440,
+    "confidence": 0.817872
+  },
+  {
+    "text": " Ada",
+    "startMs": 52000,
+    "endMs": 52310,
+    "timestampMs": 52540,
+    "confidence": 0.985804
+  },
+  {
+    "text": " lag",
+    "startMs": 52310,
+    "endMs": 52560,
+    "timestampMs": 52760,
+    "confidence": 0.997571
+  },
+  {
+    "text": "u",
+    "startMs": 52560,
+    "endMs": 52650,
+    "timestampMs": 52860,
+    "confidence": 0.999855
+  },
+  {
+    "text": " yang",
+    "startMs": 52650,
+    "endMs": 53020,
+    "timestampMs": 53020,
+    "confidence": 0.989006
+  },
+  {
+    "text": " mul",
+    "startMs": 53020,
+    "endMs": 53330,
+    "timestampMs": 53140,
+    "confidence": 0.990365
+  },
+  {
+    "text": "ai",
+    "startMs": 53330,
+    "endMs": 53500,
+    "timestampMs": 53300,
+    "confidence": 0.9995
+  },
+  {
+    "text": " tub",
+    "startMs": 53500,
+    "endMs": 53810,
+    "timestampMs": 53580,
+    "confidence": 0.801459
+  },
+  {
+    "text": "uh",
+    "startMs": 53810,
+    "endMs": 53940,
+    "timestampMs": 53700,
+    "confidence": 0.999886
+  },
+  {
+    "text": " di",
+    "startMs": 53940,
+    "endMs": 54200,
+    "timestampMs": 53900,
+    "confidence": 0.945271
+  },
+  {
+    "text": " dad",
+    "startMs": 54200,
+    "endMs": 54390,
+    "timestampMs": 54040,
+    "confidence": 0.528909
+  },
+  {
+    "text": "aku",
+    "startMs": 54390,
+    "endMs": 54660,
+    "timestampMs": 54500,
+    "confidence": 0.946313
+  },
+  {
+    "text": ".",
+    "startMs": 54660,
+    "endMs": 55000,
+    "timestampMs": 54980,
+    "confidence": 0.959836
+  },
+  {
+    "text": " Hat",
+    "startMs": 55070,
+    "endMs": 55320,
+    "timestampMs": 55560,
+    "confidence": 0.740488
+  },
+  {
+    "text": "iku",
+    "startMs": 55320,
+    "endMs": 55560,
+    "timestampMs": 55820,
+    "confidence": 0.99795
+  },
+  {
+    "text": " ber",
+    "startMs": 55560,
+    "endMs": 55840,
+    "timestampMs": 56040,
+    "confidence": 0.98691
+  },
+  {
+    "text": "ge",
+    "startMs": 55840,
+    "endMs": 56030,
+    "timestampMs": 56220,
+    "confidence": 0.878833
+  },
+  {
+    "text": "mb",
+    "startMs": 56030,
+    "endMs": 56220,
+    "timestampMs": 56320,
+    "confidence": 0.996622
+  },
+  {
+    "text": "ira",
+    "startMs": 56220,
+    "endMs": 56550,
+    "timestampMs": 56500,
+    "confidence": 0.960153
+  },
+  {
+    "text": " karena",
+    "startMs": 56550,
+    "endMs": 57070,
+    "timestampMs": 56920,
+    "confidence": 0.773115
+  },
+  {
+    "text": " Allah",
+    "startMs": 57070,
+    "endMs": 57540,
+    "timestampMs": 57460,
+    "confidence": 0.807454
+  },
+  {
+    "text": " jur",
+    "startMs": 57540,
+    "endMs": 57820,
+    "timestampMs": 57780,
+    "confidence": 0.69009
+  },
+  {
+    "text": "us",
+    "startMs": 57820,
+    "endMs": 58010,
+    "timestampMs": 58040,
+    "confidence": 0.842878
+  },
+  {
+    "text": "lam",
+    "startMs": 58010,
+    "endMs": 58390,
+    "timestampMs": 58360,
+    "confidence": 0.780591
+  },
+  {
+    "text": "ank",
+    "startMs": 58390,
+    "endMs": 58660,
+    "timestampMs": 58500,
+    "confidence": 0.692767
+  },
+  {
+    "text": "u",
+    "startMs": 58660,
+    "endMs": 58660,
+    "timestampMs": 59480,
+    "confidence": 0.999908
+  },
+  {
+    "text": ".",
+    "startMs": 58660,
+    "endMs": 59000,
+    "timestampMs": 60020,
+    "confidence": 0.986749
+  },
+  {
+    "text": " Pen",
+    "startMs": 59000,
+    "endMs": 59890,
+    "timestampMs": 60300,
+    "confidence": 0.987381
+  },
+  {
+    "text": "ant",
+    "startMs": 59890,
+    "endMs": 59950,
+    "timestampMs": 60440,
+    "confidence": 0.957899
+  },
+  {
+    "text": "ian",
+    "startMs": 59950,
+    "endMs": 60350,
+    "timestampMs": 60740,
+    "confidence": 0.999094
+  },
+  {
+    "text": " ter",
+    "startMs": 60350,
+    "endMs": 60820,
+    "timestampMs": 61080,
+    "confidence": 0.966949
+  },
+  {
+    "text": "asa",
+    "startMs": 60820,
+    "endMs": 61220,
+    "timestampMs": 61300,
+    "confidence": 0.999325
+  },
+  {
+    "text": " ber",
+    "startMs": 61220,
+    "endMs": 61540,
+    "timestampMs": 61620,
+    "confidence": 0.992542
+  },
+  {
+    "text": "at",
+    "startMs": 61540,
+    "endMs": 61980,
+    "timestampMs": 62240,
+    "confidence": 0.9972
+  },
+  {
+    "text": " b",
+    "startMs": 61980,
+    "endMs": 62280,
+    "timestampMs": 62460,
+    "confidence": 0.423855
+  },
+  {
+    "text": "ila",
+    "startMs": 62280,
+    "endMs": 62310,
+    "timestampMs": 62520,
+    "confidence": 0.994101
+  },
+  {
+    "text": " dip",
+    "startMs": 62310,
+    "endMs": 62550,
+    "timestampMs": 62880,
+    "confidence": 0.69633
+  },
+  {
+    "text": "ik",
+    "startMs": 62550,
+    "endMs": 62820,
+    "timestampMs": 63160,
+    "confidence": 0.993441
+  },
+  {
+    "text": "ul",
+    "startMs": 62820,
+    "endMs": 62850,
+    "timestampMs": 63260,
+    "confidence": 0.975595
+  },
+  {
+    "text": " se",
+    "startMs": 62850,
+    "endMs": 63020,
+    "timestampMs": 63520,
+    "confidence": 0.91363
+  },
+  {
+    "text": "orang",
+    "startMs": 63020,
+    "endMs": 63400,
+    "timestampMs": 63660,
+    "confidence": 0.999157
+  },
+  {
+    "text": " dir",
+    "startMs": 63400,
+    "endMs": 63650,
+    "timestampMs": 63940,
+    "confidence": 0.998325
+  },
+  {
+    "text": "i",
+    "startMs": 63650,
+    "endMs": 63710,
+    "timestampMs": 64620,
+    "confidence": 0.871765
+  },
+  {
+    "text": ".",
+    "startMs": 63710,
+    "endMs": 64000,
+    "timestampMs": 64820,
+    "confidence": 0.939175
+  },
+  {
+    "text": " Karena",
+    "startMs": 64000,
+    "endMs": 64770,
+    "timestampMs": 65060,
+    "confidence": 0.899318
+  },
+  {
+    "text": " itu",
+    "startMs": 64770,
+    "endMs": 64940,
+    "timestampMs": 65340,
+    "confidence": 0.995778
+  },
+  {
+    "text": " aku",
+    "startMs": 64940,
+    "endMs": 65250,
+    "timestampMs": 65560,
+    "confidence": 0.943475
+  },
+  {
+    "text": " mem",
+    "startMs": 65250,
+    "endMs": 65560,
+    "timestampMs": 65840,
+    "confidence": 0.989948
+  },
+  {
+    "text": "ili",
+    "startMs": 65560,
+    "endMs": 65870,
+    "timestampMs": 66020,
+    "confidence": 0.999249
+  },
+  {
+    "text": "h",
+    "startMs": 65870,
+    "endMs": 66220,
+    "timestampMs": 66160,
+    "confidence": 0.999882
+  },
+  {
+    "text": " ber",
+    "startMs": 66220,
+    "endMs": 66280,
+    "timestampMs": 66460,
+    "confidence": 0.985342
+  },
+  {
+    "text": "j",
+    "startMs": 66280,
+    "endMs": 66380,
+    "timestampMs": 66620,
+    "confidence": 0.991764
+  },
+  {
+    "text": "alan",
+    "startMs": 66380,
+    "endMs": 66850,
+    "timestampMs": 66840,
+    "confidence": 0.999907
+  },
+  {
+    "text": " ke",
+    "startMs": 66850,
+    "endMs": 67010,
+    "timestampMs": 67080,
+    "confidence": 0.901624
+  },
+  {
+    "text": "pad",
+    "startMs": 67010,
+    "endMs": 67290,
+    "timestampMs": 67220,
+    "confidence": 0.970636
+  },
+  {
+    "text": "am",
+    "startMs": 67290,
+    "endMs": 67380,
+    "timestampMs": 67380,
+    "confidence": 0.998433
+  },
+  {
+    "text": "u",
+    "startMs": 67380,
+    "endMs": 67630,
+    "timestampMs": 68320,
+    "confidence": 0.996696
+  },
+  {
+    "text": ".",
+    "startMs": 67630,
+    "endMs": 68000,
+    "timestampMs": 68740,
+    "confidence": 0.994347
+  },
+  {
+    "text": " Mul",
+    "startMs": 68000,
+    "endMs": 68660,
+    "timestampMs": 68920,
+    "confidence": 0.994027
+  },
+  {
+    "text": "ai",
+    "startMs": 68660,
+    "endMs": 68700,
+    "timestampMs": 69020,
+    "confidence": 0.99963
+  },
+  {
+    "text": " hari",
+    "startMs": 68700,
+    "endMs": 69270,
+    "timestampMs": 69300,
+    "confidence": 0.998578
+  },
+  {
+    "text": " ini",
+    "startMs": 69270,
+    "endMs": 69670,
+    "timestampMs": 70040,
+    "confidence": 0.99681
+  },
+  {
+    "text": ",",
+    "startMs": 69670,
+    "endMs": 70210,
+    "timestampMs": 70320,
+    "confidence": 0.780949
+  },
+  {
+    "text": " pen",
+    "startMs": 70210,
+    "endMs": 70310,
+    "timestampMs": 70540,
+    "confidence": 0.95123
+  },
+  {
+    "text": "ant",
+    "startMs": 70310,
+    "endMs": 70610,
+    "timestampMs": 70660,
+    "confidence": 0.996227
+  },
+  {
+    "text": "ian",
+    "startMs": 70610,
+    "endMs": 70910,
+    "timestampMs": 70820,
+    "confidence": 0.999767
+  },
+  {
+    "text": " kita",
+    "startMs": 70910,
+    "endMs": 71560,
+    "timestampMs": 71480,
+    "confidence": 0.99851
+  },
+  {
+    "text": " tidak",
+    "startMs": 71560,
+    "endMs": 71930,
+    "timestampMs": 72000,
+    "confidence": 0.995108
+  },
+  {
+    "text": " lagi",
+    "startMs": 71930,
+    "endMs": 72250,
+    "timestampMs": 72380,
+    "confidence": 0.991628
+  },
+  {
+    "text": " se",
+    "startMs": 72250,
+    "endMs": 72440,
+    "timestampMs": 72680,
+    "confidence": 0.920474
+  },
+  {
+    "text": "pi",
+    "startMs": 72440,
+    "endMs": 72630,
+    "timestampMs": 73080,
+    "confidence": 0.68894
+  },
+  {
+    "text": ".",
+    "startMs": 72630,
+    "endMs": 73000,
+    "timestampMs": 74020,
+    "confidence": 0.992252
+  },
+  {
+    "text": " T",
+    "startMs": 73000,
+    "endMs": 73160,
+    "timestampMs": 74140,
+    "confidence": 0.99035
+  },
+  {
+    "text": "ung",
+    "startMs": 73160,
+    "endMs": 73490,
+    "timestampMs": 74200,
+    "confidence": 0.99644
+  },
+  {
+    "text": "gu",
+    "startMs": 73490,
+    "endMs": 73940,
+    "timestampMs": 74300,
+    "confidence": 0.9969
+  },
+  {
+    "text": " aku",
+    "startMs": 73940,
+    "endMs": 74100,
+    "timestampMs": 74600,
+    "confidence": 0.992415
+  },
+  {
+    "text": " di",
+    "startMs": 74100,
+    "endMs": 74350,
+    "timestampMs": 74920,
+    "confidence": 0.992712
+  },
+  {
+    "text": "amp",
+    "startMs": 74350,
+    "endMs": 74720,
+    "timestampMs": 75060,
+    "confidence": 0.115747
+  },
+  {
+    "text": "ang",
+    "startMs": 74720,
+    "endMs": 75230,
+    "timestampMs": 75160,
+    "confidence": 0.842242
+  },
+  {
+    "text": " pint",
+    "startMs": 75230,
+    "endMs": 75600,
+    "timestampMs": 75580,
+    "confidence": 0.982954
+  },
+  {
+    "text": "u",
+    "startMs": 75600,
+    "endMs": 75710,
+    "timestampMs": 75760,
+    "confidence": 0.999264
+  },
+  {
+    "text": " rumah",
+    "startMs": 75710,
+    "endMs": 76520,
+    "timestampMs": 76180,
+    "confidence": 0.990167
+  },
+  {
+    "text": "mu",
+    "startMs": 76520,
+    "endMs": 76570,
+    "timestampMs": 76520,
+    "confidence": 0.998382
+  },
+  {
+    "text": ",",
+    "startMs": 76570,
+    "endMs": 76810,
+    "timestampMs": 76700,
+    "confidence": 0.794019
+  },
+  {
+    "text": " El",
+    "startMs": 76810,
+    "endMs": 77050,
+    "timestampMs": 76840,
+    "confidence": 0.960358
+  },
+  {
+    "text": "is",
+    "startMs": 77050,
+    "endMs": 77300,
+    "timestampMs": 77020,
+    "confidence": 0.999222
+  },
+  {
+    "text": "abeth",
+    "startMs": 77300,
+    "endMs": 78000,
+    "timestampMs": 77440,
+    "confidence": 0.998555
+  },
+  {
+    "text": ".",
+    "startMs": 78000,
+    "endMs": 78000,
+    "timestampMs": 78460,
+    "confidence": 0.878847
+  },
+  {
+    "text": " Maria",
+    "startMs": 78000,
+    "endMs": 81000,
+    "timestampMs": 79220,
+    "confidence": 0.755267
+  }
+]

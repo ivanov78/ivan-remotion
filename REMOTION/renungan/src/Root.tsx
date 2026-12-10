@@ -1,5 +1,6 @@
 import { Composition } from "remotion";
 import { Renungan } from "./Renungan";
+import { NAZARET_FRAME, SuratNazaret } from "./SuratNazaret";
 import { PALET, PENUTUP, TOTAL_MS } from "./scenes";
 import { TIRAI_MS } from "./TiraiPenutup";
 import { FPS, msToFrame } from "./theme";
@@ -30,6 +31,14 @@ export const RemotionRoot: React.FC = () => {
           height={1920}
         />
       ))}
+      <Composition
+        id="SuratNazaret"
+        component={SuratNazaret}
+        durationInFrames={NAZARET_FRAME}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
     </>
   );
 };

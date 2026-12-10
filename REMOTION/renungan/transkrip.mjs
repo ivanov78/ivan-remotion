@@ -1,5 +1,6 @@
 // Pakai: node transkrip.mjs public/video.mp4
-// Hasil: src/transkrip.json (teks dengan waktu per kata)
+// Hasil: src/transkrip.json, atau berkas ke-2 bila disebut:
+//   node transkrip.mjs public/video.mp4 src/transkrip-lain.json
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
@@ -40,6 +41,6 @@ const output = await transcribe({
 });
 
 const { captions } = toCaptions({ whisperCppOutput: output });
-fs.writeFileSync("src/transkrip.json", JSON.stringify(captions, null, 2));
+fs.writeFileSync(process.argv[3] ?? "src/transkrip.json", JSON.stringify(captions, null, 2));
 fs.rmSync(wav);
 console.log(captions.map((c) => `${c.startMs}\t${c.endMs}\t${c.text}`).join("\n"));
