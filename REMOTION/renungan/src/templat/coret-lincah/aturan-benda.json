@@ -1,0 +1,21 @@
+{
+  "aturan": [
+    { "cocok": "beton|celah|trotoar|retak", "lantai": "beton" },
+    { "cocok": "rumput|taman|kebun|ladang", "lantai": "rumput" },
+    { "cocok": "bunga|berbunga|mekar|tumbuh|kuncup|menanam|ditanam|tunas", "benda": "bunga" },
+    { "cocok": "benih|biji|angin|terbang|menjatuhkan|jatuh", "benda": ["benih", "angin"] },
+    { "cocok": "tanah|akar|subur", "benda": "tanah" },
+    { "cocok": "sempit|ruang|terbatas|sesak|terjepit", "benda": "sempit" },
+    { "cocok": "siram|menyiram|air|hujan", "benda": "penyiram" },
+    { "cocok": "pagi|matahari|cahaya|fajar|terang", "benda": "matahari" },
+    { "cocok": "kota|kehidupan|dunia|orang lain|jalan", "benda": "kota" },
+    { "cocok": "siapa|\\?|pernahkah|mengapa|kenapa", "benda": "tanya" },
+    { "cocok": "bahagia|kebahagiaan|cinta|sukacita|syukur|sempurna", "benda": "hati" },
+    { "cocok": "tuhan|ilahi|rahmat|surga|berkat", "benda": "sinar" },
+    { "cocok": "memikirkan|gagasan|ide |sadar|mengerti", "benda": "lampu" }
+  ],
+  "mekarKata": "berbunga|mekar|indah|bunga kecil",
+  "kosongKata": "tidak ada yang menyiram|tak ada yang menyiram|tidak disiram",
+  "karusel": ["tanah", "sempit", "penyiram", "bunga", "benih", "matahari", "hati", "lampu"],
+  "bawaan": "awan"
+}

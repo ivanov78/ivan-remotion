@@ -1,0 +1,9 @@
+{
+  "targetLufs": -38,
+  "lowpassHz": 4500,
+  "fadeMasukDetik": 0.15,
+  "fadeKeluarDetik": 0.3,
+  "tekan": { "id": "titik", "dur": 540, "offset": 0 },
+  "sapuan": { "id": "sapuan", "dur": 700, "offset": -150 },
+  "jalan": { "id": "langkah", "dur": 3600, "offset": 200 }
+}

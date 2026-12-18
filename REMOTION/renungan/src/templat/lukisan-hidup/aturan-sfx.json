@@ -1,0 +1,15 @@
+{
+  "targetLufs": -38,
+  "lowpassHz": 4500,
+  "fadeMasukDetik": 0.4,
+  "fadeKeluarDetik": 1,
+  "aturan": [
+    { "cocok": "berjalan|melangkah|langkah|jalan", "id": "langkah", "offset": 300, "dur": 3600 },
+    { "cocok": "angin|tertiup|benih|melayang", "id": "angin", "offset": 0, "dur": 12000 },
+    { "cocok": "mekar|berbunga|cahaya|matahari", "id": "kilau", "offset": 0, "dur": 3600 },
+    { "cocok": "pagi|burung|fajar|mekar", "id": "burung", "offset": 300, "dur": 7000 },
+    { "cocok": "jatuh|tegas|mengangkat kepala", "id": "titik", "offset": 100, "dur": 540 },
+    { "cocok": "kain|kardigan|memikul|tas", "id": "kain", "offset": 300, "dur": 1400 },
+    { "cocok": "retakan menyala|menyala", "id": "kilau", "offset": 600, "dur": 3000 }
+  ]
+}

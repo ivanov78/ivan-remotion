@@ -1,0 +1,34 @@
+# Templat "Tokoh Hidup" (baru, status uji)
+
+Untuk episode yang diisi tokoh kartun PNG transparan tanpa latar bergambar. Latar hanya warna krem polos dengan cahaya lembut. Tokoh diberi animasi halus, caption sinkron kata, dan SFX lembut.
+
+## Pakai
+Syarat: tahap 1 selesai (`transcript/kata.json`, `audio/final.wav`, `audio/duck.json`) dan PNG transparan di `PROJECTS/ID/kartun/` (atau `--kartun FOLDER`).
+
+```
+node REMOTION/renungan/tokoh-hidup.mjs ID --render
+```
+Opsi: `--rev th-r02` versi baru, `--cuplikan DETIK` render awal saja, `--atur-ulang` membuat ulang adegan.json. Hasil di `out/ID/tokoh-hidup-REV.mp4`. Perlu Python dengan Pillow.
+
+Langkah otomatis: PNG dipotong ke kotak isi dan dikecilkan, narasi dibagi per kalimat sebanyak gambar (urutan nama berkas), jenis gambar ditebak dari bentuknya, lalu render dan campur SFX.
+
+## Animasi (sengaja kecil)
+- masuk dengan pantulan pegas pendek, keluar memudar di akhir adegan
+- `tokoh` (badan penuh): bernapas dari kaki, goyang kurang dari 1 derajat, bayangan lantai
+- `separuh` (setengah badan): napas dari dasar, melayang sangat pelan, tanpa bayangan lantai
+- `benda` (benda, grafik, banyak elemen): melayang dan miring pelan
+- kamera mendorong 3,5 persen sepanjang adegan
+
+## Yang bisa disetel
+`PROJECTS/ID/tokoh-hidup/adegan.json`: tiap adegan punya `file`, `jenis`, `balik` (cermin), `startMs`; ada juga `warna`. Tidak ditimpa tanpa `--atur-ulang`. SFX di `aturan-sfx.json`.
+
+## Gaya gambar
+Gaya komik semi-realistis Kitab Suci pilihan Romo. Rujukan `rujukan-gaya.png`, aturan berkas dan prompt di [BRIEF-GAMBAR.md](BRIEF-GAMBAR.md). Hanya PNG transparan, satu tokoh per adegan, tanpa latar. PNG kartun kemeja merah di `public/kartun` hanya bahan uji.
+
+## Aturan
+- Tanpa musik kecuali diminta. SFX lembut -38 LUFS, jangan dinaikkan.
+- Gambar tokoh orisinal proyek, tanpa tanda air atau logo pihak lain. Kirim gambar ke layanan luar hanya dengan izin.
+- Tokoh bermata dan bermulut statis. Kedip dan bicara butuh gambar terpisah per lapisan (brief Antigravity belum dibuat).
+
+## Batas uji
+Diuji pada cuplikan 20 detik memakai 15 PNG di `public/kartun` pada narasi episode lain, jadi gambar tidak cocok dengan isi cerita. Hanya bingkai diam dan level audio yang diperiksa. Gerak penuh belum ditonton.

@@ -1,0 +1,7 @@
+{
+  "targetLufs": -38,
+  "lowpassHz": 4500,
+  "fadeMasukDetik": 0.15,
+  "fadeKeluarDetik": 0.3,
+  "ganti": { "id": "sapuan", "dur": 700, "offset": -120 }
+}

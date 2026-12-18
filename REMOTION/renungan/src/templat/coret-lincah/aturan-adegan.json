@@ -1,0 +1,30 @@
+{
+  "lantaiY": 1600,
+  "skala": 1.5,
+  "pose": [
+    { "cocok": "\\?|siapa|mengapa|kenapa|pernahkah|bagaimana", "pose": "pikir", "emosi": "bingung" },
+    { "cocok": "tidak|sedikit|sempit|terbatas|sulit|berat|lelah|sedih|salah|takut|gelap", "pose": "sedih", "emosi": "sedih" },
+    { "cocok": "berbunga|tumbuh|indah|bahagia|sukacita|senang|berhasil|menang|cinta|syukur", "pose": "gembira", "emosi": "senang" },
+    { "cocok": "tiba-tiba|ternyata|mendadak|kaget|namun", "pose": "kaget", "emosi": "kaget" },
+    { "cocok": "lihat|perhatikan|ingatlah|inilah|ketahuilah", "pose": "tunjuk", "emosi": "netral" },
+    { "cocok": "berjalan|menuju|melangkah|pergi|perjalanan|jalan", "pose": "jalan", "emosi": "netral" },
+    { "cocok": "lari|segera|cepat|bergegas", "pose": "lari", "emosi": "senang" },
+    { "cocok": "lega|tenang|damai|hening|istirah", "pose": "idle", "emosi": "lega" }
+  ],
+  "siklus": [
+    { "pose": "idle", "emosi": "netral" },
+    { "pose": "jalan", "emosi": "netral" },
+    { "pose": "tunjuk", "emosi": "senang" },
+    { "pose": "idle", "emosi": "lega" }
+  ],
+  "palet": {
+    "senang": { "a": "#FFD166", "b": "#F9A03F", "teks": "#FFFFFF", "aksen": "#E63946", "syal": "#E63946", "sapuan": "#E63946" },
+    "sedih": { "a": "#3A5BA0", "b": "#22345E", "teks": "#FFFFFF", "aksen": "#FFD166", "syal": "#FF7B00", "sapuan": "#FFD166" },
+    "bingung": { "a": "#8E6BBF", "b": "#5B4291", "teks": "#FFFFFF", "aksen": "#FFD166", "syal": "#FF7B00", "sapuan": "#FFD166" },
+    "kaget": { "a": "#EF476F", "b": "#B5179E", "teks": "#FFFFFF", "aksen": "#FFE66D", "syal": "#FFD23F", "sapuan": "#FFE66D" },
+    "marah": { "a": "#D62828", "b": "#6A040F", "teks": "#FFFFFF", "aksen": "#FFD166", "syal": "#FFD23F", "sapuan": "#FFD166" },
+    "netral": { "a": "#2EC4B6", "b": "#1B8A9A", "teks": "#FFFFFF", "aksen": "#FFE66D", "syal": "#FF7B00", "sapuan": "#FF9F1C" },
+    "lega": { "a": "#F7B267", "b": "#F4845F", "teks": "#FFFFFF", "aksen": "#2B2D42", "syal": "#D62828", "sapuan": "#2B2D42" }
+  },
+  "kataTakTekan": "yang|dengan|untuk|dalam|dari|pada|akan|atau|juga|adalah|itu|ini|kita|kamu|saya|tidak|sedang|bahkan|namun|sebab|karena|supaya|hingga"
+}
