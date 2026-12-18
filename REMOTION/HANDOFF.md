@@ -2,6 +2,10 @@
 
 Ikuti [alur kerja](MOTION-GUIDE.md). Entri terbaru di atas. Awali pekerjaan dengan entri baru, ubah hanya entri sendiri dan baca ulang sebelum menyimpan. Jika tugas aktif milik pihak lain, pilih ruang kerja yang tidak bertumpang tindih atau tunggu serah terima. Hindari menyalin berkas versi lama ke atas perubahan baru.
 
+## 2026-12-18 • tumbuh-di-tempat-yang-salah-34f9a5ad • tahap 2 untuk templat Tokoh Hidup • Claude Code • selesai, menunggu Antigravity (tahap 3)
+
+Daftar gambar (storyboard/daftar-gambar.md) dan brief (storyboard/BRIEF-ANTIGRAVITY-gambar.md) di PROJECTS/ID: 12 PNG transparan 01 sampai 12 ke PROJECTS/ID/kartun, gaya komik semi-realistis (rujukan src/templat/tokoh-hidup/rujukan-gaya.png), tokoh Sari. Pemeriksa: python -I REMOTION/renungan/periksa-kartun.py FOLDER 12. Belum ada gambar. Setelah serah, Claude Code menjalankan tokoh-hidup.mjs. Audio dan gerak belum ditonton.
+
 ## 2026-12-18 • Templat Tokoh Hidup • dibuat, uji • Claude Code • selesai sebagian
 
 Templat baru untuk tokoh kartun PNG transparan tanpa latar bergambar: src/templat/tokoh-hidup, tokoh-hidup.mjs. Uji: cuplikan 20 s dengan 15 PNG public/kartun pada narasi tumbuh-di-tempat-yang-salah (gambar tak cocok isi), -17,5 LUFS, bingkai diam diperiksa. Berkas uji (belum di-commit): src/produksi/tumbuh-.../th-uji, public/produksi/tumbuh-.../kartun, PROJECTS/tumbuh-.../tokoh-hidup/adegan.json. Belum: gerak ditonton, persetujuan Romo, brief Antigravity untuk lapisan kedip dan mulut, tokoh tetap (asal PNG kartun belum diketahui).
