@@ -1,6 +1,7 @@
 // Templat baku "Tokoh Hidup": tokoh kartun PNG transparan, tanpa latar bergambar, dengan animasi halus.
 // Isi episode dari data.json (dibuat oleh tokoh-hidup.mjs). SFX dicampur terpisah lewat ffmpeg.
 import { useEffect, useState } from "react";
+import { Mark } from "../../shapes";
 import { AbsoluteFill, Audio, Img, Sequence, cancelRender, continueRender, delayRender, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 
 export type Kata = { t: string; startMs: number; endMs: number; tekan?: boolean };
@@ -14,7 +15,8 @@ export type Transisi = "tirai" | "lingkar" | "pita" | "hati" | "payung" | "tetes
 // Benda SVG bergerak (payung, hujan, genangan, lampu...). svg = teks berkas; x,y = titik tengah di kanvas 1080x1920; w = lebar.
 export type Benda = { file: string; svg: string; x: number; y: number; w: number; h: number; lapisan?: "belakang" | "depan"; opa?: [number, number]; zoom?: [number, number]; geser?: [number, number] };
 export type Adegan = { id: string; startMs: number; endMs: number; gambar?: Gambar; palet?: number; benda?: Benda[]; balik?: boolean; efek?: Efek[]; transisi?: Transisi; potong: Potong[] };
-export type Data = { id: string; rev: string; durationMs: number; closingFrames: number; teks?: "caption" | "kinetik"; warna: { latar: string; latar2: string; teks: string; aksen: string }; adegan: Adegan[] };
+export type Penutup = { nama: string; sub?: string; palet?: number };
+export type Data = { id: string; rev: string; durationMs: number; closingFrames: number; penutup?: Penutup; teks?: "caption" | "kinetik"; warna: { latar: string; latar2: string; teks: string; aksen: string }; adegan: Adegan[] };
 
 export const FPS = 30;
 const F = (ms: number) => Math.round((ms * FPS) / 1000);
@@ -454,15 +456,49 @@ const Shot = ({ a, d, ix }: { a: Adegan; d: Data; ix: number }) => {
   );
 };
 
+// Kartu penutup: tanda songke, nama, dan baris kecil di bawahnya, muncul sesudah adegan terakhir memudar.
+const KartuPenutup = ({ d, lf }: { d: Data; lf: number }) => {
+  const { fps } = useVideoConfig();
+  const pn = d.penutup!;
+  const masuk = (tunda: number) => spring({ frame: Math.max(0, lf - tunda), fps, config: { damping: 13, stiffness: 100, mass: 0.9 } });
+  const a = masuk(0);
+  const b = masuk(10);
+  const c = masuk(22);
+  const fade = interpolate(lf, [0, 14], [0, 1], { extrapolateRight: "clamp" });
+  return (
+    <AbsoluteFill style={{ opacity: fade }}>
+      <Latar ix={pn.palet ?? 10} frame={lf} cy={900} halo />
+      <Motes frame={lf} />
+      <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", flexDirection: "column", gap: 34, paddingBottom: 60 }}>
+        <div style={{ transform: `scale(${0.6 + 0.4 * a}) rotate(${(1 - a) * -12}deg)`, opacity: a, filter: "drop-shadow(0 14px 18px rgba(60,30,20,0.25))" }}>
+          <Mark size={210} />
+        </div>
+        <div style={{ fontFamily: "LoraLocal, serif", fontWeight: 800, fontSize: 118, color: d.warna.teks, opacity: b, transform: `translateY(${(1 - b) * 30}px)`, letterSpacing: 1 }}>{pn.nama}</div>
+        {pn.sub ? (
+          <div style={{ fontFamily: "LoraLocal, serif", fontWeight: 600, fontStyle: "italic", fontSize: 46, color: d.warna.aksen, opacity: c, transform: `translateY(${(1 - c) * 20}px)` }}>{pn.sub}</div>
+        ) : null}
+      </AbsoluteFill>
+    </AbsoluteFill>
+  );
+};
+
 export const TokohHidup = ({ data: d }: { data: Data }) => {
   const frame = useCurrentFrame();
   const total = durasi(d);
   useFont(staticFile("produksi/" + d.id + "/" + d.rev + "/Lora.woff2"));
   const out = interpolate(frame, [total - 45, total - 10], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const habis = F(d.durationMs);
+  const adegOut = d.penutup ? interpolate(frame, [habis + 6, habis + 34], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 1;
+  const kartuOut = d.penutup ? interpolate(frame, [total - 16, total - 2], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 1;
   return (
     <AbsoluteFill style={{ background: d.warna.latar }}>
       <Audio src={staticFile("produksi/" + d.id + "/narasi.wav")} />
-      <AbsoluteFill style={{ opacity: out }}>
+      {d.penutup && frame >= habis + 30 ? (
+        <AbsoluteFill style={{ opacity: kartuOut }}>
+          <KartuPenutup d={d} lf={frame - habis - 30} />
+        </AbsoluteFill>
+      ) : null}
+      <AbsoluteFill style={{ opacity: d.penutup ? adegOut : out }}>
         {d.adegan.map((a, i) => {
           const from = F(a.startMs);
           const end = i === d.adegan.length - 1 ? total : F(d.adegan[i + 1].startMs);

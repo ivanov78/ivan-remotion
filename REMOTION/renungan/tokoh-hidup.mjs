@@ -159,7 +159,7 @@ const adegan = cfg0.adegan.map((a0, i, all) => {
 });
 
 // 3. data.json, entry.tsx, aset
-const data = { id, rev, durationMs: duck.durationMs, closingFrames: 45, teks: cfg0.teks ?? "caption", warna: cfg0.warna, adegan };
+const data = { id, rev, durationMs: duck.durationMs, closingFrames: cfg0.penutup ? 165 : 45, ...(cfg0.penutup ? { penutup: cfg0.penutup } : {}), teks: cfg0.teks ?? "caption", warna: cfg0.warna, adegan };
 const src = path.join(here, "src/produksi", id, rev);
 wr(path.join(src, "data.json"), data);
 wr(
@@ -203,6 +203,7 @@ for (const a of adegan)
       break;
     }
   }
+if (cfg0.penutup && cfg.tekan) sfx.push({ id: cfg.tekan.id, at: duck.durationMs + 1100, dur: cfg.tekan.dur });
 sfx.sort((x, y) => x.at - y.at);
 // lapisan bunyi latar (misalnya hujan tipis): diulang, lebih pelan dari SFX biasa, memudar masuk dan keluar
 const latarSfx = (cfg0.sfxLatar ?? []).map((l) => ({ id: l.id, at: l.dariMs, dur: l.keMs - l.dariMs, lufs: Math.min(l.lufs ?? -40, cfg.targetLufs) }));
@@ -220,7 +221,7 @@ if (flag("--render")) {
   const r = run("npx", ra, { cwd: here, stdio: "inherit" });
   if (r.status !== 0) throw new Error("Render gagal");
   const reg = json(path.join(here, "src/audio/registry.json"));
-  const total = (duck.durationMs / 1000 + 1.5).toFixed(2);
+  const total = (duck.durationMs / 1000 + (cfg0.penutup ? 5.5 : 1.5)).toFixed(2);
   const a = ["-v", "error", "-y", "-i", final];
   sfx.forEach((x) => a.push("-i", path.join(here, "public/audio-v1/sfx", x.id + ".wav")));
   latarSfx.forEach((x) => a.push("-stream_loop", "-1", "-i", path.join(here, "public/audio-v1/sfx", x.id + ".wav")));

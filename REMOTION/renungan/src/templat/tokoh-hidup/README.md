@@ -35,3 +35,6 @@ Diuji pada cuplikan 20 detik memakai 15 PNG di `public/kartun` pada narasi episo
 
 ## Benda SVG bergerak (ditambah 18 Des 2026, episode "Payung yang tidak pernah berteduh")
 Adegan boleh tanpa PNG tokoh dan memakai SVG dari `PROJECTS/ID/svg/`. Di `adegan.json`, tiap adegan menerima `palet` (indeks PALET, 0 sampai 10), `transisi` (`hati|tirai|lingkar|pita|payung|tetes|tanpa`), dan `benda`: daftar `{file, x, y, w, lapisan: belakang|depan, opa: [dari, ke], zoom: [dari, ke], geser: [x, y]}`. Gerak otomatis menurut nama berkas dan id di dalamnya: payung-terbuka dan payung-lelah (`#tetes1..3`, `#kering`), genangan (`#riak1..3`), lampu-teras (`#cahaya`, `#lampu`), hujan (`#lapis-dekat`, `#lapis-jauh`, ubin 1080x1920 yang diulang). Bunyi latar: `sfxLatar: [{id, dariMs, keMs, lufs}]` (diulang, maksimal -38 LUFS).
+
+## Kartu penutup (opsional)
+Di `adegan.json` tambahkan `"penutup": {"nama": "...", "sub": "...", "palet": 10}`. Sesudah adegan terakhir memudar muncul kartu: tanda songke (`Mark`), nama besar, baris kecil, kilau, dan SFX kilau lembut. Menambah sekitar 5,5 detik di akhir. Tanpa kunci `penutup` video berakhir seperti semula.
