@@ -3,5 +3,6 @@
   "lowpassHz": 4500,
   "fadeMasukDetik": 0.15,
   "fadeKeluarDetik": 0.3,
-  "ganti": { "id": "sapuan", "dur": 700, "offset": -120 }
+  "ganti": { "id": "sapuan", "dur": 700, "offset": -120 },
+  "tekan": { "id": "kilau", "dur": 900, "offset": 0, "jarakMs": 6000 }
 }

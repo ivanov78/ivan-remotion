@@ -119,10 +119,11 @@ const chunk = (ws) => {
     if (q && x.length <= 2 && q.length < 5) q.push(...x);
     else merged.push(x);
   }
+  const tekanSet = new Set((cfg0.tekan ?? []).map((x) => x.toLowerCase()));
   return merged.map((c2, i, all) => ({
     startMs: c2[0].startMs,
     endMs: all[i + 1] ? all[i + 1][0].startMs : c2[c2.length - 1].endMs + 200,
-    kata: c2.map((w) => ({ t: w.t, startMs: w.startMs, endMs: w.endMs })),
+    kata: c2.map((w) => ({ t: w.t, startMs: w.startMs, endMs: w.endMs, ...(tekanSet.has(w.t.toLowerCase().replace(/[^a-z]/g, "")) ? { tekan: true } : {}) })),
   }));
 };
 const adegan = cfg0.adegan.map((a, i, all) => {
@@ -136,12 +137,13 @@ const adegan = cfg0.adegan.map((a, i, all) => {
     endMs,
     gambar: { file: a.file, w: i0.w, h: i0.h, jenis: a.jenis },
     balik: !!a.balik,
+    ...(a.efek ? { efek: a.efek } : {}),
     potong: chunk(ws),
   };
 });
 
 // 3. data.json, entry.tsx, aset
-const data = { id, rev, durationMs: duck.durationMs, closingFrames: 45, warna: cfg0.warna, adegan };
+const data = { id, rev, durationMs: duck.durationMs, closingFrames: 45, teks: cfg0.teks ?? "caption", warna: cfg0.warna, adegan };
 const src = path.join(here, "src/produksi", id, rev);
 wr(path.join(src, "data.json"), data);
 wr(
@@ -174,6 +176,18 @@ console.log("Siap:", path.relative(root, src), "| adegan", adegan.length);
 // 4. SFX lembut tiap ganti adegan
 const cfg = json(path.join(T, "aturan-sfx.json"));
 const sfx = adegan.slice(1).map((a) => ({ id: cfg.ganti.id, at: Math.max(0, a.startMs + cfg.ganti.offset), dur: cfg.ganti.dur }));
+// kilau lembut pada kata penting, paling banyak satu per adegan dan berjarak minimal 6 detik
+let akhirKilau = -1e9;
+for (const a of adegan)
+  for (const p of a.potong) {
+    const k = p.kata.find((x) => x.tekan);
+    if (k && cfg.tekan && k.startMs - akhirKilau >= cfg.tekan.jarakMs) {
+      sfx.push({ id: cfg.tekan.id, at: k.startMs + cfg.tekan.offset, dur: cfg.tekan.dur });
+      akhirKilau = k.startMs;
+      break;
+    }
+  }
+sfx.sort((x, y) => x.at - y.at);
 
 if (flag("--render")) {
   const cup = opt("--cuplikan", null);

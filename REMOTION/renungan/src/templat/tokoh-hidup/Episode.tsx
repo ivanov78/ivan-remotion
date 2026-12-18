@@ -3,14 +3,16 @@
 import { useEffect, useState } from "react";
 import { AbsoluteFill, Audio, Img, Sequence, cancelRender, continueRender, delayRender, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 
-export type Kata = { t: string; startMs: number; endMs: number };
+export type Kata = { t: string; startMs: number; endMs: number; tekan?: boolean };
 export type Potong = { startMs: number; endMs: number; kata: Kata[] };
 // jenis "tokoh": satu badan penuh, berdiri di lantai dengan bayangan, bernapas dari kaki.
 // jenis "separuh": setengah badan (terpotong di tepi bawah gambar), di tengah area, bernapas dari dasar, tanpa bayangan lantai.
 // jenis "benda": benda, grafik atau banyak elemen; melayang pelan dan miring sedikit.
 export type Gambar = { file: string; w: number; h: number; jenis: "tokoh" | "separuh" | "benda" };
-export type Adegan = { id: string; startMs: number; endMs: number; gambar: Gambar; balik?: boolean; potong: Potong[] };
-export type Data = { id: string; rev: string; durationMs: number; closingFrames: number; warna: { latar: string; latar2: string; teks: string; aksen: string }; adegan: Adegan[] };
+export type Efek = "motes" | "rays" | "hati";
+export type Transisi = "tirai" | "lingkar" | "pita" | "hati";
+export type Adegan = { id: string; startMs: number; endMs: number; gambar: Gambar; balik?: boolean; efek?: Efek[]; transisi?: Transisi; potong: Potong[] };
+export type Data = { id: string; rev: string; durationMs: number; closingFrames: number; teks?: "caption" | "kinetik"; warna: { latar: string; latar2: string; teks: string; aksen: string }; adegan: Adegan[] };
 
 export const FPS = 30;
 const F = (ms: number) => Math.round((ms * FPS) / 1000);
@@ -51,6 +53,208 @@ const Caption = ({ a, ms, d }: { a: Adegan; ms: number; d: Data }) => {
   );
 };
 
+
+const rnd = (n: number) => {
+  const x = Math.sin(n * 127.1 + 311.7) * 43758.5453;
+  return x - Math.floor(x);
+};
+
+// Teks kinetik: kata muncul satu per satu dengan pantulan pegas; kata penting lebih besar, beraksen, bergaris kuas.
+const Kinetik = ({ a, ms, frame, d }: { a: Adegan; ms: number; frame: number; d: Data }) => {
+  const { fps } = useVideoConfig();
+  const p = a.potong.find((c) => ms >= c.startMs - 40 && ms < c.endMs + 140);
+  if (!p) return null;
+  const keluar = interpolate(ms, [p.endMs - 100, p.endMs + 140], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const tampil = p.kata.filter((k) => ms >= k.startMs - 50);
+  return (
+    <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 250, opacity: keluar }}>
+      <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", alignItems: "baseline", gap: "6px 22px", width: 940, transform: `scale(${0.97 + 0.03 * keluar})` }}>
+        {tampil.map((k, i) => {
+          const lf = Math.max(0, frame - F(k.startMs - 50 - a.startMs));
+          const pop = spring({ frame: lf, fps, config: { damping: 10, stiffness: 190, mass: 0.7 } });
+          const rot = (rnd(i + k.startMs) - 0.5) * 6;
+          const ukuran = Math.min((k.tekan ? 112 : 80), 900 / Math.max(3.4, k.t.replace(/[^A-Za-z0-9]/g, "").length * 0.52));
+          const garis = interpolate(lf, [3, 14], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+          return (
+            <span
+              key={k.startMs + k.t}
+              style={{
+                position: "relative",
+                fontFamily: "LoraLocal, serif",
+                fontWeight: k.tekan ? 800 : 600,
+                fontStyle: k.tekan ? "italic" : "normal",
+                fontSize: ukuran,
+                lineHeight: 1.12,
+                color: k.tekan ? d.warna.aksen : d.warna.teks,
+                transform: `translateY(${(1 - pop) * 46}px) rotate(${rot * pop}deg) scale(${0.5 + 0.5 * pop})`,
+                opacity: Math.min(1, pop * 1.7),
+                textShadow: "0 3px 0 rgba(255,248,234,0.9)",
+              }}
+            >
+              {k.t}
+              {k.tekan ? (
+                <svg viewBox="0 0 100 12" preserveAspectRatio="none" style={{ position: "absolute", left: "-4%", bottom: "-0.12em", width: "108%", height: "0.22em", overflow: "visible" }}>
+                  <path d="M2 7 C 20 1, 38 12, 56 6 S 88 2, 98 7" fill="none" stroke={d.warna.aksen} strokeWidth="5" strokeLinecap="round" strokeDasharray="110" strokeDashoffset={110 * (1 - garis)} opacity={0.75} />
+                </svg>
+              ) : null}
+            </span>
+          );
+        })}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+// Motion graphics ringan dari kode (tanpa berkas): kilau melayang, berkas cahaya, hati naik.
+const Motes = ({ frame }: { frame: number }) => (
+  <AbsoluteFill style={{ pointerEvents: "none" }}>
+    {Array.from({ length: 22 }, (_, i) => {
+      const x = rnd(i + 1) * 1080;
+      const lambat = 0.5 + rnd(i + 40) * 0.9;
+      const y = 1500 - ((frame * lambat * 1.4 + rnd(i + 9) * 1500) % 1500);
+      const r = 3 + rnd(i + 70) * 6;
+      const kedip = 0.35 + 0.65 * Math.abs(Math.sin(frame / (14 + rnd(i) * 14) + i));
+      return <div key={i} style={{ position: "absolute", left: x + Math.sin(frame / 30 + i) * 22, top: y + 140, width: r * 2, height: r * 2, borderRadius: "50%", background: "radial-gradient(circle, rgba(255,232,160,0.95), rgba(255,210,110,0))", opacity: kedip * 0.8 }} />;
+    })}
+  </AbsoluteFill>
+);
+
+const Rays = ({ frame }: { frame: number }) => (
+  <AbsoluteFill style={{ pointerEvents: "none" }}>
+    {[0, 1, 2, 3].map((i) => (
+      <div
+        key={i}
+        style={{
+          position: "absolute",
+          left: -120 + i * 130,
+          top: -240,
+          width: 150,
+          height: 2000,
+          transformOrigin: "50% 0%",
+          transform: `rotate(${-24 + i * 6 + Math.sin(frame / 70 + i) * 3}deg)`,
+          background: "linear-gradient(180deg, rgba(255,205,110,0.9), rgba(255,205,110,0))",
+          opacity: 0.42 + 0.2 * Math.sin(frame / 40 + i * 1.7),
+          filter: "blur(18px)",
+        }}
+      />
+    ))}
+  </AbsoluteFill>
+);
+
+const Hati = ({ frame }: { frame: number }) => (
+  <AbsoluteFill style={{ pointerEvents: "none" }}>
+    {Array.from({ length: 7 }, (_, i) => {
+      const lf = (frame + i * 17) % 120;
+      const naik = lf * 6.5;
+      const x = 180 + rnd(i + 3) * 720 + Math.sin(lf / 9 + i) * 26;
+      const o = Math.min(1, lf / 12) * Math.max(0, 1 - lf / 120);
+      const sz = 34 + rnd(i + 11) * 30;
+      return (
+        <svg key={i} viewBox="0 0 24 24" width={sz} height={sz} style={{ position: "absolute", left: x, top: 1250 - naik, opacity: o * 0.85, transform: `rotate(${Math.sin(lf / 11 + i) * 14}deg)` }}>
+          <path d="M12 21 C 4 14, 2 9.5, 5.5 6.5 C 8 4.5, 11 5.5, 12 8 C 13 5.5, 16 4.5, 18.5 6.5 C 22 9.5, 20 14, 12 21 Z" fill="#E4573D" stroke="#9E2F23" strokeWidth="1" />
+        </svg>
+      );
+    })}
+  </AbsoluteFill>
+);
+
+// Latar bersih per adegan: gradien lembut, tiga gumpalan cahaya yang hanyut pelan, cakram halo di belakang tokoh.
+const PALET = [
+  { a: "#FFE9D2", b: "#F7C9A4", blob: "#FFB88A", blob2: "#FFF3E0", halo: "#FFF8EE" }, // persik
+  { a: "#FFF2CC", b: "#F5D88C", blob: "#F2B84B", blob2: "#FFFBEA", halo: "#FFFCF0" }, // emas
+  { a: "#FBE0DC", b: "#EFB3B0", blob: "#E98F8A", blob2: "#FFF1EF", halo: "#FFF6F4" }, // mawar
+  { a: "#E6EFD9", b: "#BFD6A3", blob: "#93BB76", blob2: "#F6FAEE", halo: "#FAFDF4" }, // sirih
+  { a: "#E3EDF5", b: "#B7CFE3", blob: "#86AFD0", blob2: "#F3F8FC", halo: "#FAFCFE" }, // langit
+  { a: "#F6E3D3", b: "#E0B596", blob: "#C98862", blob2: "#FDF3EA", halo: "#FFF9F3" }, // tanah
+];
+const Latar = ({ ix, frame, cy }: { ix: number; frame: number; cy: number }) => {
+  const c = PALET[ix % PALET.length];
+  const t = frame / 30;
+  return (
+    <AbsoluteFill>
+      <AbsoluteFill style={{ background: `linear-gradient(170deg, ${c.a} 0%, ${c.b} 100%)` }} />
+      {[
+        { x: 120, y: 260, r: 520, c: c.blob, ph: 0 },
+        { x: 960, y: 980, r: 620, c: c.blob2, ph: 2 },
+        { x: 260, y: 1560, r: 560, c: c.blob, ph: 4 },
+      ].map((b, i) => (
+        <div key={i} style={{ position: "absolute", left: b.x - b.r / 2 + Math.sin(t * 0.5 + b.ph) * 46, top: b.y - b.r / 2 + Math.cos(t * 0.42 + b.ph) * 40, width: b.r, height: b.r, borderRadius: "50%", background: b.c, filter: "blur(90px)", opacity: 0.55 }} />
+      ))}
+      <div style={{ position: "absolute", left: 540 - 430, top: cy - 430, width: 860, height: 860, borderRadius: "50%", background: `radial-gradient(circle, ${c.halo} 0%, ${c.halo}CC 48%, ${c.halo}00 72%)` }} />
+      <svg viewBox="0 0 860 860" width={860} height={860} style={{ position: "absolute", left: 110, top: cy - 430, transform: `rotate(${frame * 0.12}deg)` }}>
+        <circle cx="430" cy="430" r="372" fill="none" stroke="#FFFFFF" strokeOpacity="0.7" strokeWidth="3" strokeDasharray="2 18" strokeLinecap="round" />
+      </svg>
+    </AbsoluteFill>
+  );
+};
+
+// Transisi: lapisan penutup yang menyapu layar tepat di batas adegan (menutup 7 bingkai, membuka 9 bingkai).
+const KUNCI = ["#C9573B", "#F0B73E", "#7A2F3E"];
+const TUTUP = 7;
+const BUKA = 9;
+const ease = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const HATI = "M12 21 C 4 14, 2 9.5, 5.5 6.5 C 8 4.5, 11 5.5, 12 8 C 13 5.5, 16 4.5, 18.5 6.5 C 22 9.5, 20 14, 12 21 Z";
+const Peralihan = ({ jenis, lf, warnaLega }: { jenis: Transisi; lf: number; warnaLega: string }) => {
+  // lf: bingkai relatif terhadap batas adegan (negatif sebelum, positif sesudah)
+  if (lf < -TUTUP || lf > BUKA) return null;
+  const tutup = lf <= 0;
+  const p = ease(tutup ? (lf + TUTUP) / TUTUP : (lf) / BUKA); // 0..1 pada fase masing-masing
+  if (jenis === "tirai") {
+    return (
+      <AbsoluteFill style={{ overflow: "hidden", pointerEvents: "none" }}>
+        {KUNCI.map((k, i) => {
+          const tunda = i * 0.14;
+          const q = Math.min(1, Math.max(0, (p - (tutup ? tunda : tunda * 0.6)) / (1 - tunda)));
+          const x = tutup ? -130 + 130 * q : 130 * q;
+          return <div key={i} style={{ position: "absolute", left: "-25%", top: "-20%", width: "150%", height: "140%", background: k, transform: `translateX(${x}%) skewX(-14deg)`, ...(i === 0 ? {} : {}) }} />;
+        })}
+        <div style={{ position: "absolute", inset: 0, background: warnaLega, opacity: 0 }} />
+      </AbsoluteFill>
+    );
+  }
+  if (jenis === "pita") {
+    const n = 8;
+    return (
+      <AbsoluteFill style={{ overflow: "hidden", pointerEvents: "none" }}>
+        {Array.from({ length: n }, (_, i) => {
+          const dari = i % 2 === 0 ? -1 : 1;
+          const q = Math.min(1, Math.max(0, (p - i * 0.05) / (1 - n * 0.05 + 0.05)));
+          const x = tutup ? dari * (100 - 100 * q) : -dari * 100 * q;
+          return <div key={i} style={{ position: "absolute", left: 0, top: (i * 100) / n + "%", width: "100%", height: 100 / n + 0.4 + "%", background: KUNCI[i % 3], transform: `translateX(${x}%)` }} />;
+        })}
+      </AbsoluteFill>
+    );
+  }
+  // lingkar dan hati: bentuk membesar menutup, lalu lubang bentuk membesar membuka
+  const R = 1650;
+  const lingkar = jenis === "lingkar";
+  const ukuran = tutup ? p : p;
+  const bentuk = (sc: number, fill: string, key: string) =>
+    lingkar ? <circle key={key} cx={540} cy={1000} r={Math.max(0.01, sc * R)} fill={fill} /> : <g key={key} transform={`translate(540 1000) scale(${Math.max(0.01, sc * 150)}) translate(-12 -12.5)`}><path d={HATI} fill={fill} /></g>;
+  return (
+    <AbsoluteFill style={{ pointerEvents: "none" }}>
+      <svg viewBox="0 0 1080 1920" width={1080} height={1920}>
+        <defs>
+          <mask id="lubang">
+            <rect width="1080" height="1920" fill="#fff" />
+            {bentuk(ukuran, "#000", "m")}
+          </mask>
+        </defs>
+        {tutup ? (
+          <>
+            {bentuk(ukuran, jenis === "hati" ? "#C9573B" : "#7A2F3E", "a")}
+            {bentuk(Math.max(0, ukuran - 0.12), jenis === "hati" ? "#E4573D" : "#C9573B", "b")}
+          </>
+        ) : (
+          <>
+            <rect width="1080" height="1920" fill={jenis === "hati" ? "#C9573B" : "#7A2F3E"} mask="url(#lubang)" />
+          </>
+        )}
+      </svg>
+    </AbsoluteFill>
+  );
+};
+
 const Tokoh = ({ a, frame, durF, d }: { a: Adegan; frame: number; durF: number; d: Data }) => {
   const { fps } = useVideoConfig();
   const g = a.gambar;
@@ -62,11 +266,11 @@ const Tokoh = ({ a, frame, durF, d }: { a: Adegan; frame: number; durF: number; 
   const lantai = AREA.bottom;
   const top = tokoh ? lantai - h : (AREA.top + AREA.bottom) / 2 - h / 2;
   // masuk: pantulan pegas kecil
-  const pop = spring({ frame, fps, config: { damping: 11, stiffness: 120, mass: 0.8 } });
+  const pop = spring({ frame: Math.max(0, frame - 3), fps, config: { damping: 11, stiffness: 120, mass: 0.8 } });
   const masuk = 0.86 + 0.14 * pop;
   const naik = (1 - pop) * 50;
-  // keluar: pudar halus di akhir adegan
-  const keluar = Math.min(interpolate(frame, [0, 5], [0, 1], { extrapolateRight: "clamp" }), interpolate(frame, [durF - 8, durF], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }));
+  // peralihan antaradegan ditangani lapisan Transisi; di sini hanya muncul halus
+  const keluar = interpolate(frame, [0, 4], [0, 1], { extrapolateRight: "clamp" });
   const t = frame / FPS;
   // napas dan goyang halus (amplitudo kecil sengaja)
   const napas = bernapas ? 1 + 0.012 * Math.sin(t * 2.2) : 1;
@@ -76,7 +280,7 @@ const Tokoh = ({ a, frame, durF, d }: { a: Adegan; frame: number; durF: number; 
   const bayang = tokoh ? 1 - 0.04 * Math.sin(t * 2.2) : 0.82 + 0.1 * Math.sin(t * 1.6 + Math.PI);
   return (
     <AbsoluteFill style={{ transform: `scale(${dorong})`, transformOrigin: "50% 60%", opacity: keluar }}>
-      <div style={{ position: "absolute", left: AREA.cx - w * 0.38, top: lantai - 18, width: w * 0.76, height: 40, borderRadius: "50%", background: "rgba(43,25,20,0.20)", filter: "blur(12px)", transform: `scale(${bayang * masuk})`, opacity: tokoh ? 1 : 0.8 }} />
+      <div style={{ position: "absolute", left: AREA.cx - w * 0.38, top: lantai - 18, width: w * 0.76, height: 40, borderRadius: "50%", background: "rgba(43,25,20,0.20)", filter: "blur(12px)", transform: `scale(${bayang * masuk})`, opacity: tokoh ? 1 : g.jenis === "separuh" ? 0 : 0.8 }} />
       <Img
         src={staticFile("produksi/" + d.id + "/kartun/" + g.file)}
         style={{
@@ -88,20 +292,29 @@ const Tokoh = ({ a, frame, durF, d }: { a: Adegan; frame: number; durF: number; 
           transformOrigin: tokoh ? "50% 100%" : "50% 55%",
           transform: `${a.balik ? "scaleX(-1) " : ""}scale(${masuk}) scaleY(${napas}) rotate(${goyang}deg)`,
           filter: "drop-shadow(0 10px 14px rgba(40,20,15,0.18))",
+          ...(g.jenis === "separuh" ? { WebkitMaskImage: "linear-gradient(180deg, #000 0%, #000 82%, transparent 100%)", maskImage: "linear-gradient(180deg, #000 0%, #000 82%, transparent 100%)" } : {}),
         }}
       />
     </AbsoluteFill>
   );
 };
 
-const Shot = ({ a, d }: { a: Adegan; d: Data }) => {
+const Shot = ({ a, d, ix }: { a: Adegan; d: Data; ix: number }) => {
   const frame = useCurrentFrame();
   const ms = a.startMs + (frame * 1000) / FPS;
   const durF = Math.max(1, F(a.endMs - a.startMs));
+  const g = a.gambar;
+  const skala0 = Math.min(AREA.lebar / g.w, (AREA.bottom - AREA.top) / g.h);
+  const h = g.h * skala0;
+  const cy = g.jenis === "tokoh" ? AREA.bottom - h / 2 : (AREA.top + AREA.bottom) / 2;
   return (
     <AbsoluteFill>
+      <Latar ix={ix} frame={frame} cy={cy} />
+      {a.efek?.includes("rays") ? <Rays frame={frame} /> : null}
       <Tokoh a={a} frame={frame} durF={durF} d={d} />
-      <Caption a={a} ms={ms} d={d} />
+      {a.efek?.includes("motes") ? <Motes frame={frame} /> : null}
+      {a.efek?.includes("hati") ? <Hati frame={frame} /> : null}
+      {d.teks === "kinetik" ? <Kinetik a={a} ms={ms} frame={frame} d={d} /> : <Caption a={a} ms={ms} d={d} />}
     </AbsoluteFill>
   );
 };
@@ -113,8 +326,6 @@ export const TokohHidup = ({ data: d }: { data: Data }) => {
   const out = interpolate(frame, [total - 45, total - 10], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
     <AbsoluteFill style={{ background: d.warna.latar }}>
-      {/* latar polos dengan cahaya lembut, bukan gambar */}
-      <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 42%, ${d.warna.latar2} 0%, ${d.warna.latar} 70%)` }} />
       <Audio src={staticFile("produksi/" + d.id + "/narasi.wav")} />
       <AbsoluteFill style={{ opacity: out }}>
         {d.adegan.map((a, i) => {
@@ -122,9 +333,13 @@ export const TokohHidup = ({ data: d }: { data: Data }) => {
           const end = i === d.adegan.length - 1 ? total : F(d.adegan[i + 1].startMs);
           return (
             <Sequence key={a.id} from={from} durationInFrames={Math.max(1, end - from)}>
-              <Shot a={a} d={d} />
+              <Shot a={a} d={d} ix={i} />
             </Sequence>
           );
+        })}
+        {d.adegan.slice(1).map((a, k) => {
+          const batas = F(a.startMs);
+          return <Peralihan key={a.id} jenis={a.transisi ?? (["hati", "tirai", "lingkar", "pita"] as Transisi[])[k % 4]} lf={frame - batas} warnaLega={d.warna.latar} />;
         })}
       </AbsoluteFill>
     </AbsoluteFill>

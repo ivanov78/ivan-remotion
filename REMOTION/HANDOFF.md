@@ -2,6 +2,17 @@
 
 Ikuti [alur kerja](MOTION-GUIDE.md). Entri terbaru di atas. Awali pekerjaan dengan entri baru, ubah hanya entri sendiri dan baca ulang sebelum menyimpan. Jika tugas aktif milik pihak lain, pilih ruang kerja yang tidak bertumpang tindih atau tunggu serah terima. Hindari menyalin berkas versi lama ke atas perubahan baru.
 
+## 2026-12-18 • Mama dan saya • aset kartun selesai • Codex
+
+- Codex membuat 14 ilustrasi adegan dengan ImageGen, mengikuti prompt di storyboard/BRIEF-CODEX-gambar.md dan memakai dua lembar tokoh yang kemiripannya telah disetujui Romo. Hasil di PROJECTS/elevenlabs-2026-12-18t07-36-30-roger-laid-back-c-45068bf2/kartun/01.png sampai 14.png. SHA-256 kedua lembar tokoh sama sebelum dan sesudah pekerjaan.
+- Pemeriksa proyek dijalankan dari D:\KONTEN dengan `python -I REMOTION/renungan/periksa-kartun.py PROJECTS/elevenlabs-2026-12-18t07-36-30-roger-laid-back-c-45068bf2/kartun 14 1000` dan berakhir SEMUA OK. Codex juga memeriksa bahwa semua PNG berformat RGBA dengan sisi terpanjang tepat 1200 px, ukuran di bawah 700.000 byte, dan margin transparan.
+- Codex meninjau pose, pakaian, dan tepi potongan di latar terang serta gelap. Stola hijau bersalib oranye ada di 01, 04, dan 09. Adegan 03, 10, dan 14 masing-masing memuat kedua tokoh dalam satu PNG. Adegan 12 menampilkan Mama berdiri dengan kedua tangan terbuka, celana gelap, dan sepatu datar. Penilaian Romo atas kemiripan wajah dilakukan pada kedua lembar acuan. Kemiripan setiap pose hanya dibandingkan secara visual oleh Codex.
+- Batas uji mencakup aset PNG dan pratinjau diam. Render, gerak, keterbacaan saat tayang, dan audio belum diuji. Sesuai brief, giliran berikutnya Claude Code untuk render cuplikan templat Tokoh Hidup, lalu Romo menonton hasilnya.
+
+## 2026-12-18 • elevenlabs-2026-12-18t07-36-30-roger-laid-back-c-45068bf2 ("Mama dan saya") • tahap 1 siap, brief gambar untuk Codex • Claude Code • sebagian
+
+Rekaman PROJECTS/MASUK/mama-me (narasi ElevenLabs 78,7 s + foto mama.jpg dan portugal.jpg). Tahap 1 dijalankan lewat pipeline.mjs audio: transkrip bersih, 16 kalimat. serah 1 dan konsultasi 1B belum dicatat resmi; arah dari Romo: kartun berwajah dikunci dari foto, PNG ringan, gerak hidup, motion graphics, teks kinetik, SFX seperlunya. Pelaksana transkrip Claude Code, audio tidak didengar (hanya dibaca dari transkrip). Brief Codex: storyboard/BRIEF-CODEX-gambar.md (14 PNG 1200 px, di bawah 700 KB, foto acuan di kartun-acuan/). adegan.json sudah ditulis tangan. Templat Tokoh Hidup diperluas: teks kinetik (teks:"kinetik" + daftar tekan), efek kode motes/rays/hati, SFX kilau di kata penting. Belum: gambar Codex, kemiripan wajah dinilai Romo, gerak dan audio ditonton.
+
 ## 2026-12-18 • tumbuh-di-tempat-yang-salah-34f9a5ad • tahap 2 untuk templat Tokoh Hidup • Claude Code • selesai, menunggu Antigravity (tahap 3)
 
 Daftar gambar (storyboard/daftar-gambar.md) dan brief (storyboard/BRIEF-ANTIGRAVITY-gambar.md) di PROJECTS/ID: 12 PNG transparan 01 sampai 12 ke PROJECTS/ID/kartun, gaya komik semi-realistis (rujukan src/templat/tokoh-hidup/rujukan-gaya.png), tokoh Sari. Pemeriksa: python -I REMOTION/renungan/periksa-kartun.py FOLDER 12. Belum ada gambar. Setelah serah, Claude Code menjalankan tokoh-hidup.mjs. Audio dan gerak belum ditonton.
