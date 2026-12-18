@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g id="lapis-belakang" opacity="0.65">
+    <path d="M-379.4 246 L26.6 246" stroke="#17141f" stroke-width="14"/>
+    <path d="M-379.4 246 L26.6 246" stroke="#ffffff" stroke-width="6"/>
+    <path d="M82.6 488 L777.6 488" stroke="#17141f" stroke-width="14"/>
+    <path d="M82.6 488 L777.6 488" stroke="#ffffff" stroke-width="6"/>
+    <path d="M1200.6 713 L1847.6 713" stroke="#17141f" stroke-width="14"/>
+    <path d="M1200.6 713 L1847.6 713" stroke="#ffd23f" stroke-width="6"/>
+    <path d="M1235.3 910 L1609.3 910" stroke="#17141f" stroke-width="14"/>
+    <path d="M1235.3 910 L1609.3 910" stroke="#ffffff" stroke-width="6"/>
+    <path d="M-323.0 1162 L252.0 1162" stroke="#17141f" stroke-width="14"/>
+    <path d="M-323.0 1162 L252.0 1162" stroke="#ffffff" stroke-width="6"/>
+    <path d="M863.1 1394 L1204.1 1394" stroke="#17141f" stroke-width="14"/>
+    <path d="M863.1 1394 L1204.1 1394" stroke="#ffffff" stroke-width="6"/>
+    <path d="M498.6 1587 L952.6 1587" stroke="#17141f" stroke-width="14"/>
+    <path d="M498.6 1587 L952.6 1587" stroke="#ffd23f" stroke-width="6"/>
+    <path d="M-481.4 1819 L201.6 1819" stroke="#17141f" stroke-width="14"/>
+    <path d="M-481.4 1819 L201.6 1819" stroke="#ffffff" stroke-width="6"/>
+  </g>
+  <g id="lapis-tengah" opacity="0.85">
+    <path d="M1235.9 178 L1493.9 178" stroke="#17141f" stroke-width="18"/>
+    <path d="M1235.9 178 L1493.9 178" stroke="#ffffff" stroke-width="10"/>
+    <path d="M892.1 395 L1150.1 395" stroke="#17141f" stroke-width="18"/>
+    <path d="M892.1 395 L1150.1 395" stroke="#ffd23f" stroke-width="10"/>
+    <path d="M1259.0 632 L1640.0 632" stroke="#17141f" stroke-width="18"/>
+    <path d="M1259.0 632 L1640.0 632" stroke="#ffffff" stroke-width="10"/>
+    <path d="M-554.1 853 L-55.1 853" stroke="#17141f" stroke-width="18"/>
+    <path d="M-554.1 853 L-55.1 853" stroke="#ffffff" stroke-width="10"/>
+    <path d="M-364.7 1058 L93.3 1058" stroke="#17141f" stroke-width="18"/>
+    <path d="M-364.7 1058 L93.3 1058" stroke="#ffffff" stroke-width="10"/>
+    <path d="M-519.5 1283 L-71.5 1283" stroke="#17141f" stroke-width="18"/>
+    <path d="M-519.5 1283 L-71.5 1283" stroke="#ffd23f" stroke-width="10"/>
+    <path d="M973.4 1537 L1240.4 1537" stroke="#17141f" stroke-width="18"/>
+    <path d="M973.4 1537 L1240.4 1537" stroke="#ffffff" stroke-width="10"/>
+    <path d="M974.7 1768 L1361.7 1768" stroke="#17141f" stroke-width="18"/>
+    <path d="M974.7 1768 L1361.7 1768" stroke="#ffffff" stroke-width="10"/>
+  </g>
+  <g id="lapis-depan">
+    <path d="M938.6 74 L1469.6 74" stroke="#17141f" stroke-width="24"/>
+    <path d="M938.6 74 L1469.6 74" stroke="#ffd23f" stroke-width="16"/>
+    <path d="M-145.0 328 L438.0 328" stroke="#17141f" stroke-width="24"/>
+    <path d="M-145.0 328 L438.0 328" stroke="#ffffff" stroke-width="16"/>
+    <path d="M858.6 561 L1122.6 561" stroke="#17141f" stroke-width="24"/>
+    <path d="M858.6 561 L1122.6 561" stroke="#ffffff" stroke-width="16"/>
+    <path d="M192.6 781 L492.6 781" stroke="#17141f" stroke-width="24"/>
+    <path d="M192.6 781 L492.6 781" stroke="#ffffff" stroke-width="16"/>
+    <path d="M-413.3 1015 L81.7 1015" stroke="#17141f" stroke-width="24"/>
+    <path d="M-413.3 1015 L81.7 1015" stroke="#ffd23f" stroke-width="16"/>
+    <path d="M977.4 1212 L1511.4 1212" stroke="#17141f" stroke-width="24"/>
+    <path d="M977.4 1212 L1511.4 1212" stroke="#ffffff" stroke-width="16"/>
+    <path d="M-366.1 1440 L150.9 1440" stroke="#17141f" stroke-width="24"/>
+    <path d="M-366.1 1440 L150.9 1440" stroke="#ffffff" stroke-width="16"/>
+    <path d="M82.5 1674 L330.5 1674" stroke="#17141f" stroke-width="24"/>
+    <path d="M82.5 1674 L330.5 1674" stroke="#ffffff" stroke-width="16"/>
+  </g>
+</svg>

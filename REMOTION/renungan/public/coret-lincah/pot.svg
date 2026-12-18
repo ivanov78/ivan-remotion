@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 300" width="340" height="300" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<!-- Gundukan tanah sedikit di dalam mulut pot -->
+  <ellipse cx="170" cy="64" rx="116" ry="26" fill="#6b4128" stroke="#17141f" stroke-width="10"/>
+  <!-- Badan pot -->
+  <path d="M68 96 L272 96 L244 268 C242 276 234 280 222 280 L118 280 C106 280 98 276 96 268 Z" fill="#d96b38" stroke="#17141f" stroke-width="11"/>
+  <!-- Bayangan sisi kanan datar -->
+  <path d="M224 102 L266 102 L240 272 L206 272 Z" fill="#b85025"/>
+  <!-- Kilap sisi kiri -->
+  <path d="M104 128 L116 248" stroke="#f09265" stroke-width="10"/>
+  <!-- Bibir pot atas -->
+  <rect x="44" y="54" width="252" height="50" rx="14" fill="#e67c47" stroke="#17141f" stroke-width="11"/>
+  <path d="M68 72 L166 72" stroke="#f7a77e" stroke-width="8"/>
+</svg>

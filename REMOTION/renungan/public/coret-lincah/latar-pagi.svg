@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<!-- Langit pagi cerah datar -->
+  <rect x="0" y="0" width="1080" height="1920" fill="#6dcbf2"/>
+  <!-- Pita horizon fajar bertingkat datar -->
+  <rect x="0" y="720" width="1080" height="320" fill="#9ae0fa"/>
+  <rect x="0" y="1020" width="1080" height="300" fill="#d8f3dc"/>
+  <rect x="0" y="1280" width="1080" height="320" fill="#fff1b8"/>
+  <!-- Lengkungan matahari fajar di horizon (tanpa wajah, menyatu latar) -->
+  <circle cx="540" cy="1540" r="240" fill="#ffe070"/>
+  <!-- Bukit hijau lembut jauh -->
+  <path d="M-20 1600 Q220 1430 480 1520 T1100 1460 L1100 1600 Z" fill="#82d49b"/>
+  <!-- Lantai hijau-krem fajar -->
+  <rect x="0" y="1600" width="1080" height="320" fill="#c8ebba"/>
+  <rect x="0" y="1600" width="1080" height="22" fill="#e1f7d5"/>
+  <line x1="0" y1="1600" x2="1080" y2="1600" stroke="#17141f" stroke-width="11"/>
+</svg>

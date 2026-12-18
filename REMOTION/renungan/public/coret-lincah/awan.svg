@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" width="420" height="240" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M96 196 C54 196 28 168 32 132 C36 98 66 78 100 84 C114 44 156 22 204 26 C256 30 290 64 294 100 C338 92 384 116 388 152 C392 184 364 196 326 196 Z" fill="#ffffff" stroke="#17141f" stroke-width="11"/>
+  <!-- Bayangan bawah datar -->
+  <path d="M58 178 C118 164 304 166 364 178 C356 188 340 190 322 190 L98 190 C78 190 64 186 58 178 Z" fill="#d9ecff"/>
+  <!-- Kilap lengkung atas -->
+  <path d="M138 66 C158 46 194 42 222 50" stroke="#f0f8ff" stroke-width="8"/>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300" width="320" height="300" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<!-- Belahan kiri -->
+  <path d="M150 268 C126 248 28 180 28 104 C28 56 64 28 106 28 C134 28 148 44 156 64 L138 112 L162 148 L136 192 L156 226 Z" fill="#c94a6a" stroke="#17141f" stroke-width="11"/>
+  <!-- Belahan kanan sedikit bergeser -->
+  <path d="M170 268 L174 224 L154 190 L180 146 L158 110 L174 64 C182 44 196 28 222 28 C262 28 294 58 294 104 C294 180 194 248 170 268 Z" fill="#ef476f" stroke="#17141f" stroke-width="11"/>
+</svg>

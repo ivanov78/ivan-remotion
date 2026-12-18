@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g id="lapis-luar" opacity="0.8">
+    <polygon points="920.3,1027.1 1763.8,1160.0 1758.4,1190.6" fill="#ffffff" stroke="#17141f" stroke-width="7"/>
+    <polygon points="823.7,1123.8 1625.0,1560.4 1602.4,1599.4" fill="#ffffff" stroke="#17141f" stroke-width="7"/>
+    <polygon points="754.4,1215.5 1346.3,1902.1 1327.8,1917.6" fill="#ffd23f" stroke="#17141f" stroke-width="7"/>
+    <polygon points="702.0,1405.2 979.8,2119.4 948.3,2130.8" fill="#ffffff" stroke="#17141f" stroke-width="7"/>
+    <polygon points="540.0,1398.6 551.8,2199.9 528.2,2199.9" fill="#ffffff" stroke="#17141f" stroke-width="7"/>
+    <polygon points="374.9,1413.6 140.2,2133.8 91.8,2116.2" fill="#ffffff" stroke="#17141f" stroke-width="7"/>
+    <polygon points="245.6,1310.8 -233.4,1929.3 -280.2,1890.0" fill="#ffffff" stroke="#17141f" stroke-width="7"/>
+    <polygon points="164.3,1176.9 -525.2,1594.7 -542.3,1565.2" fill="#ffd23f" stroke="#17141f" stroke-width="7"/>
+    <polygon points="141.3,1030.3 -678.7,1188.7 -683.4,1162.0" fill="#ffffff" stroke="#17141f" stroke-width="7"/>
+    <polygon points="181.4,896.8 -684.0,761.2 -678.1,728.2" fill="#ffffff" stroke="#17141f" stroke-width="7"/>
+    <polygon points="254.6,795.2 -543.9,357.7 -523.5,322.4" fill="#ffffff" stroke="#17141f" stroke-width="7"/>
+    <polygon points="252.2,617.1 -275.0,25.5 -238.8,-4.9" fill="#ffffff" stroke="#17141f" stroke-width="7"/>
+    <polygon points="371.5,497.1 101.5,-199.9 130.4,-210.4" fill="#ffd23f" stroke="#17141f" stroke-width="7"/>
+    <polygon points="540.0,581.1 527.9,-279.9 552.1,-279.9" fill="#ffffff" stroke="#17141f" stroke-width="7"/>
+    <polygon points="673.1,594.4 953.4,-209.1 974.7,-201.3" fill="#ffffff" stroke="#17141f" stroke-width="7"/>
+    <polygon points="774.2,680.9 1313.8,-8.9 1359.8,29.7" fill="#ffffff" stroke="#17141f" stroke-width="7"/>
+    <polygon points="948.7,724.1 1607.6,329.3 1620.0,350.8" fill="#ffffff" stroke="#17141f" stroke-width="7"/>
+    <polygon points="963.3,885.4 1757.6,725.6 1764.4,763.9" fill="#ffd23f" stroke="#17141f" stroke-width="7"/>
+  </g>
+  <g id="lapis-utama">
+    <polygon points="1072.4,960.0 1779.7,932.2 1779.7,987.8" fill="#ffd23f" stroke="#17141f" stroke-width="7"/>
+    <polygon points="1080.2,1156.6 1712.4,1363.8 1697.7,1404.3" fill="#ffffff" stroke="#17141f" stroke-width="7"/>
+    <polygon points="973.6,1323.8 1503.1,1741.1 1476.5,1772.8" fill="#ffffff" stroke="#17141f" stroke-width="7"/>
+    <polygon points="738.4,1303.6 1170.5,2027.8 1149.5,2039.9" fill="#ffffff" stroke="#17141f" stroke-width="7"/>
+    <polygon points="605.5,1331.3 778.5,2176.9 732.1,2185.0" fill="#ffffff" stroke="#17141f" stroke-width="7"/>
+    <polygon points="464.7,1387.1 342.6,2184.2 306.8,2177.9" fill="#ffd23f" stroke="#17141f" stroke-width="7"/>
+    <polygon points="304.4,1368.1 -69.8,2039.7 -90.2,2027.9" fill="#ffffff" stroke="#17141f" stroke-width="7"/>
+    <polygon points="182.8,1259.7 -402.1,1766.2 -417.6,1747.8" fill="#ffffff" stroke="#17141f" stroke-width="7"/>
+    <polygon points="143.2,1104.4 -615.2,1410.8 -634.7,1357.2" fill="#ffffff" stroke="#17141f" stroke-width="7"/>
+    <polygon points="152.6,960.0 -699.8,982.2 -699.8,937.8" fill="#ffffff" stroke="#17141f" stroke-width="7"/>
+    <polygon points="65.3,787.2 -632.6,556.6 -617.5,515.3" fill="#ffd23f" stroke="#17141f" stroke-width="7"/>
+    <polygon points="170.4,649.9 -426.0,182.6 -393.3,143.6" fill="#ffffff" stroke="#17141f" stroke-width="7"/>
+    <polygon points="353.1,636.3 -97.2,-103.8 -62.6,-123.7" fill="#ffffff" stroke="#17141f" stroke-width="7"/>
+    <polygon points="485.9,653.2 302.1,-257.0 347.3,-264.9" fill="#ffffff" stroke="#17141f" stroke-width="7"/>
+    <polygon points="632.9,432.9 735.4,-264.5 775.2,-257.5" fill="#ffffff" stroke="#17141f" stroke-width="7"/>
+    <polygon points="781.8,541.2 1144.9,-122.4 1174.9,-105.1" fill="#ffd23f" stroke="#17141f" stroke-width="7"/>
+    <polygon points="861.2,690.5 1480.2,151.6 1499.4,174.4" fill="#ffffff" stroke="#17141f" stroke-width="7"/>
+    <polygon points="953.9,809.4 1698.3,517.4 1711.8,554.5" fill="#ffffff" stroke="#17141f" stroke-width="7"/>
+  </g>
+</svg>

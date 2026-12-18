@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g id="blok-1">
+    <polygon points="-239.9,-20 1220.1,-20 980.1,1940 -479.9,1940" fill="#e63946" stroke="#17141f" stroke-width="18"/>
+  </g>
+
+  <g id="blok-2">
+    <polygon points="-523.3,-20 856.7,-20 616.7,1940 -763.3,1940" fill="#ffd23f" stroke="#17141f" stroke-width="18"/>
+  </g>
+
+  <g id="blok-3">
+    <polygon points="-814.4,-20 505.6,-20 265.6,1940 -1054.4,1940" fill="#2ec4b6" stroke="#17141f" stroke-width="18"/>
+  </g>
+</svg>

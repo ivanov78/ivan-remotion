@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 340" width="220" height="340" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<!-- Bayangan datar -->
+  <path d="M84 36 L154 36 L142 214 L96 214 Z" fill="#17141f" transform="translate(8 10)"/>
+  <circle cx="122" cy="284" r="28" fill="#17141f"/>
+  <!-- Batang tanda seru -->
+  <path d="M74 30 C74 26 146 26 146 30 L132 210 C130 216 90 216 88 210 Z" fill="#ef476f" stroke="#17141f" stroke-width="11"/>
+  <line x1="94" y1="54" x2="100" y2="180" stroke="#ff9db5" stroke-width="9"/>
+  <circle cx="110" cy="274" r="27" fill="#ffd23f" stroke="#17141f" stroke-width="11"/>
+  <circle cx="102" cy="266" r="6" fill="#fff4b3"/>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g id="cincin-sisa" opacity="0.73">
+    <circle cx="540" cy="960" r="340.8" stroke="#17141f" stroke-width="18" stroke-dasharray="60 44"/>
+    <circle cx="540" cy="960" r="340.8" stroke="#ffffff" stroke-width="8" stroke-dasharray="60 44"/>
+    <line x1="933.1" y1="1087.7" x2="1028.2" y2="1118.6" stroke="#17141f" stroke-width="18"/>
+    <line x1="933.1" y1="1087.7" x2="1028.2" y2="1118.6" stroke="#ffd23f" stroke-width="9"/>
+    <line x1="783.0" y1="1294.4" x2="841.7" y2="1375.3" stroke="#17141f" stroke-width="18"/>
+    <line x1="783.0" y1="1294.4" x2="841.7" y2="1375.3" stroke="#ffd23f" stroke-width="9"/>
+    <line x1="540.0" y1="1373.3" x2="540.0" y2="1473.3" stroke="#17141f" stroke-width="18"/>
+    <line x1="540.0" y1="1373.3" x2="540.0" y2="1473.3" stroke="#ffd23f" stroke-width="9"/>
+    <line x1="297.0" y1="1294.4" x2="238.3" y2="1375.3" stroke="#17141f" stroke-width="18"/>
+    <line x1="297.0" y1="1294.4" x2="238.3" y2="1375.3" stroke="#ffd23f" stroke-width="9"/>
+    <line x1="146.9" y1="1087.7" x2="51.8" y2="1118.6" stroke="#17141f" stroke-width="18"/>
+    <line x1="146.9" y1="1087.7" x2="51.8" y2="1118.6" stroke="#ffd23f" stroke-width="9"/>
+    <line x1="146.9" y1="832.3" x2="51.8" y2="801.4" stroke="#17141f" stroke-width="18"/>
+    <line x1="146.9" y1="832.3" x2="51.8" y2="801.4" stroke="#ffd23f" stroke-width="9"/>
+    <line x1="297.0" y1="625.6" x2="238.3" y2="544.7" stroke="#17141f" stroke-width="18"/>
+    <line x1="297.0" y1="625.6" x2="238.3" y2="544.7" stroke="#ffd23f" stroke-width="9"/>
+    <line x1="540.0" y1="546.7" x2="540.0" y2="446.7" stroke="#17141f" stroke-width="18"/>
+    <line x1="540.0" y1="546.7" x2="540.0" y2="446.7" stroke="#ffd23f" stroke-width="9"/>
+    <line x1="783.0" y1="625.6" x2="841.7" y2="544.7" stroke="#17141f" stroke-width="18"/>
+    <line x1="783.0" y1="625.6" x2="841.7" y2="544.7" stroke="#ffd23f" stroke-width="9"/>
+    <line x1="933.1" y1="832.3" x2="1028.2" y2="801.4" stroke="#17141f" stroke-width="18"/>
+    <line x1="933.1" y1="832.3" x2="1028.2" y2="801.4" stroke="#ffd23f" stroke-width="9"/>
+  </g>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 460" width="420" height="460" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<!-- Kelopak gugur di lantai -->
+  <path d="M294 422 C314 406 346 410 354 428 C332 440 304 438 294 422 Z" fill="#d9a834" stroke="#17141f" stroke-width="9"/>
+  <!-- Daun lunglai -->
+  <path d="M174 334 C130 342 96 374 88 408 C126 394 156 370 178 346 Z" fill="#6b9454" stroke="#17141f" stroke-width="10"/>
+  <path d="M196 272 C238 282 266 314 270 348 C236 334 212 310 192 284 Z" fill="#597d46" stroke="#17141f" stroke-width="10"/>
+  <!-- Batang membungkuk -->
+  <path d="M180 440 C168 320 176 202 224 158 C258 128 292 146 300 184" stroke="#17141f" stroke-width="22"/>
+  <path d="M180 440 C168 320 176 202 224 158 C258 128 292 146 300 184" stroke="#6b9454" stroke-width="10"/>
+  <!-- Kepala bunga layu menunduk -->
+  <g transform="translate(302 204) rotate(155)">
+    <path d="M-18 -20 C-40 -54 -28 -96 -6 -94 C8 -70 6 -34 -6 -18 Z" fill="#d9a834" stroke="#17141f" stroke-width="9"/>
+    <path d="M18 -20 C40 -54 28 -96 6 -94 C-8 -70 -6 -34 6 -18 Z" fill="#e6ba45" stroke="#17141f" stroke-width="9"/>
+    <path d="M0 -24 C-20 -58 -14 -102 0 -106 C14 -102 20 -58 0 -24 Z" fill="#c7952a" stroke="#17141f" stroke-width="9"/>
+    <circle cx="0" cy="-12" r="28" fill="#c47129" stroke="#17141f" stroke-width="10"/>
+    <ellipse cx="0" cy="14" rx="22" ry="12" fill="#597d46" stroke="#17141f" stroke-width="9"/>
+  </g>
+</svg>

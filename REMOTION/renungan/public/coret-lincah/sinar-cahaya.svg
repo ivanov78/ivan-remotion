@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="720" height="1280" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<!-- Lapisan luar lebar -->
+  <polygon points="240,0 480,0 704,1280 16,1280" fill="#ffe985" fill-opacity="0.34"/>
+  <!-- Lapisan tengah -->
+  <polygon points="284,0 436,0 592,1280 128,1280" fill="#fff4b8" fill-opacity="0.44"/>
+  <!-- Inti terang -->
+  <polygon points="326,0 394,0 468,1280 252,1280" fill="#ffffff" fill-opacity="0.52"/>
+  <!-- Kilau bintang datar di dalam berkas -->
+  <path d="M270 360 L278 382 L300 390 L278 398 L270 420 L262 398 L240 390 L262 382 Z" fill="#ffffff" fill-opacity="0.9"/>
+  <path d="M446 620 L452 636 L468 642 L452 648 L446 664 L440 648 L424 642 L440 636 Z" fill="#ffffff" fill-opacity="0.85"/>
+  <path d="M332 880 L340 900 L360 908 L340 916 L332 936 L324 916 L304 908 L324 900 Z" fill="#ffffff" fill-opacity="0.8"/>
+</svg>

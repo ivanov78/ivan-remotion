@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 220" width="480" height="220" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<!-- Gundukan utama -->
+  <path d="M36 200 C54 144 108 88 176 74 C216 66 266 64 308 76 C374 96 426 144 444 200 Z" fill="#8c5838" stroke="#17141f" stroke-width="11"/>
+  <!-- Lapisan bayangan bawah datar -->
+  <path d="M54 194 C132 174 348 174 426 194 L440 200 L40 200 Z" fill="#683e26"/>
+  <!-- Sorot atas datar -->
+  <path d="M148 92 C196 76 268 76 318 94" stroke="#b37850" stroke-width="10"/>
+  <!-- Remah & kerikil -->
+  <ellipse cx="144" cy="144" rx="14" ry="9" fill="#5c3520" stroke="#17141f" stroke-width="6"/>
+  <ellipse cx="294" cy="134" rx="16" ry="10" fill="#a86d48" stroke="#17141f" stroke-width="6"/>
+  <circle cx="222" cy="158" r="8" fill="#5c3520"/>
+  <circle cx="352" cy="166" r="9" fill="#5c3520"/>
+  <circle cx="182" cy="122" r="6" fill="#5c3520"/>
+  <circle cx="256" cy="112" r="6" fill="#5c3520"/>
+  <!-- Tunas kecil tanda subur -->
+  <path d="M240 72 L240 44" stroke="#17141f" stroke-width="9"/>
+  <path d="M240 50 C220 44 208 30 212 18 C228 20 238 32 240 50 Z" fill="#63d471" stroke="#17141f" stroke-width="8"/>
+  <path d="M240 50 C260 44 272 30 268 18 C252 20 242 32 240 50 Z" fill="#3bb273" stroke="#17141f" stroke-width="8"/>
+  <path d="M24 200 L456 200" stroke="#17141f" stroke-width="12"/>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<!-- Kepala bulat putih krem besar -->
+  <circle cx="120" cy="120" r="98" fill="#fff8ec" stroke="#17141f" stroke-width="17"/>
+  <!-- Bayangan cel datar hangat di sisi bawah-kanan agar kepala terasa bervolume tanpa gradasi -->
+  <path d="M52 178 C84 210 158 212 192 174 C210 154 214 126 208 98 C206 140 180 176 138 188 C102 198 72 190 52 178 Z" fill="#efe2c8"/>
+  <!-- Kilap halus kiri atas -->
+  <path d="M62 76 C76 54 102 44 128 46" stroke="#ffffff" stroke-width="9"/>
+  <!-- Ulang kontur tinta luar agar selalu bersih di atas bayangan -->
+  <circle cx="120" cy="120" r="98" fill="none" stroke="#17141f" stroke-width="17"/>
+</svg>

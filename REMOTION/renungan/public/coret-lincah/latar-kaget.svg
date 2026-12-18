@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect x="0" y="0" width="1080" height="1920" fill="#ef4f75"/>
+  <!-- Pita zigzag dinamis di zona tengah (atas 0..480 tetap bersih) -->
+  <polygon points="0,680 135,590 270,690 405,580 540,680 675,580 810,690 945,590 1080,680 1080,1600 0,1600" fill="#f5698b"/>
+  <polygon points="0,980 180,890 360,990 540,880 720,990 900,890 1080,980 1080,1600 0,1600" fill="#fa85a1"/>
+  <!-- Lingkaran aksen di zona tengah -->
+  <circle cx="140" cy="860" r="24" fill="#ffd23f"/>
+  <circle cx="940" cy="800" r="28" fill="#ffd23f"/>
+  <!-- Lantai krem-mawar lembut -->
+  <rect x="0" y="1600" width="1080" height="320" fill="#ffd6df"/>
+  <rect x="0" y="1600" width="1080" height="22" fill="#ffebf0"/>
+  <line x1="0" y1="1600" x2="1080" y2="1600" stroke="#17141f" stroke-width="11"/>
+</svg>

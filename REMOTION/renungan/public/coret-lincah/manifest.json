@@ -1,0 +1,1122 @@
+{
+  "template": "coret-lincah",
+  "inkColor": "#17141f",
+  "defaultLantaiY": 1600,
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "cekoRefinements": [
+    "Mempertahankan proporsi baku Ceko.tsx (radius kepala 98, torso 165, lengan 82+80, kaki 76+76, garis tinta #17141f tebal 17).",
+    "Menambahkan bayangan cel datar hangat di sisi bawah kepala krem dan kilap halus kiri atas tanpa gradasi.",
+    "Menambahkan kilap titik putih pada pupil mata agar tatapan lebih hidup pada layar ponsel.",
+    "Menambahkan bentuk ibu jari & manset pada sarung tangan putih (ceko-tangan.svg) serta sol krem datar pada sepatu kuning (ceko-sepatu.svg).",
+    "Menambahkan bentuk gigi & lidah datar pada mulut senang dan kaget agar ekspresi lebih terbaca pada ukuran kecil.",
+    "Mempertegas syal jingga dua ekor dengan lapisan ekor belakang sedikit lebih gelap untuk kedalaman datar."
+  ],
+  "assets": [
+    {
+      "id": "bunga-kuncup",
+      "file": "bunga-kuncup.svg",
+      "category": "benda",
+      "viewBox": "0 0 360 420",
+      "pivot": [
+        180,
+        400
+      ],
+      "source": "Ilustrasi vektor orisinal untuk templat Coret Lincah",
+      "license": "Aset internal proyek"
+    },
+    {
+      "id": "bunga-mekar",
+      "file": "bunga-mekar.svg",
+      "category": "benda",
+      "viewBox": "0 0 420 480",
+      "pivot": [
+        210,
+        460
+      ],
+      "source": "Ilustrasi vektor orisinal untuk templat Coret Lincah",
+      "license": "Aset internal proyek"
+    },
+    {
+      "id": "bunga-layu",
+      "file": "bunga-layu.svg",
+      "category": "benda",
+      "viewBox": "0 0 420 460",
+      "pivot": [
+        180,
+        440
+      ],
+      "source": "Ilustrasi vektor orisinal untuk templat Coret Lincah",
+      "license": "Aset internal proyek"
+    },
+    {
+      "id": "celah-beton",
+      "file": "celah-beton.svg",
+      "category": "benda",
+      "viewBox": "0 0 640 260",
+      "pivot": [
+        320,
+        118
+      ],
+      "source": "Ilustrasi vektor orisinal untuk templat Coret Lincah",
+      "license": "Aset internal proyek"
+    },
+    {
+      "id": "rumput",
+      "file": "rumput.svg",
+      "category": "benda",
+      "viewBox": "0 0 440 220",
+      "pivot": [
+        220,
+        200
+      ],
+      "source": "Ilustrasi vektor orisinal untuk templat Coret Lincah",
+      "license": "Aset internal proyek"
+    },
+    {
+      "id": "tanah-subur",
+      "file": "tanah-subur.svg",
+      "category": "benda",
+      "viewBox": "0 0 480 220",
+      "pivot": [
+        240,
+        200
+      ],
+      "source": "Ilustrasi vektor orisinal untuk templat Coret Lincah",
+      "license": "Aset internal proyek"
+    },
+    {
+      "id": "benih-berbulu",
+      "file": "benih-berbulu.svg",
+      "category": "benda",
+      "viewBox": "0 0 320 340",
+      "pivot": [
+        160,
+        270
+      ],
+      "source": "Ilustrasi vektor orisinal untuk templat Coret Lincah",
+      "license": "Aset internal proyek"
+    },
+    {
+      "id": "angin-garis",
+      "file": "angin-garis.svg",
+      "category": "benda",
+      "viewBox": "0 0 540 260",
+      "pivot": [
+        270,
+        130
+      ],
+      "source": "Ilustrasi vektor orisinal untuk templat Coret Lincah",
+      "license": "Aset internal proyek"
+    },
+    {
+      "id": "dinding-sempit-kiri",
+      "file": "dinding-sempit-kiri.svg",
+      "category": "benda",
+      "viewBox": "0 0 420 912",
+      "pivot": [
+        384,
+        888
+      ],
+      "source": "Ilustrasi vektor orisinal untuk templat Coret Lincah",
+      "license": "Aset internal proyek"
+    },
+    {
+      "id": "dinding-sempit-kanan",
+      "file": "dinding-sempit-kanan.svg",
+      "category": "benda",
+      "viewBox": "0 0 420 912",
+      "pivot": [
+        36,
+        888
+      ],
+      "source": "Ilustrasi vektor orisinal untuk templat Coret Lincah",
+      "license": "Aset internal proyek"
+    },
+    {
+      "id": "penyiram",
+      "file": "penyiram.svg",
+      "category": "benda",
+      "viewBox": "0 0 460 380",
+      "pivot": [
+        204,
+        342
+      ],
+      "source": "Ilustrasi vektor orisinal untuk templat Coret Lincah",
+      "license": "Aset internal proyek"
+    },
+    {
+      "id": "penyiram-kosong",
+      "file": "penyiram-kosong.svg",
+      "category": "benda",
+      "viewBox": "0 0 460 380",
+      "pivot": [
+        204,
+        342
+      ],
+      "state": "kosong",
+      "source": "Ilustrasi vektor orisinal untuk templat Coret Lincah",
+      "license": "Aset internal proyek"
+    },
+    {
+      "id": "penyiram-siram",
+      "file": "penyiram-siram.svg",
+      "category": "benda",
+      "viewBox": "0 0 520 440",
+      "pivot": [
+        204,
+        342
+      ],
+      "state": "menyiram",
+      "source": "Ilustrasi vektor orisinal untuk templat Coret Lincah",
+      "license": "Aset internal proyek"
+    },
+    {
+      "id": "tetes-air",
+      "file": "tetes-air.svg",
+      "category": "benda",
+      "viewBox": "0 0 180 240",
+      "pivot": [
+        90,
+        140
+      ],
+      "source": "Ilustrasi vektor orisinal untuk templat Coret Lincah",
+      "license": "Aset internal proyek"
+    },
+    {
+      "id": "pot",
+      "file": "pot.svg",
+      "category": "benda",
+      "viewBox": "0 0 340 300",
+      "pivot": [
+        170,
+        276
+      ],
+      "source": "Ilustrasi vektor orisinal untuk templat Coret Lincah",
+      "license": "Aset internal proyek"
+    },
+    {
+      "id": "akar",
+      "file": "akar.svg",
+      "category": "benda",
+      "viewBox": "0 0 420 320",
+      "pivot": [
+        210,
+        32
+      ],
+      "source": "Ilustrasi vektor orisinal untuk templat Coret Lincah",
+      "license": "Aset internal proyek"
+    },
+    {
+      "id": "matahari",
+      "file": "matahari.svg",
+      "category": "benda",
+      "viewBox": "0 0 380 380",
+      "pivot": [
+        190,
+        190
+      ],
+      "source": "Ilustrasi vektor orisinal untuk templat Coret Lincah",
+      "license": "Aset internal proyek"
+    },
+    {
+      "id": "awan",
+      "file": "awan.svg",
+      "category": "benda",
+      "viewBox": "0 0 420 240",
+      "pivot": [
+        210,
+        140
+      ],
+      "source": "Ilustrasi vektor orisinal untuk templat Coret Lincah",
+      "license": "Aset internal proyek"
+    },
+    {
+      "id": "kota-siluet",
+      "file": "kota-siluet.svg",
+      "category": "benda",
+      "viewBox": "0 0 1080 572",
+      "pivot": [
+        540,
+        560
+      ],
+      "source": "Ilustrasi vektor orisinal untuk templat Coret Lincah",
+      "license": "Aset internal proyek"
+    },
+    {
+      "id": "lampu",
+      "file": "lampu.svg",
+      "category": "benda",
+      "viewBox": "0 0 340 380",
+      "pivot": [
+        170,
+        356
+      ],
+      "source": "Ilustrasi vektor orisinal untuk templat Coret Lincah",
+      "license": "Aset internal proyek"
+    },
+    {
+      "id": "lampu-mati",
+      "file": "lampu-mati.svg",
+      "category": "benda",
+      "viewBox": "0 0 340 380",
+      "pivot": [
+        170,
+        356
+      ],
+      "state": "mati",
+      "source": "Ilustrasi vektor orisinal untuk templat Coret Lincah",
+      "license": "Aset internal proyek"
+    },
+    {
+      "id": "hati",
+      "file": "hati.svg",
+      "category": "benda",
+      "viewBox": "0 0 320 300",
+      "pivot": [
+        160,
+        160
+      ],
+      "source": "Ilustrasi vektor orisinal untuk templat Coret Lincah",
+      "license": "Aset internal proyek"
+    },
+    {
+      "id": "hati-retak",
+      "file": "hati-retak.svg",
+      "category": "benda",
+      "viewBox": "0 0 320 300",
+      "pivot": [
+        160,
+        160
+      ],
+      "state": "retak",
+      "source": "Ilustrasi vektor orisinal untuk templat Coret Lincah",
+      "license": "Aset internal proyek"
+    },
+    {
+      "id": "tanda-tanya",
+      "file": "tanda-tanya.svg",
+      "category": "benda",
+      "viewBox": "0 0 260 340",
+      "pivot": [
+        130,
+        170
+      ],
+      "source": "Ilustrasi vektor orisinal untuk templat Coret Lincah",
+      "license": "Aset internal proyek"
+    },
+    {
+      "id": "tanda-seru",
+      "file": "tanda-seru.svg",
+      "category": "benda",
+      "viewBox": "0 0 220 340",
+      "pivot": [
+        110,
+        170
+      ],
+      "source": "Ilustrasi vektor orisinal untuk templat Coret Lincah",
+      "license": "Aset internal proyek"
+    },
+    {
+      "id": "sinar-cahaya",
+      "file": "sinar-cahaya.svg",
+      "category": "benda",
+      "viewBox": "0 0 720 1280",
+      "pivot": [
+        360,
+        0
+      ],
+      "source": "Ilustrasi vektor orisinal untuk templat Coret Lincah",
+      "license": "Aset internal proyek"
+    },
+    {
+      "id": "pintu",
+      "file": "pintu.svg",
+      "category": "benda",
+      "viewBox": "0 0 360 540",
+      "pivot": [
+        180,
+        520
+      ],
+      "source": "Ilustrasi vektor orisinal untuk templat Coret Lincah",
+      "license": "Aset internal proyek"
+    },
+    {
+      "id": "pintu-terbuka",
+      "file": "pintu-terbuka.svg",
+      "category": "benda",
+      "viewBox": "0 0 420 540",
+      "pivot": [
+        180,
+        520
+      ],
+      "state": "terbuka",
+      "source": "Ilustrasi vektor orisinal untuk templat Coret Lincah",
+      "license": "Aset internal proyek"
+    },
+    {
+      "id": "kursi",
+      "file": "kursi.svg",
+      "category": "benda",
+      "viewBox": "0 0 340 400",
+      "pivot": [
+        170,
+        380
+      ],
+      "source": "Ilustrasi vektor orisinal untuk templat Coret Lincah",
+      "license": "Aset internal proyek"
+    },
+    {
+      "id": "ponsel",
+      "file": "ponsel.svg",
+      "category": "benda",
+      "viewBox": "0 0 260 420",
+      "pivot": [
+        130,
+        210
+      ],
+      "source": "Ilustrasi vektor orisinal untuk templat Coret Lincah",
+      "license": "Aset internal proyek"
+    },
+    {
+      "id": "jam",
+      "file": "jam.svg",
+      "category": "benda",
+      "viewBox": "0 0 360 380",
+      "pivot": [
+        180,
+        200
+      ],
+      "source": "Ilustrasi vektor orisinal untuk templat Coret Lincah",
+      "license": "Aset internal proyek"
+    },
+    {
+      "id": "surat",
+      "file": "surat.svg",
+      "category": "benda",
+      "viewBox": "0 0 380 280",
+      "pivot": [
+        190,
+        140
+      ],
+      "source": "Ilustrasi vektor orisinal untuk templat Coret Lincah",
+      "license": "Aset internal proyek"
+    },
+    {
+      "id": "kartu-krem",
+      "file": "kartu-krem.svg",
+      "category": "karusel",
+      "viewBox": "0 0 600 760",
+      "pivot": [
+        290,
+        350
+      ],
+      "contentArea": {
+        "x": 52,
+        "y": 88,
+        "width": 476,
+        "height": 524
+      },
+      "source": "Ilustrasi vektor orisinal untuk templat Coret Lincah",
+      "license": "Aset internal proyek"
+    },
+    {
+      "id": "kartu-kuning",
+      "file": "kartu-kuning.svg",
+      "category": "karusel",
+      "viewBox": "0 0 600 760",
+      "pivot": [
+        290,
+        350
+      ],
+      "contentArea": {
+        "x": 52,
+        "y": 88,
+        "width": 476,
+        "height": 524
+      },
+      "source": "Ilustrasi vektor orisinal untuk templat Coret Lincah",
+      "license": "Aset internal proyek"
+    },
+    {
+      "id": "kartu-hijau",
+      "file": "kartu-hijau.svg",
+      "category": "karusel",
+      "viewBox": "0 0 600 760",
+      "pivot": [
+        290,
+        350
+      ],
+      "contentArea": {
+        "x": 52,
+        "y": 88,
+        "width": 476,
+        "height": 524
+      },
+      "source": "Ilustrasi vektor orisinal untuk templat Coret Lincah",
+      "license": "Aset internal proyek"
+    },
+    {
+      "id": "kartu-biru",
+      "file": "kartu-biru.svg",
+      "category": "karusel",
+      "viewBox": "0 0 600 760",
+      "pivot": [
+        290,
+        350
+      ],
+      "contentArea": {
+        "x": 52,
+        "y": 88,
+        "width": 476,
+        "height": 524
+      },
+      "source": "Ilustrasi vektor orisinal untuk templat Coret Lincah",
+      "license": "Aset internal proyek"
+    },
+    {
+      "id": "kartu-jingga",
+      "file": "kartu-jingga.svg",
+      "category": "karusel",
+      "viewBox": "0 0 600 760",
+      "pivot": [
+        290,
+        350
+      ],
+      "contentArea": {
+        "x": 52,
+        "y": 88,
+        "width": 476,
+        "height": 524
+      },
+      "source": "Ilustrasi vektor orisinal untuk templat Coret Lincah",
+      "license": "Aset internal proyek"
+    },
+    {
+      "id": "kartu-merah",
+      "file": "kartu-merah.svg",
+      "category": "karusel",
+      "viewBox": "0 0 600 760",
+      "pivot": [
+        290,
+        350
+      ],
+      "contentArea": {
+        "x": 52,
+        "y": 88,
+        "width": 476,
+        "height": 524
+      },
+      "source": "Ilustrasi vektor orisinal untuk templat Coret Lincah",
+      "license": "Aset internal proyek"
+    },
+    {
+      "id": "karusel-titik",
+      "file": "karusel-titik.svg",
+      "category": "karusel",
+      "viewBox": "0 0 380 76",
+      "pivot": [
+        190,
+        38
+      ],
+      "dots": 5,
+      "activeIndex": 0,
+      "source": "Ilustrasi vektor orisinal untuk templat Coret Lincah",
+      "license": "Aset internal proyek"
+    },
+    {
+      "id": "karusel-titik-3",
+      "file": "karusel-titik-3.svg",
+      "category": "karusel",
+      "viewBox": "0 0 380 76",
+      "pivot": [
+        190,
+        38
+      ],
+      "dots": 3,
+      "activeIndex": 0,
+      "source": "Ilustrasi vektor orisinal untuk templat Coret Lincah",
+      "license": "Aset internal proyek"
+    },
+    {
+      "id": "karusel-titik-4",
+      "file": "karusel-titik-4.svg",
+      "category": "karusel",
+      "viewBox": "0 0 380 76",
+      "pivot": [
+        190,
+        38
+      ],
+      "dots": 4,
+      "activeIndex": 0,
+      "source": "Ilustrasi vektor orisinal untuk templat Coret Lincah",
+      "license": "Aset internal proyek"
+    },
+    {
+      "id": "karusel-titik-5",
+      "file": "karusel-titik-5.svg",
+      "category": "karusel",
+      "viewBox": "0 0 380 76",
+      "pivot": [
+        190,
+        38
+      ],
+      "dots": 5,
+      "activeIndex": 0,
+      "source": "Ilustrasi vektor orisinal untuk templat Coret Lincah",
+      "license": "Aset internal proyek"
+    },
+    {
+      "id": "karusel-titik-6",
+      "file": "karusel-titik-6.svg",
+      "category": "karusel",
+      "viewBox": "0 0 380 76",
+      "pivot": [
+        190,
+        38
+      ],
+      "dots": 6,
+      "activeIndex": 0,
+      "source": "Ilustrasi vektor orisinal untuk templat Coret Lincah",
+      "license": "Aset internal proyek"
+    },
+    {
+      "category": "motion-graphics",
+      "fps": 30,
+      "id": "mg-kecepatan-kanan",
+      "file": "motion/kecepatan-kanan.svg",
+      "sequenceDir": "motion/kecepatan-kanan",
+      "sequencePattern": "motion/kecepatan-kanan/f01.svg..f12.svg",
+      "frames": 12,
+      "durationSec": 0.4,
+      "loop": true,
+      "viewBox": "0 0 1080 1920",
+      "pivot": [
+        540,
+        960
+      ],
+      "source": "Motion graphics vektor orisinal untuk templat Coret Lincah",
+      "license": "Aset internal proyek"
+    },
+    {
+      "category": "motion-graphics",
+      "fps": 30,
+      "id": "mg-kecepatan-pusat",
+      "file": "motion/kecepatan-pusat.svg",
+      "sequenceDir": "motion/kecepatan-pusat",
+      "sequencePattern": "motion/kecepatan-pusat/f01.svg..f12.svg",
+      "frames": 12,
+      "durationSec": 0.4,
+      "loop": true,
+      "viewBox": "0 0 1080 1920",
+      "pivot": [
+        540,
+        960
+      ],
+      "source": "Motion graphics vektor orisinal untuk templat Coret Lincah",
+      "license": "Aset internal proyek"
+    },
+    {
+      "category": "motion-graphics",
+      "fps": 30,
+      "id": "mg-ledakan-hantaman",
+      "file": "motion/ledakan-hantaman.svg",
+      "sequenceDir": "motion/ledakan-hantaman",
+      "sequencePattern": "motion/ledakan-hantaman/f01.svg..f12.svg",
+      "frames": 12,
+      "durationSec": 0.4,
+      "loop": false,
+      "viewBox": "0 0 1080 1920",
+      "pivot": [
+        540,
+        960
+      ],
+      "source": "Motion graphics vektor orisinal untuk templat Coret Lincah",
+      "license": "Aset internal proyek"
+    },
+    {
+      "category": "motion-graphics",
+      "fps": 30,
+      "id": "mg-konfeti-kilau",
+      "file": "motion/konfeti-kilau.svg",
+      "sequenceDir": "motion/konfeti-kilau",
+      "sequencePattern": "motion/konfeti-kilau/f01.svg..f24.svg",
+      "frames": 24,
+      "durationSec": 0.8,
+      "loop": true,
+      "viewBox": "0 0 1080 1920",
+      "pivot": [
+        540,
+        960
+      ],
+      "source": "Motion graphics vektor orisinal untuk templat Coret Lincah",
+      "license": "Aset internal proyek"
+    },
+    {
+      "category": "motion-graphics",
+      "fps": 30,
+      "id": "mg-debu-mendarat",
+      "file": "motion/debu-mendarat.svg",
+      "sequenceDir": "motion/debu-mendarat",
+      "sequencePattern": "motion/debu-mendarat/f01.svg..f12.svg",
+      "frames": 12,
+      "durationSec": 0.4,
+      "loop": false,
+      "lantaiY": 1600,
+      "viewBox": "0 0 1080 1920",
+      "pivot": [
+        540,
+        1600
+      ],
+      "source": "Motion graphics vektor orisinal untuk templat Coret Lincah",
+      "license": "Aset internal proyek"
+    },
+    {
+      "category": "motion-graphics",
+      "fps": 30,
+      "id": "mg-sapuan-tiga-warna",
+      "file": "motion/sapuan-tiga-warna.svg",
+      "sequenceDir": "motion/sapuan-tiga-warna",
+      "sequencePattern": "motion/sapuan-tiga-warna/f01.svg..f15.svg",
+      "frames": 15,
+      "durationSec": 0.5,
+      "loop": false,
+      "coverFrames": [
+        7,
+        8,
+        9
+      ],
+      "viewBox": "0 0 1080 1920",
+      "pivot": [
+        540,
+        960
+      ],
+      "source": "Motion graphics vektor orisinal untuk templat Coret Lincah",
+      "license": "Aset internal proyek"
+    },
+    {
+      "category": "motion-graphics",
+      "fps": 30,
+      "id": "mg-coretan-kuas",
+      "file": "motion/coretan-kuas.svg",
+      "sequenceDir": "motion/coretan-kuas",
+      "sequencePattern": "motion/coretan-kuas/f01.svg..f12.svg",
+      "frames": 12,
+      "durationSec": 0.4,
+      "loop": true,
+      "loopFromFrame": 7,
+      "viewBox": "0 0 900 140",
+      "pivot": [
+        450,
+        70
+      ],
+      "source": "Motion graphics vektor orisinal untuk templat Coret Lincah",
+      "license": "Aset internal proyek"
+    },
+    {
+      "id": "ceko-lembar",
+      "file": "ceko-lembar.png",
+      "category": "ceko",
+      "dimensions": [
+        2400,
+        1680
+      ],
+      "pivot": [
+        1200,
+        840
+      ],
+      "poses": [
+        "idle",
+        "jalan",
+        "lari",
+        "gembira",
+        "tunjuk",
+        "sedih",
+        "kaget",
+        "pikir",
+        "lompat"
+      ],
+      "expressions": [
+        "netral",
+        "senang",
+        "sedih",
+        "kaget",
+        "marah",
+        "bingung",
+        "lega"
+      ],
+      "source": "Lembar rupa karakter orisinal Ceko (9 pose + 7 ekspresi, latar polos tanpa teks)",
+      "license": "Aset internal proyek"
+    },
+    {
+      "id": "ceko-kepala",
+      "file": "ceko-kepala.svg",
+      "category": "ceko",
+      "viewBox": "0 0 240 240",
+      "pivot": [
+        120,
+        218
+      ],
+      "centerPivot": [
+        120,
+        120
+      ],
+      "neckPivot": [
+        120,
+        218
+      ],
+      "source": "Ilustrasi karakter orisinal Ceko untuk templat Coret Lincah",
+      "license": "Aset internal proyek"
+    },
+    {
+      "id": "ceko-mata",
+      "file": "ceko-mata.svg",
+      "category": "ceko",
+      "viewBox": "0 0 160 90",
+      "pivot": [
+        80,
+        45
+      ],
+      "source": "Ilustrasi karakter orisinal Ceko untuk templat Coret Lincah",
+      "license": "Aset internal proyek"
+    },
+    {
+      "id": "ceko-alis",
+      "file": "ceko-alis.svg",
+      "category": "ceko",
+      "viewBox": "0 0 160 50",
+      "pivot": [
+        80,
+        28
+      ],
+      "source": "Ilustrasi karakter orisinal Ceko untuk templat Coret Lincah",
+      "license": "Aset internal proyek"
+    },
+    {
+      "id": "ceko-mulut-netral",
+      "file": "ceko-mulut-netral.svg",
+      "category": "ceko",
+      "viewBox": "0 0 120 84",
+      "pivot": [
+        60,
+        42
+      ],
+      "emosi": "netral",
+      "source": "Ilustrasi karakter orisinal Ceko untuk templat Coret Lincah",
+      "license": "Aset internal proyek"
+    },
+    {
+      "id": "ceko-mulut-senang",
+      "file": "ceko-mulut-senang.svg",
+      "category": "ceko",
+      "viewBox": "0 0 120 84",
+      "pivot": [
+        60,
+        42
+      ],
+      "emosi": "senang",
+      "source": "Ilustrasi karakter orisinal Ceko untuk templat Coret Lincah",
+      "license": "Aset internal proyek"
+    },
+    {
+      "id": "ceko-mulut-sedih",
+      "file": "ceko-mulut-sedih.svg",
+      "category": "ceko",
+      "viewBox": "0 0 120 84",
+      "pivot": [
+        60,
+        42
+      ],
+      "emosi": "sedih",
+      "source": "Ilustrasi karakter orisinal Ceko untuk templat Coret Lincah",
+      "license": "Aset internal proyek"
+    },
+    {
+      "id": "ceko-mulut-kaget",
+      "file": "ceko-mulut-kaget.svg",
+      "category": "ceko",
+      "viewBox": "0 0 120 84",
+      "pivot": [
+        60,
+        42
+      ],
+      "emosi": "kaget",
+      "source": "Ilustrasi karakter orisinal Ceko untuk templat Coret Lincah",
+      "license": "Aset internal proyek"
+    },
+    {
+      "id": "ceko-mulut-marah",
+      "file": "ceko-mulut-marah.svg",
+      "category": "ceko",
+      "viewBox": "0 0 120 84",
+      "pivot": [
+        60,
+        42
+      ],
+      "emosi": "marah",
+      "source": "Ilustrasi karakter orisinal Ceko untuk templat Coret Lincah",
+      "license": "Aset internal proyek"
+    },
+    {
+      "id": "ceko-mulut-bingung",
+      "file": "ceko-mulut-bingung.svg",
+      "category": "ceko",
+      "viewBox": "0 0 120 84",
+      "pivot": [
+        60,
+        42
+      ],
+      "emosi": "bingung",
+      "source": "Ilustrasi karakter orisinal Ceko untuk templat Coret Lincah",
+      "license": "Aset internal proyek"
+    },
+    {
+      "id": "ceko-mulut-lega",
+      "file": "ceko-mulut-lega.svg",
+      "category": "ceko",
+      "viewBox": "0 0 120 84",
+      "pivot": [
+        60,
+        42
+      ],
+      "emosi": "lega",
+      "source": "Ilustrasi karakter orisinal Ceko untuk templat Coret Lincah",
+      "license": "Aset internal proyek"
+    },
+    {
+      "id": "ceko-tangan",
+      "file": "ceko-tangan.svg",
+      "category": "ceko",
+      "viewBox": "0 0 96 84",
+      "pivot": [
+        22,
+        42
+      ],
+      "source": "Ilustrasi karakter orisinal Ceko untuk templat Coret Lincah",
+      "license": "Aset internal proyek"
+    },
+    {
+      "id": "ceko-sepatu",
+      "file": "ceko-sepatu.svg",
+      "category": "ceko",
+      "viewBox": "0 0 112 68",
+      "pivot": [
+        34,
+        24
+      ],
+      "source": "Ilustrasi karakter orisinal Ceko untuk templat Coret Lincah",
+      "license": "Aset internal proyek"
+    },
+    {
+      "id": "ceko-syal",
+      "file": "ceko-syal.svg",
+      "category": "ceko",
+      "viewBox": "0 0 168 116",
+      "pivot": [
+        64,
+        28
+      ],
+      "source": "Ilustrasi karakter orisinal Ceko untuk templat Coret Lincah",
+      "license": "Aset internal proyek"
+    },
+    {
+      "id": "ceko-jambul",
+      "file": "ceko-jambul.svg",
+      "category": "ceko",
+      "viewBox": "0 0 156 104",
+      "pivot": [
+        72,
+        92
+      ],
+      "source": "Ilustrasi karakter orisinal Ceko untuk templat Coret Lincah",
+      "license": "Aset internal proyek"
+    },
+    {
+      "id": "ceko-badan",
+      "file": "ceko-badan.svg",
+      "category": "ceko",
+      "viewBox": "0 0 240 380",
+      "pivot": [
+        120,
+        210
+      ],
+      "neckPivot": [
+        120,
+        45
+      ],
+      "shoulderPivot": [
+        120,
+        67
+      ],
+      "hipPivot": [
+        120,
+        210
+      ],
+      "source": "Ilustrasi karakter orisinal Ceko untuk templat Coret Lincah",
+      "license": "Aset internal proyek"
+    },
+    {
+      "id": "latar-senang",
+      "file": "latar-senang.svg",
+      "category": "latar",
+      "mood": "senang",
+      "viewBox": "0 0 1080 1920",
+      "lantaiY": 1600,
+      "textSafeZone": {
+        "x": 70,
+        "y": 80,
+        "width": 940,
+        "height": 400
+      },
+      "pivot": [
+        540,
+        1600
+      ],
+      "source": "Ilustrasi latar datar orisinal untuk templat Coret Lincah",
+      "license": "Aset internal proyek"
+    },
+    {
+      "id": "latar-sedih",
+      "file": "latar-sedih.svg",
+      "category": "latar",
+      "mood": "sedih",
+      "viewBox": "0 0 1080 1920",
+      "lantaiY": 1600,
+      "textSafeZone": {
+        "x": 70,
+        "y": 80,
+        "width": 940,
+        "height": 400
+      },
+      "pivot": [
+        540,
+        1600
+      ],
+      "source": "Ilustrasi latar datar orisinal untuk templat Coret Lincah",
+      "license": "Aset internal proyek"
+    },
+    {
+      "id": "latar-tanya",
+      "file": "latar-tanya.svg",
+      "category": "latar",
+      "mood": "tanya",
+      "viewBox": "0 0 1080 1920",
+      "lantaiY": 1600,
+      "textSafeZone": {
+        "x": 70,
+        "y": 80,
+        "width": 940,
+        "height": 400
+      },
+      "pivot": [
+        540,
+        1600
+      ],
+      "source": "Ilustrasi latar datar orisinal untuk templat Coret Lincah",
+      "license": "Aset internal proyek"
+    },
+    {
+      "id": "latar-kaget",
+      "file": "latar-kaget.svg",
+      "category": "latar",
+      "mood": "kaget",
+      "viewBox": "0 0 1080 1920",
+      "lantaiY": 1600,
+      "textSafeZone": {
+        "x": 70,
+        "y": 80,
+        "width": 940,
+        "height": 400
+      },
+      "pivot": [
+        540,
+        1600
+      ],
+      "source": "Ilustrasi latar datar orisinal untuk templat Coret Lincah",
+      "license": "Aset internal proyek"
+    },
+    {
+      "id": "latar-netral",
+      "file": "latar-netral.svg",
+      "category": "latar",
+      "mood": "netral",
+      "viewBox": "0 0 1080 1920",
+      "lantaiY": 1600,
+      "textSafeZone": {
+        "x": 70,
+        "y": 80,
+        "width": 940,
+        "height": 400
+      },
+      "pivot": [
+        540,
+        1600
+      ],
+      "source": "Ilustrasi latar datar orisinal untuk templat Coret Lincah",
+      "license": "Aset internal proyek"
+    },
+    {
+      "id": "latar-lega",
+      "file": "latar-lega.svg",
+      "category": "latar",
+      "mood": "lega",
+      "viewBox": "0 0 1080 1920",
+      "lantaiY": 1600,
+      "textSafeZone": {
+        "x": 70,
+        "y": 80,
+        "width": 940,
+        "height": 400
+      },
+      "pivot": [
+        540,
+        1600
+      ],
+      "source": "Ilustrasi latar datar orisinal untuk templat Coret Lincah",
+      "license": "Aset internal proyek"
+    },
+    {
+      "id": "latar-malam",
+      "file": "latar-malam.svg",
+      "category": "latar",
+      "mood": "malam",
+      "viewBox": "0 0 1080 1920",
+      "lantaiY": 1600,
+      "textSafeZone": {
+        "x": 70,
+        "y": 80,
+        "width": 940,
+        "height": 400
+      },
+      "pivot": [
+        540,
+        1600
+      ],
+      "source": "Ilustrasi latar datar orisinal untuk templat Coret Lincah",
+      "license": "Aset internal proyek"
+    },
+    {
+      "id": "latar-pagi",
+      "file": "latar-pagi.svg",
+      "category": "latar",
+      "mood": "pagi",
+      "viewBox": "0 0 1080 1920",
+      "lantaiY": 1600,
+      "textSafeZone": {
+        "x": 70,
+        "y": 80,
+        "width": 940,
+        "height": 400
+      },
+      "pivot": [
+        540,
+        1600
+      ],
+      "source": "Ilustrasi latar datar orisinal untuk templat Coret Lincah",
+      "license": "Aset internal proyek"
+    }
+  ]
+}

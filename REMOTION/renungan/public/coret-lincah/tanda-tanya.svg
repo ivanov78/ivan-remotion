@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 340" width="260" height="340" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<!-- Bayangan datar -->
+  <path d="M72 114 C72 60 112 34 156 38 C202 42 224 72 222 112 C220 148 190 162 172 178 C158 190 156 202 156 218 L114 218 C114 190 120 172 142 154 C162 138 176 128 176 110 C176 92 164 80 146 80 C128 80 118 92 116 114 Z" fill="#17141f" transform="translate(10 10)"/>
+  <circle cx="145" cy="284" r="28" fill="#17141f"/>
+  <!-- Bentuk utama tanda tanya -->
+  <path d="M62 108 C62 54 102 28 146 32 C192 36 214 66 212 106 C210 142 180 156 162 172 C148 184 146 196 146 212 L104 212 C104 184 110 166 132 148 C152 132 166 122 166 104 C166 86 154 74 136 74 C118 74 108 86 106 108 Z" fill="#ffd23f" stroke="#17141f" stroke-width="11"/>
+  <path d="M90 66 C106 52 128 46 152 48" stroke="#fff4b3" stroke-width="8"/>
+  <circle cx="126" cy="274" r="27" fill="#ffd23f" stroke="#17141f" stroke-width="11"/>
+  <circle cx="118" cy="266" r="6" fill="#fff4b3"/>
+</svg>

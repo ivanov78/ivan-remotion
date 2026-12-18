@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 420" width="260" height="420" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<!-- Bayangan belakang datar -->
+  <rect x="46" y="34" width="184" height="360" rx="34" fill="#17141f"/>
+  <!-- Rangka ponsel -->
+  <rect x="34" y="24" width="184" height="360" rx="34" fill="#32384d" stroke="#17141f" stroke-width="11"/>
+  <!-- Layar cerah -->
+  <rect x="52" y="62" width="148" height="272" rx="14" fill="#e8f7ff" stroke="#17141f" stroke-width="8"/>
+  <!-- Speaker atas -->
+  <line x1="104" y1="44" x2="148" y2="44" stroke="#8592b0" stroke-width="7"/>
+  <!-- Gelembung pesan abstrak (tanpa teks!) -->
+  <rect x="68" y="92" width="96" height="38" rx="14" fill="#ffd23f" stroke="#17141f" stroke-width="7"/>
+  <rect x="88" y="148" width="96" height="38" rx="14" fill="#52cc84" stroke="#17141f" stroke-width="7"/>
+  <rect x="68" y="204" width="82" height="38" rx="14" fill="#ff8fa3" stroke="#17141f" stroke-width="7"/>
+  <!-- Titik notifikasi -->
+  <circle cx="176" cy="84" r="14" fill="#ef476f" stroke="#17141f" stroke-width="7"/>
+  <!-- Tombol bawah -->
+  <circle cx="126" cy="358" r="11" fill="#8592b0" stroke="#17141f" stroke-width="6"/>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect x="0" y="0" width="1080" height="1920" fill="#9270c4"/>
+  <!-- Lapisan geometris datar di pita tengah -->
+  <circle cx="540" cy="1080" r="460" fill="#a282d1"/>
+  <circle cx="540" cy="1080" r="320" fill="#b396de"/>
+  <circle cx="170" cy="740" r="76" fill="#a687d4"/>
+  <circle cx="910" cy="820" r="96" fill="#a687d4"/>
+  <circle cx="880" cy="1260" r="56" fill="#a687d4"/>
+  <!-- Pita bawah lembut -->
+  <path d="M0 1440 Q540 1370 1080 1440 L1080 1600 L0 1600 Z" fill="#825fb5"/>
+  <!-- Lantai lavender krem kontras -->
+  <rect x="0" y="1600" width="1080" height="320" fill="#dfd4f2"/>
+  <rect x="0" y="1600" width="1080" height="22" fill="#efe8fa"/>
+  <line x1="0" y1="1600" x2="1080" y2="1600" stroke="#17141f" stroke-width="11"/>
+</svg>

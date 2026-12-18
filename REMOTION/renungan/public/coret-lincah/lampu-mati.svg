@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 380" width="340" height="380" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<!-- Kaca bohlam -->
+  <path d="M170 76 C116 76 78 118 78 168 C78 206 102 228 116 254 C122 266 124 278 124 288 L216 288 C216 278 218 266 224 254 C238 228 262 206 262 168 C262 118 224 76 170 76 Z" fill="#d4dce6" stroke="#17141f" stroke-width="11"/>
+  <path d="M112 134 C118 112 136 98 156 94" stroke="#eef3f8" stroke-width="9"/>
+  <!-- Filamen -->
+  <path d="M148 282 L144 206 Q156 184 170 202 Q184 184 196 206 L192 282" stroke="#17141f" stroke-width="7"/>
+  <!-- Ulir logam -->
+  <rect x="122" y="286" width="96" height="22" rx="8" fill="#b7c0cc" stroke="#17141f" stroke-width="9"/>
+  <rect x="126" y="308" width="88" height="22" rx="8" fill="#9aa4b2" stroke="#17141f" stroke-width="9"/>
+  <path d="M142 330 L198 330 C194 348 184 356 170 356 C156 356 146 348 142 330 Z" fill="#6f7887" stroke="#17141f" stroke-width="9"/>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 280" width="380" height="280" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<!-- Bayangan datar -->
+  <rect x="34" y="42" width="322" height="214" rx="22" fill="#17141f"/>
+  <!-- Badan amplop -->
+  <rect x="24" y="30" width="322" height="214" rx="22" fill="#fff6e0" stroke="#17141f" stroke-width="11"/>
+  <!-- Lipatan bawah -->
+  <path d="M32 236 L185 130 L338 236" fill="#f2e2be" stroke="#17141f" stroke-width="9"/>
+  <!-- Lipatan penutup atas -->
+  <path d="M32 38 L185 156 L338 38" fill="#fffaf0" stroke="#17141f" stroke-width="10"/>
+  <!-- Segel hati merah di tengah -->
+  <path d="M185 182 C175 174 150 156 150 138 C150 124 162 116 173 116 C180 116 183 121 185 126 C187 121 190 116 197 116 C208 116 220 124 220 138 C220 156 195 174 185 182 Z" fill="#ef476f" stroke="#17141f" stroke-width="8"/>
+</svg>

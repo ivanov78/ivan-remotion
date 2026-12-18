@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 220" width="440" height="220" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<!-- Helai belakang lebih gelap -->
+  <path d="M88 200 C66 144 46 100 32 76 C76 92 108 136 126 196 Z" fill="#2f9e60" stroke="#17141f" stroke-width="10"/>
+  <path d="M352 200 C374 144 394 100 408 76 C364 92 332 136 314 196 Z" fill="#2f9e60" stroke="#17141f" stroke-width="10"/>
+  <path d="M188 198 C178 124 186 64 206 24 C222 68 228 126 226 198 Z" fill="#3bb273" stroke="#17141f" stroke-width="10"/>
+  <!-- Helai depan lebih cerah -->
+  <path d="M126 200 C110 132 108 76 124 44 C154 84 174 138 182 200 Z" fill="#63d471" stroke="#17141f" stroke-width="10"/>
+  <path d="M236 200 C248 128 274 72 308 42 C304 92 292 146 280 200 Z" fill="#63d471" stroke="#17141f" stroke-width="10"/>
+  <path d="M174 200 C190 144 218 98 250 74 C244 118 238 158 234 200 Z" fill="#82e66a" stroke="#17141f" stroke-width="10"/>
+  <!-- Garis dasar -->
+  <path d="M58 200 L382 200" stroke="#17141f" stroke-width="12"/>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 380" width="460" height="380" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<!-- Pegangan melengkung belakang & atas -->
+  <path d="M124 134 C56 128 38 196 58 256 C72 296 108 308 138 296" stroke="#17141f" stroke-width="24"/>
+  <path d="M124 134 C56 128 38 196 58 256 C72 296 108 308 138 296" stroke="#a8b2bd" stroke-width="10"/>
+  <path d="M138 118 C154 62 248 62 264 118" stroke="#17141f" stroke-width="22"/>
+  <path d="M138 118 C154 62 248 62 264 118" stroke="#a8b2bd" stroke-width="9"/>
+  <!-- Corong & kepala shower -->
+  <path d="M276 232 L386 126 L408 150 L292 276 Z" fill="#a8b2bd" stroke="#17141f" stroke-width="11"/>
+  <ellipse cx="408" cy="128" rx="22" ry="42" transform="rotate(-43 408 128)" fill="#828d99" stroke="#17141f" stroke-width="11"/>
+  <circle cx="404" cy="118" r="4" fill="#17141f"/>
+  <circle cx="416" cy="130" r="4" fill="#17141f"/>
+  <circle cx="406" cy="140" r="4" fill="#17141f"/>
+  <!-- Badan kaleng -->
+  <path d="M122 122 L286 122 L302 318 C302 332 288 342 270 342 L138 342 C120 342 106 332 106 318 Z" fill="#a8b2bd" stroke="#17141f" stroke-width="11"/>
+  <!-- Bayangan sisi datar -->
+  <path d="M254 126 L282 126 L296 316 C296 326 284 336 268 336 L248 336 Z" fill="#828d99"/>
+  <!-- Kilap datar -->
+  <path d="M144 156 L136 294" stroke="#cfd6de" stroke-width="12"/>
+  <!-- Tutup atas -->
+  <path d="M114 122 L294 122" stroke="#17141f" stroke-width="14"/>
+  <path d="M122 122 L214 122 L214 148 L120 148 Z" fill="#828d99" stroke="#17141f" stroke-width="9"/>
+  <!-- Tanda retak kering / kosong (tanpa teks) -->
+    <path d="M174 206 L234 266 M234 206 L174 266" stroke="#e63946" stroke-width="14"/>
+</svg>

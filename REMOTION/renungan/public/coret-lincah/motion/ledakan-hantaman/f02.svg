@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g id="ledakan-luar" opacity="1.00">
+    <polygon points="836.6,985.9 674.3,1003.3 817.5,1124.8 635.7,1051.0 719.7,1230.7 585.1,1079.3 581.5,1261.0 528.0,1096.7 440.6,1268.4 477.2,1065.7 321.8,1189.4 432.3,1031.5 294.1,1053.0 418.6,976.7 268.9,936.3 405.3,916.6 311.6,824.3 432.7,857.9 364.1,695.0 494.1,838.7 499.6,667.1 550.9,835.5 629.7,681.5 606.0,848.8 720.7,770.1 651.8,885.8 823.2,852.9 677.4,941.0" fill="#ef476f" stroke="#17141f" stroke-width="14"/>
+  </g>
+  <g id="ledakan-tengah" opacity="1.00">
+    <polygon points="745.9,1000.0 633.2,1005.5 711.6,1109.2 594.3,1040.5 614.5,1176.5 546.5,1053.6 499.2,1170.2 495.8,1050.7 390.2,1132.3 465.1,1010.5 329.1,1032.6 445.2,966.6 358.2,924.7 459.0,920.5 395.3,834.2 481.8,873.7 479.1,783.0 532.4,851.4 582.8,740.0 581.8,874.3 676.7,802.8 616.1,908.6 734.9,892.9 634.8,953.4" fill="#ffd23f" stroke="#17141f" stroke-width="12"/>
+  </g>
+  <g id="ledakan-inti" opacity="1.00">
+    <polygon points="661.6,966.4 598.6,982.5 642.6,1043.1 572.0,1009.2 574.4,1088.4 537.0,1016.7 495.5,1076.1 501.6,1007.4 428.8,1032.2 487.2,974.1 410.7,953.2 486.3,939.4 456.4,892.3 510.3,914.3 511.2,852.5 543.3,897.1 578.9,858.5 581.4,908.8 649.1,889.1 595.7,945.1" fill="#ffffff" stroke="#17141f" stroke-width="10"/>
+  </g>
+  <g id="percikan" opacity="1.00">
+    <circle cx="823.4" cy="1052.1" r="26" fill="#ffd23f" stroke="#17141f" stroke-width="7"/>
+    <circle cx="747.5" cy="1245.6" r="26" fill="#ffffff" stroke="#17141f" stroke-width="7"/>
+    <circle cx="540.0" cy="1258.0" r="26" fill="#ffd23f" stroke="#17141f" stroke-width="7"/>
+    <circle cx="332.5" cy="1245.6" r="26" fill="#ffffff" stroke="#17141f" stroke-width="7"/>
+    <circle cx="256.6" cy="1052.1" r="26" fill="#ffd23f" stroke="#17141f" stroke-width="7"/>
+    <circle cx="204.3" cy="850.9" r="26" fill="#ffffff" stroke="#17141f" stroke-width="7"/>
+    <circle cx="364.8" cy="718.9" r="26" fill="#ffd23f" stroke="#17141f" stroke-width="7"/>
+    <circle cx="540.0" cy="607.0" r="26" fill="#ffffff" stroke="#17141f" stroke-width="7"/>
+    <circle cx="715.2" cy="718.9" r="26" fill="#ffd23f" stroke="#17141f" stroke-width="7"/>
+    <circle cx="875.7" cy="850.9" r="26" fill="#ffffff" stroke="#17141f" stroke-width="7"/>
+  </g>
+</svg>

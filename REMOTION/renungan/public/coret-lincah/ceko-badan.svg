@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 380" width="240" height="380" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<!-- Lengan kiri -->
+  <g id="lengan-kiri">
+    <path d="M120 67 L92 144 L76 218" stroke="#17141f" stroke-width="17"/>
+    <circle cx="92" cy="144" r="9" fill="#17141f"/>
+  </g>
+  <!-- Kaki kiri -->
+  <g id="kaki-kiri">
+    <path d="M108 210 L102 286 L98 358" stroke="#17141f" stroke-width="17"/>
+    <circle cx="102" cy="286" r="9" fill="#17141f"/>
+  </g>
+  <!-- Batang tubuh utama (T=165 dari pinggul y=210 ke leher y=45) -->
+  <g id="torso">
+    <path d="M120 210 L120 45" stroke="#17141f" stroke-width="20"/>
+    <!-- Sendi bahu & pinggul bulat -->
+    <circle cx="120" cy="67" r="13" fill="#17141f"/>
+    <circle cx="120" cy="210" r="14" fill="#17141f"/>
+  </g>
+  <!-- Kaki kanan -->
+  <g id="kaki-kanan">
+    <path d="M132 210 L138 286 L142 358" stroke="#17141f" stroke-width="17"/>
+    <circle cx="138" cy="286" r="9" fill="#17141f"/>
+  </g>
+  <!-- Lengan kanan -->
+  <g id="lengan-kanan">
+    <path d="M120 67 L148 144 L164 218" stroke="#17141f" stroke-width="17"/>
+    <circle cx="148" cy="144" r="9" fill="#17141f"/>
+  </g>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 84" width="120" height="84" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<!-- Mulut tawa lebar dengan gigi putih & lidah merah muda datar -->
+  <path d="M24 22 Q60 80 96 22 Z" fill="#8f2438" stroke="#17141f" stroke-width="9"/>
+  <path d="M32 25 Q60 36 88 25 L82 37 Q60 44 38 37 Z" fill="#ffffff"/>
+  <path d="M40 54 Q60 44 80 54 Q60 72 40 54 Z" fill="#ff758f"/>
+  <path d="M24 22 Q60 80 96 22 Z" fill="none" stroke="#17141f" stroke-width="9"/>
+</svg>

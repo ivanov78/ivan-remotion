@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" width="640" height="260" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<!-- Lempeng beton tebal -->
+  <path d="M24 120 L274 114 L298 134 L318 118 L342 132 L364 114 L616 120 L604 236 L36 236 Z" fill="#9ea6b0" stroke="#17141f" stroke-width="11"/>
+  <!-- Permukaan atas beton -->
+  <path d="M24 120 L74 80 L566 80 L616 120 L364 114 L342 132 L318 118 L298 134 L274 114 Z" fill="#c4cbd4" stroke="#17141f" stroke-width="11"/>
+  <!-- Bayangan celah dalam -->
+  <path d="M276 114 L302 104 L322 118 L346 104 L366 114 L342 132 L318 118 L298 134 Z" fill="#2d2938" stroke="#17141f" stroke-width="8"/>
+  <!-- Retakan menyebar di permukaan & sisi -->
+  <path d="M318 118 L302 156 L326 188 L308 228" stroke="#17141f" stroke-width="10"/>
+  <path d="M302 156 L262 174 L240 198" stroke="#17141f" stroke-width="7"/>
+  <path d="M326 188 L372 204 L394 222" stroke="#17141f" stroke-width="7"/>
+  <path d="M302 104 L246 92 L206 100" stroke="#17141f" stroke-width="7"/>
+  <path d="M346 104 L408 90 L446 98" stroke="#17141f" stroke-width="7"/>
+  <!-- Pecahan batu kecil di sekitar celah -->
+  <polygon points="246,128 266,118 274,132 252,138" fill="#d8dde4" stroke="#17141f" stroke-width="7"/>
+  <polygon points="370,124 394,116 402,130 378,136" fill="#d8dde4" stroke="#17141f" stroke-width="7"/>
+  <circle cx="144" cy="176" r="8" fill="#7c8591"/>
+  <circle cx="496" cy="168" r="9" fill="#7c8591"/>
+  <circle cx="468" cy="202" r="6" fill="#7c8591"/>
+</svg>

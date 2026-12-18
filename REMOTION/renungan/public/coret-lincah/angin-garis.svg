@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 260" width="540" height="260" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<!-- Garis 1 atas + pusaran -->
+  <path d="M36 96 C126 96 196 54 294 64 C362 72 414 58 430 34 C442 16 420 4 402 18 C390 28 398 44 412 44" stroke="#17141f" stroke-width="24"/>
+  <path d="M36 96 C126 96 196 54 294 64 C362 72 414 58 430 34 C442 16 420 4 402 18 C390 28 398 44 412 44" stroke="#ffffff" stroke-width="11"/>
+  <!-- Garis 2 tengah panjang -->
+  <path d="M18 144 C138 144 226 116 346 132 C422 142 478 128 504 104 C518 90 502 74 484 86" stroke="#17141f" stroke-width="26"/>
+  <path d="M18 144 C138 144 226 116 346 132 C422 142 478 128 504 104 C518 90 502 74 484 86" stroke="#e8f7ff" stroke-width="13"/>
+  <!-- Garis 3 bawah + pusaran ke bawah -->
+  <path d="M96 196 C188 194 256 172 340 184 C392 192 426 210 418 232 C412 248 386 248 384 230" stroke="#17141f" stroke-width="22"/>
+  <path d="M96 196 C188 194 256 172 340 184 C392 192 426 210 418 232 C412 248 386 248 384 230" stroke="#ffffff" stroke-width="10"/>
+</svg>

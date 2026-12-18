@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 380" width="340" height="380" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<line x1="90.8" y1="245.2" x2="66.8" y2="269.2" stroke="#17141f" stroke-width="18"/>
+  <line x1="90.8" y1="245.2" x2="66.8" y2="269.2" stroke="#ffd23f" stroke-width="8"/>
+  <line x1="58.7" y1="178.7" x2="24.9" y2="182.5" stroke="#17141f" stroke-width="18"/>
+  <line x1="58.7" y1="178.7" x2="24.9" y2="182.5" stroke="#ffd23f" stroke-width="8"/>
+  <line x1="75.0" y1="106.6" x2="46.2" y2="88.6" stroke="#17141f" stroke-width="18"/>
+  <line x1="75.0" y1="106.6" x2="46.2" y2="88.6" stroke="#ffd23f" stroke-width="8"/>
+  <line x1="132.6" y1="60.4" x2="121.3" y2="28.4" stroke="#17141f" stroke-width="18"/>
+  <line x1="132.6" y1="60.4" x2="121.3" y2="28.4" stroke="#ffd23f" stroke-width="8"/>
+  <line x1="206.5" y1="60.1" x2="217.5" y2="28.0" stroke="#17141f" stroke-width="18"/>
+  <line x1="206.5" y1="60.1" x2="217.5" y2="28.0" stroke="#ffd23f" stroke-width="8"/>
+  <line x1="264.5" y1="105.8" x2="293.1" y2="87.6" stroke="#17141f" stroke-width="18"/>
+  <line x1="264.5" y1="105.8" x2="293.1" y2="87.6" stroke="#ffd23f" stroke-width="8"/>
+  <line x1="281.4" y1="177.7" x2="315.2" y2="181.3" stroke="#17141f" stroke-width="18"/>
+  <line x1="281.4" y1="177.7" x2="315.2" y2="181.3" stroke="#ffd23f" stroke-width="8"/>
+  <line x1="249.9" y1="244.5" x2="274.1" y2="268.3" stroke="#17141f" stroke-width="18"/>
+  <line x1="249.9" y1="244.5" x2="274.1" y2="268.3" stroke="#ffd23f" stroke-width="8"/>
+  <!-- Kaca bohlam -->
+  <path d="M170 76 C116 76 78 118 78 168 C78 206 102 228 116 254 C122 266 124 278 124 288 L216 288 C216 278 218 266 224 254 C238 228 262 206 262 168 C262 118 224 76 170 76 Z" fill="#fff18c" stroke="#17141f" stroke-width="11"/>
+  <circle cx="170" cy="166" r="44" fill="#fffbd1"/>
+    <path d="M112 134 C118 112 136 98 156 94" stroke="#ffffff" stroke-width="10"/>
+  <!-- Filamen -->
+  <path d="M148 282 L144 206 Q156 184 170 202 Q184 184 196 206 L192 282" stroke="#17141f" stroke-width="7"/>
+  <!-- Ulir logam -->
+  <rect x="122" y="286" width="96" height="22" rx="8" fill="#b7c0cc" stroke="#17141f" stroke-width="9"/>
+  <rect x="126" y="308" width="88" height="22" rx="8" fill="#9aa4b2" stroke="#17141f" stroke-width="9"/>
+  <path d="M142 330 L198 330 C194 348 184 356 170 356 C156 356 146 348 142 330 Z" fill="#6f7887" stroke="#17141f" stroke-width="9"/>
+</svg>

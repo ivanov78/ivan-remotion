@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 540" width="360" height="540" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<!-- Kusen pintu -->
+  <path d="M44 520 L44 52 C44 36 56 26 72 26 L288 26 C304 26 316 36 316 52 L316 520 Z" fill="#704226" stroke="#17141f" stroke-width="11"/>
+  <!-- Daun pintu kayu hangat -->
+  <rect x="72" y="54" width="216" height="466" fill="#c97b44" stroke="#17141f" stroke-width="11"/>
+  <!-- Panel atas & bawah -->
+  <rect x="102" y="88" width="156" height="162" rx="10" fill="#b36734" stroke="#17141f" stroke-width="9"/>
+  <rect x="102" y="286" width="156" height="196" rx="10" fill="#b36734" stroke="#17141f" stroke-width="9"/>
+  <!-- Sorot panel -->
+  <line x1="118" y1="106" x2="118" y2="230" stroke="#e09a67" stroke-width="6"/>
+  <line x1="118" y1="304" x2="118" y2="462" stroke="#e09a67" stroke-width="6"/>
+  <!-- Gagang kuningan -->
+  <circle cx="250" cy="272" r="18" fill="#ffd23f" stroke="#17141f" stroke-width="9"/>
+  <circle cx="244" cy="266" r="4" fill="#fff7cc"/>
+  <!-- Ambang lantai -->
+  <rect x="24" y="514" width="312" height="18" rx="6" fill="#8c5838" stroke="#17141f" stroke-width="9"/>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect x="0" y="0" width="1080" height="1920" fill="#2c3b6b"/>
+  <!-- Pendar langit malam lembut di zona tengah-bawah agar garis tinta Ceko tetap kontras jelas -->
+  <circle cx="540" cy="1280" r="620" fill="#3e518a"/>
+  <circle cx="540" cy="1360" r="440" fill="#5268a6"/>
+  <!-- Bulan sabit datar di sisi kanan tengah (di bawah area teks 0..480) -->
+  <path d="M852 570 A78 78 0 1 0 946 680 A60 60 0 1 1 852 570 Z" fill="#ffe680" stroke="#17141f" stroke-width="7"/>
+  <circle cx="120" cy="560" r="8" fill="#fff3b0"/>
+  <circle cx="260" cy="680" r="6" fill="#fff3b0"/>
+  <circle cx="420" cy="540" r="7" fill="#fff3b0"/>
+  <circle cx="680" cy="590" r="9" fill="#fff3b0"/>
+  <circle cx="930" cy="640" r="7" fill="#fff3b0"/>
+  <circle cx="170" cy="860" r="6" fill="#fff3b0"/>
+  <circle cx="860" cy="880" r="8" fill="#fff3b0"/>
+  <circle cx="340" cy="790" r="5" fill="#fff3b0"/>
+  <!-- Siluet bukit malam datar -->
+  <path d="M-20 1600 Q240 1440 540 1510 T1100 1460 L1100 1600 Z" fill="#3a4c80"/>
+  <!-- Lantai biru-abu terang sedikit hangat -->
+  <rect x="0" y="1600" width="1080" height="320" fill="#7c8eb8"/>
+  <rect x="0" y="1600" width="1080" height="22" fill="#9cadcf"/>
+  <line x1="0" y1="1600" x2="1080" y2="1600" stroke="#17141f" stroke-width="11"/>
+</svg>

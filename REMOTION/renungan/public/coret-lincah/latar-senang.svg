@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect x="0" y="0" width="1080" height="1920" fill="#ffd166"/>
+  <g opacity="0.55"><polygon points="540,1120 2028.8,937.2 2028.8,1302.8" fill="#ffe085"/>
+  <polygon points="540,1120 1920.8,1706.1 1738.0,2022.7" fill="#ffe085"/>
+  <polygon points="540,1120 1442.7,2318.0 1126.1,2500.8" fill="#ffe085"/>
+  <polygon points="540,1120 722.8,2608.8 357.2,2608.8" fill="#ffe085"/>
+  <polygon points="540,1120 -46.1,2500.8 -362.7,2318.0" fill="#ffe085"/>
+  <polygon points="540,1120 -658.0,2022.7 -840.8,1706.1" fill="#ffe085"/>
+  <polygon points="540,1120 -948.8,1302.8 -948.8,937.2" fill="#ffe085"/>
+  <polygon points="540,1120 -840.8,533.9 -658.0,217.3" fill="#ffe085"/>
+  <polygon points="540,1120 -362.7,-78.0 -46.1,-260.8" fill="#ffe085"/>
+  <polygon points="540,1120 357.2,-368.8 722.8,-368.8" fill="#ffe085"/>
+  <polygon points="540,1120 1126.1,-260.8 1442.7,-78.0" fill="#ffe085"/>
+  <polygon points="540,1120 1738.0,217.3 1920.8,533.9" fill="#ffe085"/>
+  </g>
+  <!-- Pita atas bersih agar teks kinetik sangat terbaca -->
+  <rect x="0" y="0" width="1080" height="450" fill="#ffd166" opacity="0.5"/>
+  <!-- Bukit lembut jauh -->
+  <path d="M-40 1600 Q240 1320 560 1480 T1120 1440 L1120 1600 Z" fill="#f9b34c"/>
+  <path d="M-40 1600 Q340 1440 720 1520 T1120 1500 L1120 1600 Z" fill="#f59e38"/>
+  <!-- Lantai bersih y=1600 -->
+  <rect x="0" y="1600" width="1080" height="320" fill="#f2e3b3"/>
+  <rect x="0" y="1600" width="1080" height="22" fill="#fff1c4"/>
+  <line x1="0" y1="1600" x2="1080" y2="1600" stroke="#17141f" stroke-width="11"/>
+</svg>

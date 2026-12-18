@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 540" width="420" height="540" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<!-- Kusen pintu -->
+  <path d="M44 520 L44 52 C44 36 56 26 72 26 L288 26 C304 26 316 36 316 52 L316 520 Z" fill="#704226" stroke="#17141f" stroke-width="11"/>
+  <!-- Cahaya hangat di balik pintu -->
+  <rect x="72" y="54" width="216" height="466" fill="#fff2a6" stroke="#17141f" stroke-width="10"/>
+  <polygon points="72,54 240,54 166,520 72,520" fill="#ffffff" fill-opacity="0.55"/>
+  <!-- Daun pintu terbuka perspektif ke kanan -->
+  <polygon points="288,54 396,86 396,506 288,520" fill="#c97b44" stroke="#17141f" stroke-width="11"/>
+  <polygon points="308,94 378,114 378,256 308,252" fill="#b36734" stroke="#17141f" stroke-width="8"/>
+  <polygon points="308,284 378,288 378,472 308,482" fill="#b36734" stroke="#17141f" stroke-width="8"/>
+  <circle cx="316" cy="272" r="13" fill="#ffd23f" stroke="#17141f" stroke-width="8"/>
+  <!-- Ambang -->
+  <rect x="24" y="514" width="312" height="18" rx="6" fill="#8c5838" stroke="#17141f" stroke-width="9"/>
+</svg>

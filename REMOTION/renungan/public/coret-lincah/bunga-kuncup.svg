@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 420" width="360" height="420" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<!-- Daun kiri & kanan -->
+  <path d="M174 286 C126 276 82 240 72 204 C116 202 156 228 178 266 Z" fill="#3bb273" stroke="#17141f" stroke-width="10"/>
+  <path d="M114 234 Q145 248 168 268" stroke="#228b54" stroke-width="6"/>
+  <path d="M188 232 C236 218 278 184 286 146 C244 146 206 176 184 214 Z" fill="#52cc84" stroke="#17141f" stroke-width="10"/>
+  <path d="M248 176 Q216 196 192 216" stroke="#228b54" stroke-width="6"/>
+  <!-- Batang -->
+  <path d="M180 400 Q168 292 184 146" stroke="#17141f" stroke-width="22"/>
+  <path d="M180 400 Q168 292 184 146" stroke="#3bb273" stroke-width="10"/>
+  <!-- Kuncup tertutup dengan ujung kuning mengintip -->
+  <g transform="translate(184 128) rotate(-5)">
+    <path d="M-24 -22 C-24 -64 0 -86 0 -86 C0 -86 24 -64 24 -22 Z" fill="#ffd23f" stroke="#17141f" stroke-width="10"/>
+    <path d="M0 -82 C10 -64 14 -42 10 -22 L20 -22 C24 -56 8 -78 0 -82 Z" fill="#f7b32b"/>
+    <path d="M-38 6 C-42 -36 -18 -58 -2 -44 C10 -34 6 6 6 18 C-14 26 -36 22 -38 6 Z" fill="#52cc84" stroke="#17141f" stroke-width="10"/>
+    <path d="M38 6 C42 -36 18 -58 2 -44 C-10 -34 -6 6 -6 18 C14 26 36 22 38 6 Z" fill="#3bb273" stroke="#17141f" stroke-width="10"/>
+    <ellipse cx="0" cy="18" rx="22" ry="12" fill="#2d9d62" stroke="#17141f" stroke-width="10"/>
+  </g>
+</svg>

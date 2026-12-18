@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 168 116" width="168" height="116" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<!-- Ekor belakang lebih pendek -->
+  <path d="M58 38 L44 96 C43 102 54 106 62 100 L78 52 Z" fill="#d95d00" stroke="#17141f" stroke-width="8"/>
+  <!-- Ekor depan berkibar panjang -->
+  <path d="M74 30 C98 42 128 54 152 68 C156 71 150 86 140 88 C114 80 90 68 68 54 Z" fill="#ff7b00" stroke="#17141f" stroke-width="8"/>
+  <!-- Garis lipat ujung ekor -->
+  <path d="M126 68 L144 76" stroke="#ffbd6b" stroke-width="5"/>
+  <!-- Lingkar leher utama -->
+  <path d="M24 22 C44 12 86 12 104 22 C110 34 104 48 92 52 C74 58 50 58 34 50 C22 44 18 32 24 22 Z" fill="#ff7b00" stroke="#17141f" stroke-width="9"/>
+  <path d="M36 32 Q64 42 92 32" stroke="#ffbd6b" stroke-width="6"/>
+</svg>

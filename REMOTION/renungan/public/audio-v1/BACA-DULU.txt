@@ -1,0 +1,16 @@
+PUSTAKA SUARA • RENUNGAN 01
+
+Ekstrak seluruh folder, lalu buka index.html di Chrome. Pertahankan musik, sfx, dan lisensi.json di sisi berkas tersebut. Katalog bekerja secara lokal. Tidak ada rekaman narator atau lagu Summit dalam paket ini.
+
+Pilih judul atau tekan segitiga untuk mendengar. Klik grafik gelombang untuk melompat. Bintang menyimpan pilihan di browser jika penyimpanan lokal diizinkan. Volume pemutar hanya untuk mendengarkan. Isian waktu, gain dan ducking membuat pengaturan yang bisa disalin ke AudioMix di proyek Remotion.
+
+MUSIK
+Petik Fajar · 4:02 · petikan hangat untuk kisah dan harapan
+Tuts Hening · 4:27 · tuts lembut untuk refleksi
+Pelita Malam · 5:11 · lapisan nada rendah untuk doa
+Langit Pagi · 3:40 · petikan dan nada tinggi untuk sukacita
+
+Musik MP3 stereo 48 kHz, 256 kb/s. Setiap lagu memiliki akhir sendiri. Untuk video lebih panjang, gunakan peralihan pudar ke trek berikutnya. Efek WAV stereo 48 kHz, 16 bit. Tanda Fajar merupakan pilihan identitas bunyi pendek.
+
+SUMBER
+Semua aset berupa sintesis lokal yang disiapkan dengan bantuan AI untuk proyek KONTEN. Tidak memakai sampel pihak ketiga. Nama instrumen menggambarkan karakter bunyi sintetis. Tidak ada rekaman pertunjukan tradisional di sini. lisensi.json dan lisensi.csv mencatat asal dan identitas berkas. Catatan ini tidak menyatakan lisensi CC0 atau jaminan bebas klaim platform.

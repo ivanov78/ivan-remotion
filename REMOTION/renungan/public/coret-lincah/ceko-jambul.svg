@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 156 104" width="156" height="104" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<!-- Helai kiri -->
+  <path d="M52 90 C38 56 32 26 54 18 C64 15 68 24 62 34" stroke="#17141f" stroke-width="13"/>
+  <!-- Helai tengah paling tinggi -->
+  <path d="M74 88 C74 44 82 14 106 18 C116 20 116 32 106 38" stroke="#17141f" stroke-width="13"/>
+  <!-- Helai kanan rebah ceria -->
+  <path d="M94 92 C112 64 128 46 144 56" stroke="#17141f" stroke-width="12"/>
+</svg>

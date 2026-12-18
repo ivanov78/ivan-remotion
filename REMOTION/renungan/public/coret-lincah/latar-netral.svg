@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect x="0" y="0" width="1080" height="1920" fill="#2ec4b6"/>
+  <path d="M0 540 Q540 490 1080 540 L1080 1600 L0 1600 Z" fill="#38cfc1"/>
+  <circle cx="90" cy="620" r="16" fill="#52d9cc" opacity="0.6"/>
+  <circle cx="270" cy="620" r="16" fill="#52d9cc" opacity="0.6"/>
+  <circle cx="450" cy="620" r="16" fill="#52d9cc" opacity="0.6"/>
+  <circle cx="630" cy="620" r="16" fill="#52d9cc" opacity="0.6"/>
+  <circle cx="810" cy="620" r="16" fill="#52d9cc" opacity="0.6"/>
+  <circle cx="990" cy="620" r="16" fill="#52d9cc" opacity="0.6"/>
+  <circle cx="180" cy="790" r="16" fill="#52d9cc" opacity="0.6"/>
+  <circle cx="360" cy="790" r="16" fill="#52d9cc" opacity="0.6"/>
+  <circle cx="540" cy="790" r="16" fill="#52d9cc" opacity="0.6"/>
+  <circle cx="720" cy="790" r="16" fill="#52d9cc" opacity="0.6"/>
+  <circle cx="900" cy="790" r="16" fill="#52d9cc" opacity="0.6"/>
+  <circle cx="90" cy="960" r="16" fill="#52d9cc" opacity="0.6"/>
+  <circle cx="270" cy="960" r="16" fill="#52d9cc" opacity="0.6"/>
+  <circle cx="450" cy="960" r="16" fill="#52d9cc" opacity="0.6"/>
+  <circle cx="630" cy="960" r="16" fill="#52d9cc" opacity="0.6"/>
+  <circle cx="810" cy="960" r="16" fill="#52d9cc" opacity="0.6"/>
+  <circle cx="990" cy="960" r="16" fill="#52d9cc" opacity="0.6"/>
+  <circle cx="180" cy="1130" r="16" fill="#52d9cc" opacity="0.6"/>
+  <circle cx="360" cy="1130" r="16" fill="#52d9cc" opacity="0.6"/>
+  <circle cx="540" cy="1130" r="16" fill="#52d9cc" opacity="0.6"/>
+  <circle cx="720" cy="1130" r="16" fill="#52d9cc" opacity="0.6"/>
+  <circle cx="900" cy="1130" r="16" fill="#52d9cc" opacity="0.6"/>
+  <circle cx="90" cy="1300" r="16" fill="#52d9cc" opacity="0.6"/>
+  <circle cx="270" cy="1300" r="16" fill="#52d9cc" opacity="0.6"/>
+  <circle cx="450" cy="1300" r="16" fill="#52d9cc" opacity="0.6"/>
+  <circle cx="630" cy="1300" r="16" fill="#52d9cc" opacity="0.6"/>
+  <circle cx="810" cy="1300" r="16" fill="#52d9cc" opacity="0.6"/>
+  <circle cx="990" cy="1300" r="16" fill="#52d9cc" opacity="0.6"/>
+  
+  <path d="M0 1420 Q360 1360 720 1410 T1080 1390 L1080 1600 L0 1600 Z" fill="#25aba0"/>
+  <!-- Lantai krem-mint cerah -->
+  <rect x="0" y="1600" width="1080" height="320" fill="#d6f5f0"/>
+  <rect x="0" y="1600" width="1080" height="22" fill="#ebfcf9"/>
+  <line x1="0" y1="1600" x2="1080" y2="1600" stroke="#17141f" stroke-width="11"/>
+</svg>

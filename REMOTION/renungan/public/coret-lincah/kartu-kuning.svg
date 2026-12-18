@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 760" width="600" height="760" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<!-- Bayangan datar tegas -->
+  <rect x="34" y="34" width="548" height="708" rx="52" fill="#17141f"/>
+  <!-- Badan kartu utama -->
+  <rect x="16" y="16" width="548" height="708" rx="52" fill="#ffd23f" stroke="#17141f" stroke-width="14"/>
+  <!-- Pita aksen bawah tipis -->
+  <path d="M23 644 L557 644 L557 672 C557 697 537 717 512 717 L68 717 C43 717 23 697 23 672 Z" fill="#f0be24"/>
+  <line x1="23" y1="644" x2="557" y2="644" stroke="#17141f" stroke-width="10"/>
+  <!-- Ruang tengah bersih untuk benda -->
+  <rect x="52" y="88" width="476" height="524" rx="34" fill="#fffdf2" stroke="#17141f" stroke-width="10"/>
+  <!-- Sorot lengkung tipis di dalam bingkai -->
+  <path d="M84 114 L152 114" stroke="#ffd23f" stroke-width="8" opacity="0.65"/>
+  <!-- Pin bulat khas kartu di kiri atas -->
+  <circle cx="88" cy="54" r="20" fill="#ef476f" stroke="#17141f" stroke-width="9"/>
+  <circle cx="82" cy="48" r="5" fill="#ffffff"/>
+  <!-- Tiga titik hias di kanan atas (non-teks) -->
+  <circle cx="446" cy="54" r="9" fill="#fffdf2" stroke="#17141f" stroke-width="6"/>
+  <circle cx="478" cy="54" r="9" fill="#fffdf2" stroke="#17141f" stroke-width="6"/>
+  <circle cx="510" cy="54" r="9" fill="#fffdf2" stroke="#17141f" stroke-width="6"/>
+  <!-- Dekorasi sudut bawah kanan -->
+  <path d="M476 680 L516 680" stroke="#17141f" stroke-width="9"/>
+  <circle cx="452" cy="680" r="7" fill="#fffdf2" stroke="#17141f" stroke-width="6"/>
+</svg>

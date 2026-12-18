@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 480" width="420" height="480" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<!-- Daun kiri & kanan -->
+  <path d="M204 344 C146 336 96 296 86 254 C138 250 184 282 208 322 Z" fill="#3bb273" stroke="#17141f" stroke-width="10"/>
+  <path d="M132 288 Q168 304 196 324" stroke="#228b54" stroke-width="6"/>
+  <path d="M216 286 C272 272 320 230 330 188 C280 188 236 220 212 264 Z" fill="#52cc84" stroke="#17141f" stroke-width="10"/>
+  <path d="M284 222 Q248 242 222 266" stroke="#228b54" stroke-width="6"/>
+  <!-- Batang -->
+  <path d="M210 460 Q196 336 212 162" stroke="#17141f" stroke-width="24"/>
+  <path d="M210 460 Q196 336 212 162" stroke="#3bb273" stroke-width="11"/>
+  <!-- Mahkota mekar -->
+  <g transform="translate(212 150)">
+    <g transform="rotate(0)">
+      <path d="M0 -34 C-26 -54 -28 -108 0 -116 C28 -108 26 -54 0 -34 Z" fill="#ffd23f" stroke="#17141f" stroke-width="10"/>
+      <path d="M0 -42 C-8 -58 -8 -88 0 -98" stroke="#fff3a8" stroke-width="6"/>
+    </g>
+    <g transform="rotate(51.42857142857143)">
+      <path d="M0 -34 C-26 -54 -28 -108 0 -116 C28 -108 26 -54 0 -34 Z" fill="#ffd23f" stroke="#17141f" stroke-width="10"/>
+      <path d="M0 -42 C-8 -58 -8 -88 0 -98" stroke="#fff3a8" stroke-width="6"/>
+    </g>
+    <g transform="rotate(102.85714285714286)">
+      <path d="M0 -34 C-26 -54 -28 -108 0 -116 C28 -108 26 -54 0 -34 Z" fill="#ffd23f" stroke="#17141f" stroke-width="10"/>
+      <path d="M0 -42 C-8 -58 -8 -88 0 -98" stroke="#fff3a8" stroke-width="6"/>
+    </g>
+    <g transform="rotate(154.28571428571428)">
+      <path d="M0 -34 C-26 -54 -28 -108 0 -116 C28 -108 26 -54 0 -34 Z" fill="#ffd23f" stroke="#17141f" stroke-width="10"/>
+      <path d="M0 -42 C-8 -58 -8 -88 0 -98" stroke="#fff3a8" stroke-width="6"/>
+    </g>
+    <g transform="rotate(205.71428571428572)">
+      <path d="M0 -34 C-26 -54 -28 -108 0 -116 C28 -108 26 -54 0 -34 Z" fill="#ffd23f" stroke="#17141f" stroke-width="10"/>
+      <path d="M0 -42 C-8 -58 -8 -88 0 -98" stroke="#fff3a8" stroke-width="6"/>
+    </g>
+    <g transform="rotate(257.14285714285717)">
+      <path d="M0 -34 C-26 -54 -28 -108 0 -116 C28 -108 26 -54 0 -34 Z" fill="#ffd23f" stroke="#17141f" stroke-width="10"/>
+      <path d="M0 -42 C-8 -58 -8 -88 0 -98" stroke="#fff3a8" stroke-width="6"/>
+    </g>
+    <g transform="rotate(308.57142857142856)">
+      <path d="M0 -34 C-26 -54 -28 -108 0 -116 C28 -108 26 -54 0 -34 Z" fill="#ffd23f" stroke="#17141f" stroke-width="10"/>
+      <path d="M0 -42 C-8 -58 -8 -88 0 -98" stroke="#fff3a8" stroke-width="6"/>
+    </g>
+    <circle cx="0" cy="0" r="42" fill="#ff8c1a" stroke="#17141f" stroke-width="10"/>
+    <path d="M-26 -14 A30 30 0 0 1 18 -26" stroke="#ffbd59" stroke-width="8"/>
+    <circle cx="-13" cy="-5" r="5" fill="#17141f"/>
+    <circle cx="13" cy="-5" r="5" fill="#17141f"/>
+    <path d="M-12 10 Q0 22 12 10" stroke="#17141f" stroke-width="6"/>
+  </g>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 68" width="112" height="68" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<!-- Badan sepatu kuning bulat -->
+  <path d="M18 22 C18 14 44 12 52 22 C66 20 96 24 98 42 C100 52 92 56 80 56 L22 56 C14 56 12 46 14 34 Z" fill="#ffd23f" stroke="#17141f" stroke-width="9"/>
+  <!-- Bayangan datar di tumit -->
+  <path d="M18 40 L92 40 L90 48 L18 48 Z" fill="#e8b41a"/>
+  <!-- Sol datar putih krem -->
+  <path d="M14 48 L96 48 C96 55 90 58 80 58 L24 58 C16 58 14 54 14 48 Z" fill="#fffaf0" stroke="#17141f" stroke-width="8"/>
+  <!-- Kilap ujung sepatu -->
+  <path d="M62 28 C72 28 80 31 84 36" stroke="#fff6b8" stroke-width="6"/>
+</svg>

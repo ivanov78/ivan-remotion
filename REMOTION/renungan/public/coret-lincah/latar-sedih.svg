@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect x="0" y="0" width="1080" height="1920" fill="#4f74ad"/>
+  <!-- Awan rendah datar di zona tengah -->
+  <path d="M-40 720 Q160 640 340 700 Q540 610 760 690 Q940 640 1120 710 L1120 1600 L-40 1600 Z" fill="#6389c2"/>
+  <path d="M-40 1060 Q280 990 540 1040 Q820 1090 1120 1020 L1120 1600 L-40 1600 Z" fill="#779cd1"/>
+  <line x1="130" y1="620" x2="114" y2="678" stroke="#7aa2d4" stroke-width="10" opacity="0.55"/>
+  <line x1="290" y1="740" x2="274" y2="798" stroke="#7aa2d4" stroke-width="10" opacity="0.55"/>
+  <line x1="460" y1="660" x2="444" y2="718" stroke="#7aa2d4" stroke-width="10" opacity="0.55"/>
+  <line x1="650" y1="780" x2="634" y2="838" stroke="#7aa2d4" stroke-width="10" opacity="0.55"/>
+  <line x1="820" y1="640" x2="804" y2="698" stroke="#7aa2d4" stroke-width="10" opacity="0.55"/>
+  <line x1="960" y1="760" x2="944" y2="818" stroke="#7aa2d4" stroke-width="10" opacity="0.55"/>
+  <line x1="210" y1="920" x2="194" y2="978" stroke="#7aa2d4" stroke-width="10" opacity="0.55"/>
+  <line x1="540" y1="880" x2="524" y2="938" stroke="#7aa2d4" stroke-width="10" opacity="0.55"/>
+  <line x1="740" y1="960" x2="724" y2="1018" stroke="#7aa2d4" stroke-width="10" opacity="0.55"/>
+  <line x1="900" y1="910" x2="884" y2="968" stroke="#7aa2d4" stroke-width="10" opacity="0.55"/>
+  
+  <!-- Lantai biru-abu lembut -->
+  <rect x="0" y="1600" width="1080" height="320" fill="#a4b8d6"/>
+  <rect x="0" y="1600" width="1080" height="22" fill="#bfd0e8"/>
+  <line x1="0" y1="1600" x2="1080" y2="1600" stroke="#17141f" stroke-width="11"/>
+</svg>
