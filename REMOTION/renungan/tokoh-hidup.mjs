@@ -126,9 +126,15 @@ const chunk = (ws) => {
     kata: c2.map((w) => ({ t: w.t, startMs: w.startMs, endMs: w.endMs, ...(tekanSet.has(w.t.toLowerCase().replace(/[^a-z]/g, "")) ? { tekan: true } : {}) })),
   }));
 };
-const adegan = cfg0.adegan.map((a, i, all) => {
-  const endMs = all[i + 1] ? all[i + 1].startMs : duck.durationMs;
-  const ws = words.filter((w) => w.startMs >= (i === 0 ? 0 : a.startMs) && w.startMs < endMs);
+// batas adegan dirapatkan ke awal kalimat terdekat (agar kata pertama kalimat tidak jatuh ke adegan sebelumnya)
+const awal = words.map((w, i) => i).filter((i) => i === 0 || /[.?!]$/.test(words[i - 1].t));
+const snapIdx = (ms) => awal.reduce((b, i) => (Math.abs(words[i].startMs - ms) < Math.abs(words[b].startMs - ms) ? i : b), awal[0]);
+const idx = cfg0.adegan.map((a, i) => (i === 0 ? 0 : snapIdx(a.startMs)));
+const batas = idx.map((k, i) => (i === 0 ? 0 : Math.min(words[k].startMs, words[k - 1].endMs)));
+const adegan = cfg0.adegan.map((a0, i, all) => {
+  const a = { ...a0, startMs: batas[i] };
+  const endMs = all[i + 1] ? batas[i + 1] : duck.durationMs;
+  const ws = words.slice(idx[i], all[i + 1] ? idx[i + 1] : words.length);
   const i0 = info[a.file];
   if (!i0) throw new Error("Gambar tidak ada di folder kartun: " + a.file);
   return {

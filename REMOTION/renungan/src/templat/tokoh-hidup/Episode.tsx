@@ -17,7 +17,7 @@ export type Data = { id: string; rev: string; durationMs: number; closingFrames:
 export const FPS = 30;
 const F = (ms: number) => Math.round((ms * FPS) / 1000);
 export const durasi = (d: Data) => F(d.durationMs) + d.closingFrames;
-const AREA = { cx: 540, top: 230, bottom: 1380, lebar: 960 }; // area aman tokoh
+const AREA = { cx: 540, top: 200, bottom: 1320, lebar: 960 }; // area aman tokoh
 
 const useFont = (url: string) => {
   const [h] = useState(() => delayRender("font"));
@@ -73,7 +73,7 @@ const Kinetik = ({ a, ms, frame, d }: { a: Adegan; ms: number; frame: number; d:
           const lf = Math.max(0, frame - F(k.startMs - 50 - a.startMs));
           const pop = spring({ frame: lf, fps, config: { damping: 10, stiffness: 190, mass: 0.7 } });
           const rot = (rnd(i + k.startMs) - 0.5) * 6;
-          const ukuran = Math.min((k.tekan ? 112 : 80), 900 / Math.max(3.4, k.t.replace(/[^A-Za-z0-9]/g, "").length * 0.52));
+          const ukuran = Math.min((k.tekan ? 100 : 74), 900 / Math.max(3.4, k.t.replace(/[^A-Za-z0-9]/g, "").length * 0.52));
           const garis = interpolate(lf, [3, 14], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
           return (
             <span
@@ -292,7 +292,7 @@ const Tokoh = ({ a, frame, durF, d }: { a: Adegan; frame: number; durF: number; 
           transformOrigin: tokoh ? "50% 100%" : "50% 55%",
           transform: `${a.balik ? "scaleX(-1) " : ""}scale(${masuk}) scaleY(${napas}) rotate(${goyang}deg)`,
           filter: "drop-shadow(0 10px 14px rgba(40,20,15,0.18))",
-          ...(g.jenis === "separuh" ? { WebkitMaskImage: "linear-gradient(180deg, #000 0%, #000 82%, transparent 100%)", maskImage: "linear-gradient(180deg, #000 0%, #000 82%, transparent 100%)" } : {}),
+          ...(g.jenis === "separuh" ? { WebkitMaskImage: "linear-gradient(180deg, #000 0%, #000 74%, transparent 100%)", maskImage: "linear-gradient(180deg, #000 0%, #000 74%, transparent 100%)" } : {}),
         }}
       />
     </AbsoluteFill>
