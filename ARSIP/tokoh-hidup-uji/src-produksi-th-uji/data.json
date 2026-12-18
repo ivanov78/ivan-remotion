@@ -1,0 +1,978 @@
+{
+ "id": "tumbuh-di-tempat-yang-salah-34f9a5ad",
+ "rev": "th-uji",
+ "durationMs": 70153,
+ "closingFrames": 45,
+ "warna": {
+  "latar": "#F3E7D0",
+  "latar2": "#FFF8EA",
+  "teks": "#2B1D2C",
+  "aksen": "#B8432F"
+ },
+ "adegan": [
+  {
+   "id": "a01",
+   "startMs": 0,
+   "endMs": 8240,
+   "gambar": {
+    "file": "01.png",
+    "w": 411,
+    "h": 1100,
+    "jenis": "tokoh"
+   },
+   "balik": false,
+   "potong": [
+    {
+     "startMs": 880,
+     "endMs": 3440,
+     "kata": [
+      {
+       "t": "TUMBUH",
+       "startMs": 880,
+       "endMs": 1080
+      },
+      {
+       "t": "DI",
+       "startMs": 1080,
+       "endMs": 1160
+      },
+      {
+       "t": "TEMPAT",
+       "startMs": 1160,
+       "endMs": 2100
+      },
+      {
+       "t": "YANG",
+       "startMs": 2100,
+       "endMs": 2620
+      },
+      {
+       "t": "SALAH",
+       "startMs": 2620,
+       "endMs": 3440
+      }
+     ]
+    },
+    {
+     "startMs": 3440,
+     "endMs": 6540,
+     "kata": [
+      {
+       "t": "Pernahkah",
+       "startMs": 3440,
+       "endMs": 4360
+      },
+      {
+       "t": "kamu",
+       "startMs": 4360,
+       "endMs": 4640
+      },
+      {
+       "t": "melihat",
+       "startMs": 4640,
+       "endMs": 5280
+      },
+      {
+       "t": "sekuntum",
+       "startMs": 5280,
+       "endMs": 6030
+      },
+      {
+       "t": "bunga",
+       "startMs": 6030,
+       "endMs": 6540
+      }
+     ]
+    },
+    {
+     "startMs": 6540,
+     "endMs": 8440,
+     "kata": [
+      {
+       "t": "yang",
+       "startMs": 6540,
+       "endMs": 6800
+      },
+      {
+       "t": "tumbuh",
+       "startMs": 6800,
+       "endMs": 7000
+      },
+      {
+       "t": "di",
+       "startMs": 7000,
+       "endMs": 7160
+      },
+      {
+       "t": "celah",
+       "startMs": 7160,
+       "endMs": 7560
+      },
+      {
+       "t": "beton?",
+       "startMs": 7560,
+       "endMs": 8240
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a02",
+   "startMs": 8240,
+   "endMs": 10800,
+   "gambar": {
+    "file": "02.png",
+    "w": 998,
+    "h": 1100,
+    "jenis": "benda"
+   },
+   "balik": false,
+   "potong": [
+    {
+     "startMs": 8240,
+     "endMs": 11000,
+     "kata": [
+      {
+       "t": "Siapa",
+       "startMs": 8240,
+       "endMs": 8690
+      },
+      {
+       "t": "yang",
+       "startMs": 8690,
+       "endMs": 9050
+      },
+      {
+       "t": "menanamnya",
+       "startMs": 9050,
+       "endMs": 9950
+      },
+      {
+       "t": "di",
+       "startMs": 9950,
+       "endMs": 10130
+      },
+      {
+       "t": "sana?",
+       "startMs": 10130,
+       "endMs": 10800
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a03",
+   "startMs": 10800,
+   "endMs": 16960,
+   "gambar": {
+    "file": "03.png",
+    "w": 443,
+    "h": 1100,
+    "jenis": "tokoh"
+   },
+   "balik": false,
+   "potong": [
+    {
+     "startMs": 10800,
+     "endMs": 13760,
+     "kata": [
+      {
+       "t": "Barangkali",
+       "startMs": 10800,
+       "endMs": 11860
+      },
+      {
+       "t": "angin",
+       "startMs": 11860,
+       "endMs": 12240
+      },
+      {
+       "t": "membawa",
+       "startMs": 12240,
+       "endMs": 12920
+      },
+      {
+       "t": "benihnya,",
+       "startMs": 12920,
+       "endMs": 13760
+      }
+     ]
+    },
+    {
+     "startMs": 13760,
+     "endMs": 16000,
+     "kata": [
+      {
+       "t": "lalu",
+       "startMs": 13760,
+       "endMs": 14060
+      },
+      {
+       "t": "menjatuhkannya",
+       "startMs": 14060,
+       "endMs": 15050
+      },
+      {
+       "t": "di",
+       "startMs": 15050,
+       "endMs": 15240
+      },
+      {
+       "t": "tempat",
+       "startMs": 15240,
+       "endMs": 15680
+      },
+      {
+       "t": "yang",
+       "startMs": 15680,
+       "endMs": 16000
+      }
+     ]
+    },
+    {
+     "startMs": 16000,
+     "endMs": 17160,
+     "kata": [
+      {
+       "t": "tidak",
+       "startMs": 16000,
+       "endMs": 16350
+      },
+      {
+       "t": "ideal.",
+       "startMs": 16350,
+       "endMs": 16960
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a04",
+   "startMs": 16960,
+   "endMs": 22560,
+   "gambar": {
+    "file": "04.png",
+    "w": 782,
+    "h": 1100,
+    "jenis": "tokoh"
+   },
+   "balik": false,
+   "potong": [
+    {
+     "startMs": 16960,
+     "endMs": 20400,
+     "kata": [
+      {
+       "t": "Tanahnya",
+       "startMs": 16960,
+       "endMs": 17780
+      },
+      {
+       "t": "sedikit,",
+       "startMs": 17780,
+       "endMs": 18800
+      },
+      {
+       "t": "ruangnya",
+       "startMs": 18800,
+       "endMs": 19660
+      },
+      {
+       "t": "sempit,",
+       "startMs": 19660,
+       "endMs": 20400
+      }
+     ]
+    },
+    {
+     "startMs": 20400,
+     "endMs": 22760,
+     "kata": [
+      {
+       "t": "tidak",
+       "startMs": 20400,
+       "endMs": 20940
+      },
+      {
+       "t": "ada",
+       "startMs": 20940,
+       "endMs": 21120
+      },
+      {
+       "t": "yang",
+       "startMs": 21120,
+       "endMs": 21480
+      },
+      {
+       "t": "menyiramnya.",
+       "startMs": 21480,
+       "endMs": 22560
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a05",
+   "startMs": 22560,
+   "endMs": 25200,
+   "gambar": {
+    "file": "05.png",
+    "w": 1100,
+    "h": 1059,
+    "jenis": "benda"
+   },
+   "balik": false,
+   "potong": [
+    {
+     "startMs": 22560,
+     "endMs": 25400,
+     "kata": [
+      {
+       "t": "Namun",
+       "startMs": 22560,
+       "endMs": 23300
+      },
+      {
+       "t": "suatu",
+       "startMs": 23300,
+       "endMs": 23610
+      },
+      {
+       "t": "pagi",
+       "startMs": 23610,
+       "endMs": 24030
+      },
+      {
+       "t": "ia",
+       "startMs": 24030,
+       "endMs": 24250
+      },
+      {
+       "t": "berbunga.",
+       "startMs": 24250,
+       "endMs": 25200
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a06",
+   "startMs": 25200,
+   "endMs": 29440,
+   "gambar": {
+    "file": "06.png",
+    "w": 1100,
+    "h": 1080,
+    "jenis": "benda"
+   },
+   "balik": false,
+   "potong": [
+    {
+     "startMs": 25200,
+     "endMs": 28620,
+     "kata": [
+      {
+       "t": "Saya",
+       "startMs": 25200,
+       "endMs": 25650
+      },
+      {
+       "t": "sering",
+       "startMs": 25650,
+       "endMs": 26330
+      },
+      {
+       "t": "memikirkan",
+       "startMs": 26330,
+       "endMs": 27450
+      },
+      {
+       "t": "bunga",
+       "startMs": 27450,
+       "endMs": 28020
+      },
+      {
+       "t": "kecil",
+       "startMs": 28020,
+       "endMs": 28620
+      }
+     ]
+    },
+    {
+     "startMs": 28620,
+     "endMs": 29160,
+     "kata": [
+      {
+       "t": "itu.",
+       "startMs": 28620,
+       "endMs": 28960
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a07",
+   "startMs": 29440,
+   "endMs": 37360,
+   "gambar": {
+    "file": "07.png",
+    "w": 981,
+    "h": 1100,
+    "jenis": "benda"
+   },
+   "balik": false,
+   "potong": [
+    {
+     "startMs": 29440,
+     "endMs": 32660,
+     "kata": [
+      {
+       "t": "Betapa",
+       "startMs": 29440,
+       "endMs": 30150
+      },
+      {
+       "t": "miripnya",
+       "startMs": 30150,
+       "endMs": 31080
+      },
+      {
+       "t": "ia",
+       "startMs": 31080,
+       "endMs": 31630
+      },
+      {
+       "t": "dengan",
+       "startMs": 31630,
+       "endMs": 31920
+      },
+      {
+       "t": "sebagian",
+       "startMs": 31920,
+       "endMs": 32660
+      }
+     ]
+    },
+    {
+     "startMs": 32660,
+     "endMs": 33440,
+     "kata": [
+      {
+       "t": "dari",
+       "startMs": 32660,
+       "endMs": 33030
+      },
+      {
+       "t": "kita,",
+       "startMs": 33030,
+       "endMs": 33440
+      }
+     ]
+    },
+    {
+     "startMs": 33440,
+     "endMs": 36230,
+     "kata": [
+      {
+       "t": "lahir",
+       "startMs": 33440,
+       "endMs": 33970
+      },
+      {
+       "t": "dalam",
+       "startMs": 33970,
+       "endMs": 34510
+      },
+      {
+       "t": "keadaan",
+       "startMs": 34510,
+       "endMs": 35630
+      },
+      {
+       "t": "yang",
+       "startMs": 35630,
+       "endMs": 35690
+      },
+      {
+       "t": "tidak",
+       "startMs": 35690,
+       "endMs": 36230
+      }
+     ]
+    },
+    {
+     "startMs": 36230,
+     "endMs": 37560,
+     "kata": [
+      {
+       "t": "kita",
+       "startMs": 36230,
+       "endMs": 36730
+      },
+      {
+       "t": "pilih.",
+       "startMs": 36730,
+       "endMs": 37360
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a08",
+   "startMs": 37360,
+   "endMs": 45040,
+   "gambar": {
+    "file": "08.png",
+    "w": 1100,
+    "h": 1069,
+    "jenis": "benda"
+   },
+   "balik": false,
+   "potong": [
+    {
+     "startMs": 37360,
+     "endMs": 40220,
+     "kata": [
+      {
+       "t": "Menjalani",
+       "startMs": 37360,
+       "endMs": 38110
+      },
+      {
+       "t": "hidup",
+       "startMs": 38110,
+       "endMs": 38530
+      },
+      {
+       "t": "dengan",
+       "startMs": 38530,
+       "endMs": 39040
+      },
+      {
+       "t": "kesempatan",
+       "startMs": 39040,
+       "endMs": 39880
+      },
+      {
+       "t": "yang",
+       "startMs": 39880,
+       "endMs": 40220
+      }
+     ]
+    },
+    {
+     "startMs": 40220,
+     "endMs": 41040,
+     "kata": [
+      {
+       "t": "terbatas,",
+       "startMs": 40220,
+       "endMs": 41040
+      }
+     ]
+    },
+    {
+     "startMs": 41040,
+     "endMs": 43880,
+     "kata": [
+      {
+       "t": "memikul",
+       "startMs": 41040,
+       "endMs": 41660
+      },
+      {
+       "t": "persoalan",
+       "startMs": 41660,
+       "endMs": 42780
+      },
+      {
+       "t": "yang",
+       "startMs": 42780,
+       "endMs": 42870
+      },
+      {
+       "t": "tidak",
+       "startMs": 42870,
+       "endMs": 43330
+      },
+      {
+       "t": "pernah",
+       "startMs": 43330,
+       "endMs": 43880
+      }
+     ]
+    },
+    {
+     "startMs": 43880,
+     "endMs": 45240,
+     "kata": [
+      {
+       "t": "kita",
+       "startMs": 43880,
+       "endMs": 44340
+      },
+      {
+       "t": "minta.",
+       "startMs": 44340,
+       "endMs": 45040
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a09",
+   "startMs": 45040,
+   "endMs": 49280,
+   "gambar": {
+    "file": "09.png",
+    "w": 522,
+    "h": 1100,
+    "jenis": "tokoh"
+   },
+   "balik": false,
+   "potong": [
+    {
+     "startMs": 45040,
+     "endMs": 48020,
+     "kata": [
+      {
+       "t": "Tentu",
+       "startMs": 45040,
+       "endMs": 45450
+      },
+      {
+       "t": "kita",
+       "startMs": 45450,
+       "endMs": 45880
+      },
+      {
+       "t": "berhak",
+       "startMs": 45880,
+       "endMs": 46280
+      },
+      {
+       "t": "memperjuangkan",
+       "startMs": 46280,
+       "endMs": 47440
+      },
+      {
+       "t": "keadaan",
+       "startMs": 47440,
+       "endMs": 48020
+      }
+     ]
+    },
+    {
+     "startMs": 48020,
+     "endMs": 49480,
+     "kata": [
+      {
+       "t": "yang",
+       "startMs": 48020,
+       "endMs": 48350
+      },
+      {
+       "t": "lebih",
+       "startMs": 48350,
+       "endMs": 48770
+      },
+      {
+       "t": "baik.",
+       "startMs": 48770,
+       "endMs": 49280
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a10",
+   "startMs": 49280,
+   "endMs": 55420,
+   "gambar": {
+    "file": "10.png",
+    "w": 870,
+    "h": 506,
+    "jenis": "benda"
+   },
+   "balik": false,
+   "potong": [
+    {
+     "startMs": 49280,
+     "endMs": 52560,
+     "kata": [
+      {
+       "t": "Namun",
+       "startMs": 49280,
+       "endMs": 50080
+      },
+      {
+       "t": "jangan",
+       "startMs": 50080,
+       "endMs": 50350
+      },
+      {
+       "t": "menunda",
+       "startMs": 50350,
+       "endMs": 51020
+      },
+      {
+       "t": "dulu",
+       "startMs": 51020,
+       "endMs": 51410
+      },
+      {
+       "t": "kebahagiaan",
+       "startMs": 51410,
+       "endMs": 52560
+      }
+     ]
+    },
+    {
+     "startMs": 52560,
+     "endMs": 55080,
+     "kata": [
+      {
+       "t": "hingga",
+       "startMs": 52560,
+       "endMs": 53070
+      },
+      {
+       "t": "hidup",
+       "startMs": 53070,
+       "endMs": 53490
+      },
+      {
+       "t": "menjadi",
+       "startMs": 53490,
+       "endMs": 54130
+      },
+      {
+       "t": "sempurna.",
+       "startMs": 54130,
+       "endMs": 54880
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a11",
+   "startMs": 55420,
+   "endMs": 60000,
+   "gambar": {
+    "file": "11.png",
+    "w": 1100,
+    "h": 968,
+    "jenis": "benda"
+   },
+   "balik": false,
+   "potong": [
+    {
+     "startMs": 55420,
+     "endMs": 57490,
+     "kata": [
+      {
+       "t": "Sebab",
+       "startMs": 55420,
+       "endMs": 55730
+      },
+      {
+       "t": "mungkin",
+       "startMs": 55730,
+       "endMs": 56280
+      },
+      {
+       "t": "Tuhan",
+       "startMs": 56280,
+       "endMs": 56710
+      },
+      {
+       "t": "tidak",
+       "startMs": 56710,
+       "endMs": 57030
+      },
+      {
+       "t": "sedang",
+       "startMs": 57030,
+       "endMs": 57490
+      }
+     ]
+    },
+    {
+     "startMs": 57490,
+     "endMs": 59280,
+     "kata": [
+      {
+       "t": "menunggu",
+       "startMs": 57490,
+       "endMs": 58110
+      },
+      {
+       "t": "kita",
+       "startMs": 58110,
+       "endMs": 58400
+      },
+      {
+       "t": "tiba",
+       "startMs": 58400,
+       "endMs": 58730
+      },
+      {
+       "t": "di",
+       "startMs": 58730,
+       "endMs": 58850
+      },
+      {
+       "t": "tanah",
+       "startMs": 58850,
+       "endMs": 59280
+      }
+     ]
+    },
+    {
+     "startMs": 59280,
+     "endMs": 60200,
+     "kata": [
+      {
+       "t": "yang",
+       "startMs": 59280,
+       "endMs": 59530
+      },
+      {
+       "t": "subur.",
+       "startMs": 59530,
+       "endMs": 60000
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a12",
+   "startMs": 60000,
+   "endMs": 70153,
+   "gambar": {
+    "file": "12.png",
+    "w": 648,
+    "h": 1100,
+    "jenis": "tokoh"
+   },
+   "balik": false,
+   "potong": [
+    {
+     "startMs": 60000,
+     "endMs": 62780,
+     "kata": [
+      {
+       "t": "Ia",
+       "startMs": 60000,
+       "endMs": 60180
+      },
+      {
+       "t": "sedang",
+       "startMs": 60180,
+       "endMs": 60740
+      },
+      {
+       "t": "menumbuhkan",
+       "startMs": 60740,
+       "endMs": 61760
+      },
+      {
+       "t": "sesuatu",
+       "startMs": 61760,
+       "endMs": 62410
+      },
+      {
+       "t": "yang",
+       "startMs": 62410,
+       "endMs": 62780
+      }
+     ]
+    },
+    {
+     "startMs": 62780,
+     "endMs": 64640,
+     "kata": [
+      {
+       "t": "indah",
+       "startMs": 62780,
+       "endMs": 63430
+      },
+      {
+       "t": "dalam",
+       "startMs": 63430,
+       "endMs": 63800
+      },
+      {
+       "t": "diri",
+       "startMs": 63800,
+       "endMs": 64200
+      },
+      {
+       "t": "kita,",
+       "startMs": 64200,
+       "endMs": 64640
+      }
+     ]
+    },
+    {
+     "startMs": 64640,
+     "endMs": 68080,
+     "kata": [
+      {
+       "t": "bahkan",
+       "startMs": 64640,
+       "endMs": 65200
+      },
+      {
+       "t": "di",
+       "startMs": 65200,
+       "endMs": 65380
+      },
+      {
+       "t": "celah-celah",
+       "startMs": 65380,
+       "endMs": 66390
+      },
+      {
+       "t": "kehidupan",
+       "startMs": 66390,
+       "endMs": 67460
+      },
+      {
+       "t": "yang",
+       "startMs": 67460,
+       "endMs": 68080
+      }
+     ]
+    },
+    {
+     "startMs": 68080,
+     "endMs": 69640,
+     "kata": [
+      {
+       "t": "paling",
+       "startMs": 68080,
+       "endMs": 68620
+      },
+      {
+       "t": "sempit.",
+       "startMs": 68620,
+       "endMs": 69440
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

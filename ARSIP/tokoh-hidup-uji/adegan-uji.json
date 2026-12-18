@@ -1,0 +1,87 @@
+{
+ "catatan": [
+  "Dibuat otomatis: satu gambar per bagian narasi, urutan nama berkas.",
+  "Boleh disetel: file, jenis (tokoh | separuh | benda), balik (cermin), startMs.",
+  "--atur-ulang menimpa berkas ini."
+ ],
+ "warna": {
+  "latar": "#F3E7D0",
+  "latar2": "#FFF8EA",
+  "teks": "#2B1D2C",
+  "aksen": "#B8432F"
+ },
+ "adegan": [
+  {
+   "file": "01.png",
+   "jenis": "tokoh",
+   "balik": false,
+   "startMs": 0
+  },
+  {
+   "file": "02.png",
+   "jenis": "benda",
+   "balik": false,
+   "startMs": 8240
+  },
+  {
+   "file": "03.png",
+   "jenis": "tokoh",
+   "balik": false,
+   "startMs": 10800
+  },
+  {
+   "file": "04.png",
+   "jenis": "tokoh",
+   "balik": false,
+   "startMs": 16960
+  },
+  {
+   "file": "05.png",
+   "jenis": "benda",
+   "balik": false,
+   "startMs": 22560
+  },
+  {
+   "file": "06.png",
+   "jenis": "benda",
+   "balik": false,
+   "startMs": 25200
+  },
+  {
+   "file": "07.png",
+   "jenis": "benda",
+   "balik": false,
+   "startMs": 29440
+  },
+  {
+   "file": "08.png",
+   "jenis": "benda",
+   "balik": false,
+   "startMs": 37360
+  },
+  {
+   "file": "09.png",
+   "jenis": "tokoh",
+   "balik": false,
+   "startMs": 45040
+  },
+  {
+   "file": "10.png",
+   "jenis": "benda",
+   "balik": false,
+   "startMs": 49280
+  },
+  {
+   "file": "11.png",
+   "jenis": "benda",
+   "balik": false,
+   "startMs": 55420
+  },
+  {
+   "file": "12.png",
+   "jenis": "tokoh",
+   "balik": false,
+   "startMs": 60000
+  }
+ ]
+}
