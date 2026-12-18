@@ -2,6 +2,10 @@
 
 Ikuti [alur kerja](MOTION-GUIDE.md). Entri terbaru di atas. Awali pekerjaan dengan entri baru, ubah hanya entri sendiri dan baca ulang sebelum menyimpan. Jika tugas aktif milik pihak lain, pilih ruang kerja yang tidak bertumpang tindih atau tunggu serah terima. Hindari menyalin berkas versi lama ke atas perubahan baru.
 
+## 2026-12-18 • Pelita • karakter dari Lilin yang takut habis dikunci • Claude Code • selesai
+
+Atas arahan Romo, rupa Pelita di src/lilin-pelita dan src/stickman dikunci sebagai Pelita baku (PELITA.md bagian 8, dengan sidik SHA-256 Stickman.tsx). Kode tidak diubah. Belum: gerak penuh dan audio episode itu ditonton Romo.
+
 ## 2026-12-18 • Templat editing • Lukisan Hidup dan Coret Lincah dikunci • Claude Code • selesai
 
 Atas arahan Romo, dua templat jadi baku: Lukisan Hidup (gambar lukisan) dan Coret Lincah (stickman Ceko + teks kinetik). Ditambah README templat Coret Lincah, daftar di AGENTS.md dan PRODUCTION-PIPELINE.md. Kode templat tidak diubah. Belum: Coret Lincah dipakai di episode kedua, gerak dan audio cl-r01 ditonton Romo.
