@@ -79,7 +79,7 @@ if (!fs.existsSync(ap) || flag("--atur-ulang")) {
   let cur = [];
   for (const w of words) {
     cur.push(w);
-    if (/[.?!]$/.test(w.t)) (sentences.push(cur), (cur = []));
+    if (/[.?!]["”']?$/.test(w.t)) (sentences.push(cur), (cur = []));
   }
   if (cur.length) sentences.push(cur);
   const n = Math.min(files.length, sentences.length);
@@ -110,7 +110,7 @@ const chunk = (ws) => {
   let c = [];
   for (const w of ws) {
     c.push(w);
-    if (c.length >= 5 || /[,.?!]$/.test(w.t)) (out.push(c), (c = []));
+    if (c.length >= 5 || /[,.?!]["”']?$/.test(w.t)) (out.push(c), (c = []));
   }
   if (c.length) out.push(c);
   const merged = [];
@@ -127,7 +127,7 @@ const chunk = (ws) => {
   }));
 };
 // batas adegan dirapatkan ke awal kalimat terdekat (agar kata pertama kalimat tidak jatuh ke adegan sebelumnya)
-const awal = words.map((w, i) => i).filter((i) => i === 0 || /[.?!]$/.test(words[i - 1].t));
+const awal = words.map((w, i) => i).filter((i) => i === 0 || /[.?!]["”']?$/.test(words[i - 1].t));
 const snapIdx = (ms) => awal.reduce((b, i) => (Math.abs(words[i].startMs - ms) < Math.abs(words[b].startMs - ms) ? i : b), awal[0]);
 const idx = cfg0.adegan.map((a, i) => (i === 0 ? 0 : snapIdx(a.startMs)));
 const batas = idx.map((k, i) => (i === 0 ? 0 : Math.min(words[k].startMs, words[k - 1].endMs)));
@@ -135,14 +135,24 @@ const adegan = cfg0.adegan.map((a0, i, all) => {
   const a = { ...a0, startMs: batas[i] };
   const endMs = all[i + 1] ? batas[i + 1] : duck.durationMs;
   const ws = words.slice(idx[i], all[i + 1] ? idx[i + 1] : words.length);
-  const i0 = info[a.file];
-  if (!i0) throw new Error("Gambar tidak ada di folder kartun: " + a.file);
+  const i0 = a.file ? info[a.file] : null;
+  if (a.file && !i0) throw new Error("Gambar tidak ada di folder kartun: " + a.file);
+  // benda SVG bergerak: teks berkas dibaca dari PROJECTS/ID/svg, tinggi dihitung dari viewBox
+  const benda = (a.benda ?? []).map((b) => {
+    const sp = path.join(P, "svg", b.file);
+    const svg = fs.readFileSync(must(sp), "utf8").trim();
+    const vb = svg.match(/viewBox="([\d.\s-]+)"/)[1].split(/\s+/).map(Number);
+    return { ...b, svg, h: Math.round(((b.w * vb[3]) / vb[2]) * 10) / 10 };
+  });
   return {
     id: "a" + String(i + 1).padStart(2, "0"),
     startMs: i === 0 ? 0 : a.startMs,
     endMs,
-    gambar: { file: a.file, w: i0.w, h: i0.h, jenis: a.jenis },
+    ...(i0 ? { gambar: { file: a.file, w: i0.w, h: i0.h, jenis: a.jenis } } : {}),
     balik: !!a.balik,
+    ...(a.palet !== undefined ? { palet: a.palet } : {}),
+    ...(a.transisi ? { transisi: a.transisi } : {}),
+    ...(benda.length ? { benda } : {}),
     ...(a.efek ? { efek: a.efek } : {}),
     potong: chunk(ws),
   };
@@ -194,6 +204,8 @@ for (const a of adegan)
     }
   }
 sfx.sort((x, y) => x.at - y.at);
+// lapisan bunyi latar (misalnya hujan tipis): diulang, lebih pelan dari SFX biasa, memudar masuk dan keluar
+const latarSfx = (cfg0.sfxLatar ?? []).map((l) => ({ id: l.id, at: l.dariMs, dur: l.keMs - l.dariMs, lufs: Math.min(l.lufs ?? -40, cfg.targetLufs) }));
 
 if (flag("--render")) {
   const cup = opt("--cuplikan", null);
@@ -211,15 +223,22 @@ if (flag("--render")) {
   const total = (duck.durationMs / 1000 + 1.5).toFixed(2);
   const a = ["-v", "error", "-y", "-i", final];
   sfx.forEach((x) => a.push("-i", path.join(here, "public/audio-v1/sfx", x.id + ".wav")));
+  latarSfx.forEach((x) => a.push("-stream_loop", "-1", "-i", path.join(here, "public/audio-v1/sfx", x.id + ".wav")));
   const f = [`[0:a]aformat=sample_rates=48000:channel_layouts=stereo,apad=whole_dur=${total}[n]`];
+  latarSfx.forEach((x, i) => {
+    const d = x.dur / 1000;
+    const vol = Math.pow(10, (x.lufs - reg[x.id].lufs) / 20);
+    f.push(`[${sfx.length + 1 + i}:a]aformat=sample_rates=48000:channel_layouts=stereo,atrim=0:${d},asetpts=PTS-STARTPTS,lowpass=f=${cfg.lowpassHz},afade=t=in:d=1.5,afade=t=out:st=${Math.max(0.1, d - 2)}:d=1.9,volume=${vol.toFixed(4)},adelay=${x.at}|${x.at}[l${i}]`);
+  });
   sfx.forEach((x, i) => {
     const d = x.dur / 1000;
     const vol = Math.pow(10, (cfg.targetLufs - reg[x.id].lufs) / 20);
     f.push(`[${i + 1}:a]aformat=sample_rates=48000:channel_layouts=stereo,atrim=0:${d},asetpts=PTS-STARTPTS,lowpass=f=${cfg.lowpassHz},afade=t=in:d=${cfg.fadeMasukDetik},afade=t=out:st=${Math.max(0.02, d - cfg.fadeKeluarDetik)}:d=${Math.min(cfg.fadeKeluarDetik, d - 0.02)},volume=${vol.toFixed(4)},adelay=${x.at}|${x.at}[s${i}]`);
   });
-  f.push(sfx.length ? `[n]${sfx.map((_, i) => `[s${i}]`).join("")}amix=inputs=${sfx.length + 1}:normalize=0:duration=first,alimiter=limit=0.95[a]` : `[n]anull[a]`);
-  a.push("-i", bisu, "-filter_complex", f.join(";"), "-map", `${sfx.length + 1}:v`, "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", hasil);
+  const semua = [...sfx.map((_, i) => `[s${i}]`), ...latarSfx.map((_, i) => `[l${i}]`)];
+  f.push(semua.length ? `[n]${semua.join("")}amix=inputs=${semua.length + 1}:normalize=0:duration=first,alimiter=limit=0.95[a]` : `[n]anull[a]`);
+  a.push("-i", bisu, "-filter_complex", f.join(";"), "-map", `${semua.length + 1}:v`, "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", hasil);
   const m = run("ffmpeg", a);
   if (m.status !== 0) throw new Error("Campur SFX gagal: " + m.stderr.slice(0, 400));
-  console.log("Hasil:", path.relative(root, hasil), "| efek suara", sfx.length);
+  console.log("Hasil:", path.relative(root, hasil), "| efek suara", sfx.length, "| latar", latarSfx.length);
 }
