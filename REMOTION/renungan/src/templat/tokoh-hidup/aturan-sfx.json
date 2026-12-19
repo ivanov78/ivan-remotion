@@ -1,8 +1,23 @@
 {
-  "targetLufs": -38,
-  "lowpassHz": 4500,
-  "fadeMasukDetik": 0.15,
-  "fadeKeluarDetik": 0.3,
-  "ganti": { "id": "sapuan", "dur": 700, "offset": -120 },
-  "tekan": { "id": "kilau", "dur": 900, "offset": 0, "jarakMs": 6000 }
+ "targetLufs": -38,
+ "lowpassHz": 4500,
+ "fadeMasukDetik": 0.15,
+ "fadeKeluarDetik": 0.3,
+ "ganti": {
+  "id": "sapuan",
+  "dur": 700,
+  "offset": -120
+ },
+ "tekan": {
+  "id": "kilau",
+  "dur": 900,
+  "offset": 0,
+  "jarakMs": 6000
+ },
+ "gantiPer": {
+  "sobek": "halaman",
+  "koran": "halaman",
+  "hapus": "kain",
+  "serut": "sapuan"
+ }
 }

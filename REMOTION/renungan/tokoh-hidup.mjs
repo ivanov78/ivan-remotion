@@ -65,7 +65,40 @@ const pr = run("python", ["-I", "-c", py, kartunDir, outImg]);
 if (pr.status !== 0) throw new Error("Pemrosesan gambar gagal (butuh Python + Pillow): " + (pr.stderr || "").slice(0, 300));
 const info = JSON.parse(pr.stdout);
 const files = Object.keys(info);
-if (!files.length) throw new Error("Tidak ada PNG transparan di " + kartunDir);
+
+// 1b. foto asli untuk adegan foto: pakai foto/jernih bila ada, jika tidak foto/asli; simpan JPEG di public/produksi/ID/foto
+const fotoDir = path.join(pub, "foto");
+fs.mkdirSync(fotoDir, { recursive: true });
+const fotoInfo = {};
+if (fs.existsSync(path.join(P, "foto"))) {
+  const pf = `
+import sys, json, glob, os
+from PIL import Image
+P, dst = sys.argv[1], sys.argv[2]
+res = {}
+names = set()
+for sub in ("jernih", "asli"):
+    for f in glob.glob(os.path.join(P, "foto", sub, "*")):
+        if f.lower().endswith((".jpg", ".jpeg", ".png")): names.add(os.path.splitext(os.path.basename(f))[0])
+for n in sorted(names):
+    pick = None
+    for sub in ("jernih", "asli"):
+        for ext in (".jpg", ".jpeg", ".png"):
+            c = os.path.join(P, "foto", sub, n + ext)
+            if os.path.exists(c) and not pick: pick = (c, sub)
+    im = Image.open(pick[0]).convert("RGB")
+    if max(im.size) > 2600: im.thumbnail((2600, 2600), Image.LANCZOS)
+    im.save(os.path.join(dst, n + ".jpg"), quality=92)
+    res[n] = {"file": n + ".jpg", "w": im.size[0], "h": im.size[1], "sumber": pick[1]}
+print(json.dumps(res))
+`;
+  const fr = run("python", ["-I", "-c", pf, P, fotoDir]);
+  if (fr.status !== 0) throw new Error("Pemrosesan foto gagal: " + (fr.stderr || "").slice(0, 300));
+  Object.assign(fotoInfo, JSON.parse(fr.stdout));
+  const asli = Object.entries(fotoInfo).filter(([, v]) => v.sumber === "asli").map(([k]) => k);
+  if (asli.length) console.log("Peringatan: foto belum jernih (pakai asli):", asli.join(", "));
+}
+if (!files.length && !Object.keys(fotoInfo).length) throw new Error("Tidak ada PNG transparan di " + kartunDir);
 const jenisDari = (f) => {
   const i = info[f];
   if (i.h / i.w >= 1.25) return i.tepiBawah ? "separuh" : "tokoh";
@@ -105,6 +138,12 @@ if (!fs.existsSync(ap) || flag("--atur-ulang")) {
   if (files.length > adegan.length) console.log("Gambar tak terpakai:", files.slice(adegan.length).join(", "));
 }
 const cfg0 = json(ap);
+// koreksi ejaan khusus episode: [{startMs, t}] mengganti teks kata yang mulai pada startMs persis (tanpa mengubah waktu)
+for (const k of cfg0.koreksi ?? []) {
+  const w = words.find((x) => x.startMs === k.startMs);
+  if (!w) throw new Error("Koreksi: tidak ada kata pada startMs " + k.startMs);
+  w.t = k.t;
+}
 const chunk = (ws) => {
   const out = [];
   let c = [];
@@ -129,14 +168,17 @@ const chunk = (ws) => {
 // batas adegan dirapatkan ke awal kalimat terdekat (agar kata pertama kalimat tidak jatuh ke adegan sebelumnya)
 const awal = words.map((w, i) => i).filter((i) => i === 0 || /[.?!]["”']?$/.test(words[i - 1].t));
 const snapIdx = (ms) => awal.reduce((b, i) => (Math.abs(words[i].startMs - ms) < Math.abs(words[b].startMs - ms) ? i : b), awal[0]);
-const idx = cfg0.adegan.map((a, i) => (i === 0 ? 0 : snapIdx(a.startMs)));
+const kataTerdekat = (ms) => words.reduce((b, w, i) => (Math.abs(w.startMs - ms) < Math.abs(words[b].startMs - ms) ? i : b), 0);
+const idx = cfg0.adegan.map((a, i) => (i === 0 ? 0 : a.tepat ? kataTerdekat(a.startMs) : snapIdx(a.startMs)));
 const batas = idx.map((k, i) => (i === 0 ? 0 : Math.min(words[k].startMs, words[k - 1].endMs)));
 const adegan = cfg0.adegan.map((a0, i, all) => {
   const a = { ...a0, startMs: batas[i] };
   const endMs = all[i + 1] ? batas[i + 1] : duck.durationMs;
   const ws = words.slice(idx[i], all[i + 1] ? idx[i + 1] : words.length);
   const i0 = a.file ? info[a.file] : null;
-  if (a.file && !i0) throw new Error("Gambar tidak ada di folder kartun: " + a.file);
+  const fi = a.foto ? fotoInfo[String(a.foto).replace(/\.[a-z]+$/i, "")] : null;
+  if (a.foto && !fi) throw new Error("Foto tidak ada di PROJECTS/ID/foto: " + a.foto);
+  if (a.file && !i0) console.log("Peringatan: PNG belum ada, adegan " + (i + 1) + " tanpa tokoh:", a.file);
   // benda SVG bergerak: teks berkas dibaca dari PROJECTS/ID/svg, tinggi dihitung dari viewBox
   const benda = (a.benda ?? []).map((b) => {
     const sp = path.join(P, "svg", b.file);
@@ -149,9 +191,12 @@ const adegan = cfg0.adegan.map((a0, i, all) => {
     startMs: i === 0 ? 0 : a.startMs,
     endMs,
     ...(i0 ? { gambar: { file: a.file, w: i0.w, h: i0.h, jenis: a.jenis } } : {}),
+    ...(fi ? { foto: { file: fi.file, w: fi.w, h: fi.h, mode: a.mode, sorot: a.sorot, rasio: a.rasio, fokus: a.fokus, zoom: a.zoom, geser: a.geser, miring: a.miring } } : {}),
     balik: !!a.balik,
     ...(a.palet !== undefined ? { palet: a.palet } : {}),
+    ...(a.tepat ? { tepat: true } : {}),
     ...(a.transisi ? { transisi: a.transisi } : {}),
+    ...(a.koran ? { koran: a.koran } : {}),
     ...(benda.length ? { benda } : {}),
     ...(a.efek ? { efek: a.efek } : {}),
     potong: chunk(ws),
@@ -159,7 +204,7 @@ const adegan = cfg0.adegan.map((a0, i, all) => {
 });
 
 // 3. data.json, entry.tsx, aset
-const data = { id, rev, durationMs: duck.durationMs, closingFrames: cfg0.penutup ? 165 : 45, ...(cfg0.penutup ? { penutup: cfg0.penutup } : {}), teks: cfg0.teks ?? "caption", warna: cfg0.warna, adegan };
+const data = { id, rev, kertas: !!cfg0.kertas, durationMs: duck.durationMs, closingFrames: cfg0.penutup ? 165 : 45, ...(cfg0.penutup ? { penutup: cfg0.penutup } : {}), teks: cfg0.teks ?? "caption", warna: cfg0.warna, adegan };
 const src = path.join(here, "src/produksi", id, rev);
 wr(path.join(src, "data.json"), data);
 wr(
@@ -191,7 +236,8 @@ console.log("Siap:", path.relative(root, src), "| adegan", adegan.length);
 
 // 4. SFX lembut tiap ganti adegan
 const cfg = json(path.join(T, "aturan-sfx.json"));
-const sfx = adegan.slice(1).map((a) => ({ id: cfg.ganti.id, at: Math.max(0, a.startMs + cfg.ganti.offset), dur: cfg.ganti.dur }));
+const sfx = adegan.slice(1).map((a) => ({ id: cfg.gantiPer?.[a.transisi] ?? cfg.ganti.id, at: Math.max(0, a.startMs + cfg.ganti.offset), dur: cfg.ganti.dur }));
+for (const x of cfg0.sfxTambah ?? []) sfx.push({ id: x.id, at: x.dariMs, dur: x.dur });
 // kilau lembut pada kata penting, paling banyak satu per adegan dan berjarak minimal 6 detik
 let akhirKilau = -1e9;
 for (const a of adegan)

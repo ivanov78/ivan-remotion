@@ -38,3 +38,18 @@ Adegan boleh tanpa PNG tokoh dan memakai SVG dari `PROJECTS/ID/svg/`. Di `adegan
 
 ## Kartu penutup (opsional)
 Di `adegan.json` tambahkan `"penutup": {"nama": "...", "sub": "...", "palet": 10}`. Sesudah adegan terakhir memudar muncul kartu: tanda songke (`Mark`), nama besar, baris kecil, kilau, dan SFX kilau lembut. Menambah sekitar 5,5 detik di akhir. Tanpa kunci `penutup` video berakhir seperti semula.
+
+## Adegan foto (ditambah 19 Des 2026, episode "Jalan Menuju Yesus")
+Foto asli jadi adegan. Taruh di `PROJECTS/ID/foto/asli/` dan versi jernih di `foto/jernih/` (nama sama; jernih didahulukan, skrip memperingatkan bila masih asli). Di `adegan.json`, adegan boleh berisi `foto: "nama"` (tanpa ekstensi) dengan:
+- `mode`: `kartu` (bawaan: kartu berbingkai di atas latar foto yang sama, buram dan dilunakkan krem) atau `penuh` (layar penuh, kaki berkabut krem untuk teks)
+- `rasio`: lebar/tinggi kartu (0.8 potret, 1.78 lanskap); bawaan rasio foto. Potret butuh foto beresolusi cukup
+- `fokus` [x,y] 0..1 titik minat; `fokus2` kamera menyapu dari fokus ke fokus2; `zoom` [awal, akhir]; `geser` [x,y] persen; `miring` derajat awal kartu saat masuk
+PNG tokoh yang belum ada tidak menggagalkan render: adegan tampil tanpa tokoh dan skrip memberi peringatan.
+Batas uji: bingkai diam adegan foto dan cuplikan 24 detik dirender; gerak penuh dan wajah hasil jernih belum diperiksa manusia.
+
+## Transisi koran dan tangkapan layar (ditambah 19 Des 2026, episode "Berdamai dengan masa lalu")
+- Transisi `koran`: selembar koran penuh (kepala "HARIAN HATI", tajuk besar melintasi lipatan, foto halftone, kolom teks) menutup layar dari dua sisi, lalu terbelah di lipatan bergerigi dan kedua belahan menyingkir. Tajuk diatur lewat `koran: "BARIS1|BARIS2"` pada adegan tujuan. Menutup 6 bingkai, membuka 15 bingkai. SFX `halaman`.
+- Adegan tangkapan layar: `foto: "nama"`, `mode: "tangkapan"`. Latar koran pudar, kartu terbelah dua yang bertemu di tengah, selotip, zoom pelan. `sorot: [{x, y, w, h, mulai, lama}]` (pecahan 0..1 dari gambar, detik dari awal adegan) membuat penanda kuning menyapu teks penting. Perbesar tangkapan beresolusi kecil 2 sampai 3 kali dulu (Lanczos) sebelum ditaruh di `foto/asli`.
+- Gerak SVG baru menurut nama berkas dan ID: bingkai-foto (`#retak`), hati-retak (`#hati #retak #retak2`), hati-emas (`#cahaya #emas #emas2 #kilau1 #kilau2`), kalender (`#h1 #h2 #h3`), kunci (`#badan #kilau`), rumah (`#asap1..3 #cahaya #halo`), lilin (`#api #cahaya`), jalan (`#orang1 #orang2 #matahari`), balon (`#tali`; terbang lewat `geser`), tunas (`#batang #d1..3 #jarum`), buku (`#halaman`). Path bergaris bertahap (`retak`, `emas`, `batang`) harus satu path.
+- `adegan.json`: `tepat: true` memakai startMs persis pada kata terdekat (tanpa merapat ke awal kalimat); `koreksi: [{startMs, t}]` mengganti ejaan satu kata; `sfxTambah: [{id, dariMs, dur}]` menambah SFX.
+Batas uji: bingkai diam dan pengukuran mesin; gerak penuh belum ditonton Romo. Templat tetap berstatus uji.
