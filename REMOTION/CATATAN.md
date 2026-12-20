@@ -422,3 +422,7 @@ Lembar acuan baru dan tujuh pose Mama rekaan dibuat dengan ImageGen bawaan sesua
 - Render memakai `--public-dir` ramping (`out/.public-ID`, persimpangan ke folder episode) sehingga Remotion tidak menyalin ratusan MB episode lain.
 - Salinan olahan `public/produksi` 15 episode lama dipindah ke `ARSIP/public-produksi-lama-2026-12-20` (DAFTAR.md di dalamnya); tidak dihapus.
 - Hasil: `PROJECTS/makan-paling-akhir-cd2d34dd/final/video.mp4` (th-r02, 65,45 d, -16,6 LUFS). Belum ditonton Romo; gerak penuh dan audio tidak diperiksa manusia. Templat tetap berstatus uji.
+
+## 2026-12-20 · Claude Code · Render Tokoh Hidup lebih cepat
+
+- `tokoh-hidup.mjs` kini merender dengan `--gl=angle --concurrency=6` (cadangan otomatis ke pengaturan lama bila gagal). Uji 300 bingkai di mesin ini (i7-7700HQ, GTX 1050): 43 d menjadi 26 d; selisih gambar rata-rata 0,6/255. Render penuh belum diukur ulang.

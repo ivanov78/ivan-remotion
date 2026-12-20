@@ -302,10 +302,15 @@ if (flag("--render")) {
   fs.rmSync(slim, { recursive: true, force: true });
   fs.mkdirSync(path.join(slim, "produksi"), { recursive: true });
   fs.symlinkSync(pub, path.join(slim, "produksi", id), "junction");
-  const ra = ["remotion", "render", path.join("src/produksi", id, rev, "entry.tsx"), "Episode", bisu, "--concurrency=4", "--public-dir=" + slim];
+  const ra = ["remotion", "render", path.join("src/produksi", id, rev, "entry.tsx"), "Episode", bisu, "--concurrency=6", "--gl=angle", "--public-dir=" + slim];
   if (cup) ra.push("--frames=0-" + Math.round(+cup * 30));
   console.log("Render video…");
-  const r = run("npx", ra, { cwd: here, stdio: "inherit" });
+  let r = run("npx", ra, { cwd: here, stdio: "inherit" });
+  if (r.status !== 0) {
+    // cadangan: tanpa GPU (angle) dan konkurensi lama bila mode cepat gagal di mesin ini
+    console.log("Render cepat gagal, mengulang dengan pengaturan lama…");
+    r = run("npx", ra.filter((x) => x !== "--gl=angle").map((x) => (x === "--concurrency=6" ? "--concurrency=4" : x)), { cwd: here, stdio: "inherit" });
+  }
   if (r.status !== 0) throw new Error("Render gagal");
   const reg = json(path.join(here, "src/audio/registry.json"));
   const total = (duck.durationMs / 1000 + (cfg0.penutup ? 5.5 : 1.5)).toFixed(2);
