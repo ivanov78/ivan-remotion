@@ -2,6 +2,26 @@
 
 Ikuti [alur kerja](MOTION-GUIDE.md). Entri terbaru di atas. Awali pekerjaan dengan entri baru, ubah hanya entri sendiri dan baca ulang sebelum menyimpan. Jika tugas aktif milik pihak lain, pilih ruang kerja yang tidak bertumpang tindih atau tunggu serah terima. Hindari menyalin berkas versi lama ke atas perubahan baru.
 
+## 2026-12-20 · Bodoh amat · tahap 3 (15 SVG, klip hook.mp4, visual & manifest) · Antigravity · selesai
+
+- Antigravity menyelesaikan bagian B `PROJECTS/bodoh-amat-4651a334/handoff/GAMBAR-CODEX-ANTIGRAVITY.md` serta kelengkapan tahap 3:
+  1. Seluruh 15 SVG di `PROJECTS/bodoh-amat-4651a334/svg/` dibuat bergaya ilustrasi modern buku cerita premium berpalet `#2B1D18/#F0B73E/#C9573B/#2B5A2E/#7FB069/#8FB7D8/#FF8FA3/#FFF8EA`. Validasi XML otomatis lulus (`110` ID `<defs>` unik lintas berkas, seluruh `viewBox` & ID animasi persis sesuai `Episode.tsx`, `#jalur` satu `<path>` tunggal, tanpa `transform` pada elemen ber-ID, tanpa gradien `objectBoundingBox` pada garis lurus, bebas skrip/bitmap/font luar/teks) dan diperiksa visual dua putaran beserta 5 simulasi animasi di Microsoft Edge Chromium headless.
+  2. Klip animasi pembuka `PROJECTS/bodoh-amat-4651a334/kartun/hook.mp4` dibuat langsung dari `kartun/01.png` (tokoh Dian rekaan Codex, wajah, kacamata & hoodie mustard 100% identik, tanpa foto): `1080×1920`, `30 fps`, tepat `90` bingkai (`3,00 s`), loop halus (selisih bingkai 0 vs 89 sebesar `0,286/255`), latar hijau polos `#00B140`, tanpa teks/audio/gerak kamera. Kotak isi gabungan hasil chroma key persis di `(67, 350, 1014, 1309)` (`center_x=540,5`, ruang bawah teks aman `y=1320..1920`). Gerak mencakup 1 kedipan alami di belakang kacamata, senyum miring melebar lembut, angkat-turun santai kedua bahu & tangan (pinggang tertambat `y=1310`), 3 helai uap kopi naik periodik, dan 7 kilau emas kecil melintas. Lulus `ffprobe`, dekode penuh FFmpeg, dan uji chroma key `tokoh-hidup.mjs` (`chromakey=0x00B140:0.16:0.06,format=rgba,despill=type=green`) di atas `#F3E7D0` dan `#2B1D18` tanpa halo hijau.
+  3. Kelengkapan tahap 3 ditulis di `assets/manifest.json`, `assets/visual.md`, `assets/tiga-momen-utama.png`, dan `handoff/laporan-svg.md`.
+- Batas uji mencakup dekode/chroma key statis klip serta struktur & tampilan diam/simulasi 15 SVG di peramban; gerak penuh 30 fps Remotion bersama 9 PNG tokoh, 4 transisi baru (`film`, `glitch`, `buku`, `bola`) serta `angin`/`daun`/`tunas`, audio/SFX, dan keterbacaan ponsel fisik menunggu render `th-r01` oleh Claude Code / tahap 4. Kode `REMOTION/renungan/` dan aset `kartun/01.png`–`09.png` tidak diubah.
+
+## 2026-12-20 · Bodoh amat · aset PNG · Codex · selesai
+
+- Codex menyelesaikan bagian A dari serah terima Claude Code dengan ImageGen bawaan. Lembar Dian, Bayu, dan Om Joko tersedia di `PROJECTS/bodoh-amat-4651a334/kartun-acuan/` dan sembilan pose RGBA di `kartun/`.
+- Pemeriksa Tokoh Hidup lulus 9/9 pada ambang 1000 dan 1600 px. Semua pose bersisi terpanjang 1600 px, di bawah 900.000 byte, dan diperiksa pada latar krem dan gelap. Framing video, gerak, transisi, chroma key, dan audio belum diuji.
+- Laporan dan prompt siap salin tersedia di `PROJECTS/bodoh-amat-4651a334/handoff/laporan-gambar.md`. Giliran Antigravity untuk 15 SVG, klip pembuka, dan kelengkapan tahap 3.
+
+## 2026-12-20 · Daun yang tahu kapan harus jatuh · aset PNG · Codex · selesai
+
+- Codex menyelesaikan bagian A dari serah terima Claude Code dengan ImageGen bawaan. Lembar Nara, Arya dan Bu Ratna serta sembilan pose RGBA tersimpan di `PROJECTS/daun-yang-tahu-kapan-harus-jatuh-e9ed0393/kartun-acuan/` dan `kartun/`.
+- Pemeriksa templat lulus 9/9 pada ambang 1000 dan 1600 px. Ukuran setiap berkas di bawah 900.000 byte. Pose dan tepi diperiksa di atas latar terang dan gelap. Framing, gerak, chroma key, transisi, serta audio belum diuji.
+- Laporan dan prompt siap salin ada di `PROJECTS/daun-yang-tahu-kapan-harus-jatuh-e9ed0393/handoff/laporan-gambar.md`. Giliran Antigravity untuk 14 SVG, klip pembuka dan kelengkapan tahap 3.
+
 ## 2026-12-20 · Kopi yang terlanjur dingin · tahap 3 (klip hook.mp4, 14 SVG, visual & manifest) · Antigravity · selesai
 
 - Antigravity menyelesaikan bagian B `PROJECTS/kopi-yang-terlanjur-dingin-f93e4526/handoff/GAMBAR-CODEX-ANTIGRAVITY.md` serta kelengkapan tahap 3:

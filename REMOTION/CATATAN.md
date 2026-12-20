@@ -437,3 +437,16 @@ Lembar acuan baru dan tujuh pose Mama rekaan dibuat dengan ImageGen bawaan sesua
 
 - Codex menghasilkan lembar empat tokoh rekaan dan sembilan PNG transparan dengan ImageGen bawaan. Pemeriksaan templat lulus 9/9 pada ambang 1000 dan 1600 px. Semua pose dan tepi diperiksa sebagai gambar diam di latar krem dan gelap.
 - Laporan dan prompt siap salin `PROJECTS/kopi-yang-terlanjur-dingin-f93e4526/handoff/laporan-gambar.md`. Giliran Antigravity untuk klip `hook.mp4`, SVG dan kelengkapan tahap 3. Framing di video, gerak, transisi, dan audio belum diuji.
+
+
+## 2026-12-20 · Daun yang tahu kapan harus jatuh · aset PNG · Codex · selesai
+
+- Codex menyelesaikan bagian A dari serah terima Claude Code dengan ImageGen bawaan. Lembar Nara, Arya dan Bu Ratna serta sembilan pose RGBA tersimpan di `PROJECTS/daun-yang-tahu-kapan-harus-jatuh-e9ed0393/kartun-acuan/` dan `kartun/`.
+- Pemeriksa templat lulus 9/9 pada ambang 1000 dan 1600 px. Ukuran setiap berkas di bawah 900.000 byte. Pose dan tepi diperiksa di atas latar terang dan gelap. Framing, gerak, chroma key, transisi, serta audio belum diuji.
+- Laporan dan prompt siap salin ada di `PROJECTS/daun-yang-tahu-kapan-harus-jatuh-e9ed0393/handoff/laporan-gambar.md`. Giliran Antigravity untuk 14 SVG, klip pembuka dan kelengkapan tahap 3.
+
+
+## 2026-12-20 · Codex · Bodoh amat · aset PNG selesai
+
+- Lembar tiga tokoh rekaan dan sembilan pose transparan dibuat dengan ImageGen bawaan di `PROJECTS/bodoh-amat-4651a334/kartun-acuan/` dan `kartun/`. Pemeriksa PNG lulus 9/9 pada 1000 dan 1600 px. Pose dan tepi diperiksa sebagai gambar diam pada latar krem dan cokelat gelap.
+- Framing, gerak, transisi, chroma key, dan audio belum diuji. Giliran Antigravity untuk 15 SVG, klip pembuka, dan kelengkapan tahap 3. Laporan serta prompt siap salin tersedia di `PROJECTS/bodoh-amat-4651a334/handoff/laporan-gambar.md`.
