@@ -426,3 +426,14 @@ Lembar acuan baru dan tujuh pose Mama rekaan dibuat dengan ImageGen bawaan sesua
 ## 2026-12-20 · Claude Code · Render Tokoh Hidup lebih cepat
 
 - `tokoh-hidup.mjs` kini merender dengan `--gl=angle --concurrency=6` (cadangan otomatis ke pengaturan lama bila gagal). Uji 300 bingkai di mesin ini (i7-7700HQ, GTX 1050): 43 d menjadi 26 d; selisih gambar rata-rata 0,6/255. Render penuh belum diukur ulang.
+
+## 2026-12-20 · Claude Code · Kopi yang terlanjur dingin · tahap 1, 1B, 2 dan bahan gambar
+
+- Episode `kopi-yang-terlanjur-dingin-f93e4526` (65 d). Tahap 1, 1B, 2 diserahkan; tahap 3 menunggu PNG Codex (9) dan klip hook.mp4 + penyempurnaan SVG dari Antigravity (prompt di handoff/GAMBAR-CODEX-ANTIGRAVITY.md).
+- Templat Tokoh Hidup: transisi baru `tuang`, `pesan`, `beku`, `uap`; gerak untuk 14 SVG baru (kopi, ponsel, jam pasir, jam lari, kalender, penggaris anak, foto kenangan, pintu, meja dua cangkir). `tokoh-hidup.mjs` tidak lagi berhenti bila belum ada PNG atau klip (hanya peringatan).
+- Diuji hanya lewat bingkai diam (25 bingkai); gerak penuh belum ditonton.
+
+## 2026-12-20 · Kopi yang terlanjur dingin · aset PNG · Codex · selesai
+
+- Codex menghasilkan lembar empat tokoh rekaan dan sembilan PNG transparan dengan ImageGen bawaan. Pemeriksaan templat lulus 9/9 pada ambang 1000 dan 1600 px. Semua pose dan tepi diperiksa sebagai gambar diam di latar krem dan gelap.
+- Laporan dan prompt siap salin `PROJECTS/kopi-yang-terlanjur-dingin-f93e4526/handoff/laporan-gambar.md`. Giliran Antigravity untuk klip `hook.mp4`, SVG dan kelengkapan tahap 3. Framing di video, gerak, transisi, dan audio belum diuji.

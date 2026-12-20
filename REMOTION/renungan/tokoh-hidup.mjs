@@ -98,7 +98,7 @@ print(json.dumps(res))
   const asli = Object.entries(fotoInfo).filter(([, v]) => v.sumber === "asli").map(([k]) => k);
   if (asli.length) console.log("Peringatan: foto belum jernih (pakai asli):", asli.join(", "));
 }
-if (!files.length && !Object.keys(fotoInfo).length) throw new Error("Tidak ada PNG transparan di " + kartunDir);
+if (!files.length && !Object.keys(fotoInfo).length) console.log("Peringatan: belum ada PNG transparan di " + kartunDir + "; adegan bertokoh tampil tanpa tokoh.");
 const jenisDari = (f) => {
   const i = info[f];
   if (i.h / i.w >= 1.25) return i.tepiBawah ? "separuh" : "tokoh";
@@ -141,7 +141,11 @@ const cfg0 = json(ap);
 // 1a. klip animasi berlatar hijau (#00B140) -> urutan PNG transparan terpotong ke kotak isi gabungan
 const klipInfo = {};
 for (const nama of [...new Set(cfg0.adegan.map((a) => a.klip).filter(Boolean))]) {
-  const sumber = must(path.join(kartunDir, nama));
+  const sumber = path.join(kartunDir, nama);
+  if (!fs.existsSync(sumber)) {
+    console.log("Peringatan: klip belum ada, adegan memakai PNG diam:", nama);
+    continue;
+  }
   const kid = nama.replace(/\.[a-z0-9]+$/i, "");
   const dir = path.join(pub, "klip", kid);
   const meta = path.join(dir, "meta.json");
