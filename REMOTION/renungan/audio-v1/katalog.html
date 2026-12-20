@@ -1,0 +1,72 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pustaka Suara • Renungan</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf6ee;color:#30252c;font:16px/1.45 "Segoe UI",sans-serif}main{max-width:1280px;margin:auto;padding:30px 4vw 50px}header,.row,.bar,.tools{display:flex;align-items:center;gap:12px}header{justify-content:space-between;border-bottom:1px solid #ded3c3;padding-bottom:18px}h1,h2{font:normal 44px/1.15 Georgia,serif;margin:8px 0}h2{font-size:37px}small,.meta{font-size:13px;color:#766254}.label{font-size:11px;letter-spacing:2.4px;font-weight:bold;color:#a13b31}a{color:#933729;text-underline-offset:3px}button,select,input,textarea{font:inherit;border:1px solid #dbcdbb;background:#fffdf7;color:inherit;border-radius:8px;padding:9px 12px;min-width:0}button,select{cursor:pointer}button:hover,button.on{background:#eee1cd}section{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:26px;align-items:start}.tools{flex-wrap:wrap;margin-bottom:15px;gap:7px}.tools input{flex:1;min-width:130px}.row{padding:10px 7px;border-bottom:1px solid #e3d8ca;gap:5px}.row.active{background:#f3e5d2;border-radius:9px}.row button{background:none;border:none;padding:5px 8px}.choose{flex:1;text-align:left}.choose small{display:block}.star{color:#a43e32;font-size:23px}.row:hover{background:#f5ece0}#list{max-height:61vh;overflow:auto;padding-right:7px}.panel{border:1px solid #e4d9cb;border-radius:18px;overflow:hidden;background:#fffcf6}.player{background:#332431;color:#fff2de;padding:24px 26px}.player .label,.player a{color:#ffcb88}.player p{color:#e6d7ca;margin:6px 0;font-size:14px}#wave{width:100%;height:83px;display:block;cursor:pointer;margin:12px 0;touch-action:none}.bar{justify-content:space-between}.bar input{max-width:100px}.primary{background:#ab4434;color:white;border:none;font-weight:600}.primary:hover{background:#853328}.player .primary{background:#ffce90;color:#322734;border-radius:40px;min-width:96px}.settings{padding:20px 24px}label{font-size:13px;display:block;font-weight:600}label input{display:block;width:100%;margin-top:4px}input{accent-color:#b74e32}.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}textarea{width:100%;font:13px/1.5 Consolas,monospace;resize:vertical;height:72px;margin:12px 0 4px}details{margin-top:15px;padding-top:10px;border-top:1px solid #e4d9cb;font-size:14px;overflow-wrap:anywhere}summary{cursor:pointer;font-weight:600}#notice{color:#96372d;font-size:13px}#count{margin:0 0 6px}#clock{font-variant-numeric:tabular-nums;font-size:14px} @media(max-width:820px){section{grid-template-columns:1fr;gap:16px}#list{max-height:32vh}h1{font-size:32px}header{align-items:start}.bar{flex-wrap:wrap}.settings,.player{padding:16px}.tools{font-size:14px}label{font-size:12px}}
+</style>
+<main><header><div><div class="label">RENUNGAN &nbsp; / &nbsp; AUDIO LIBRARY V1</div><h1>Pustaka Suara</h1><span class="meta">4 instrumental &nbsp; · &nbsp; 20 efek suara &nbsp; · &nbsp; Stereo 48 kHz</span></div><a href="lisensi.json" download>Daftar lisensi ↓</a></header>
+<section><div><div class="tools"><input id="q" placeholder="Cari suara…" aria-label="Cari suara"><select id="type" aria-label="Jenis"><option value="">Semua jenis</option><option>Musik</option><option>SFX</option></select><button id="fav">★ Favorit</button></div>
+<div class="bar"><p id="count" class="meta"></p><select id="category" aria-label="Suasana"><option value="">Semua suasana</option></select></div>
+<div id="list"></div></div>
+<div class="panel"><div class="player">
+<div class="label" id="tag"></div><h2 id="title"></h2><p id="desc"></p>
+<canvas id="wave" width="920" height="166" role="slider" aria-label="Posisi audio" tabindex="0" aria-valuemin="0"></canvas>
+<div class="bar"><button class="primary" id="play">▶ Putar</button><span id="clock"></span><input id="volume" type="range" aria-label="Volume pratinjau" min="0" max="100" value="65"><a download id="save">Unduh ↓</a></div></div>
+<div class="settings"><div class="label" style="margin-bottom:10px">PENGATURAN REMOTION</div>
+<div class="fields"><label>Mulai (ms)<input id="at" type="number" value="0" min="0" step="100"></label><label>Gain (dB)<input id="gain" type="number" min="-60" max="0"></label><label>Ducking (dB)<input id="duck" type="number" min="0" max="30"></label></div>
+<textarea id="snippet" readonly aria-label="Kode trek"></textarea>
+<div class="bar"><button class="primary" id="copy">Salin trek</button><button id="reset">Setelan awal</button></div><p id="notice" role="status"></p>
+<small>Tempel objek ini di dalam daftar tracks pada AudioMix. Pratinjau memutar aset asli. Ducking berlaku di Remotion saat peta narasi terpasang.</small>
+<details><summary>Sumber, lisensi &amp; pengukuran</summary><p id="license"></p><small id="hash"></small></details>
+</div></div></section></main>
+<script type="application/json" id="assets">__DATA__</script>
+<script>
+const $=id=>document.getElementById(id), data=JSON.parse($('assets').textContent), audio=new Audio(), clock=n=>Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0');
+let current='petik-fajar',only=false,stars=new Set([current]);
+try{stars=new Set(JSON.parse(localStorage.getItem('renunganAudio1')||'["petik-fajar"]'))}catch{}
+const kind=a=>a.music?'Musik':'SFX';
+for(const c of new Set(Object.values(data).map(a=>a.category)))$('category').add(new Option(c,c));
+function list(){
+ const el=$('list');el.replaceChildren();
+ for(const [id,a] of Object.entries(data)){
+ if(only&&!stars.has(id)||$('type').value&&$('type').value!==kind(a)||$('category').value&&$('category').value!==a.category||!(id+' '+a.title+' '+a.category+' '+a.description).toLowerCase().includes($('q').value.trim().toLowerCase()))continue;
+ const row=document.createElement('div');row.className='row'+(id===current?' active':'');
+ const star=document.createElement('button');star.className='star';star.textContent=stars.has(id)?'★':'☆';star.title='Favorit '+a.title;
+ star.onclick=()=>{if(stars.has(id))stars.delete(id);else stars.add(id);try{localStorage.setItem('renunganAudio1',JSON.stringify([...stars]))}catch{}list()};
+ const btn=document.createElement('button');btn.className='choose';btn.textContent=a.title;
+ const sub=document.createElement('small');sub.textContent=kind(a)+' · '+a.category;btn.append(sub);btn.onclick=()=>select(id);
+ const len=document.createElement('small');len.textContent=a.seconds<10?a.seconds+' dtk':clock(a.seconds);
+ const go=document.createElement('button');go.title='Putar '+a.title;go.textContent='▶';go.onclick=()=>{if(id!==current)select(id);play()};
+ row.append(star,btn,len,go);el.append(row);
+ }
+ $('count').textContent=el.children.length+' hasil';if(!el.children.length)el.textContent='Coba kata atau filter lain.';
+}
+function draw(){
+ const c=$('wave'),ctx=c.getContext('2d'),a=data[current],p=audio.currentTime/a.seconds;
+ c.setAttribute('aria-valuemax',a.seconds);c.setAttribute('aria-valuenow',audio.currentTime.toFixed(2));
+ ctx.clearRect(0,0,920,166);a.wave.forEach((v,i)=>{ctx.fillStyle=i/114<p?'#ffc584':'#ae8490';ctx.fillRect(i*8,83-v*.76,5,Math.max(4,v*1.52))});
+ $('clock').textContent=clock(audio.currentTime)+' / '+clock(a.seconds);
+}
+function code(){
+ const val=(id,min,max)=>Math.max(min,Math.min(max,Number($(id).value)));
+ $('snippet').value=JSON.stringify({id:current,startMs:val('at',0,86400000),gainDb:val('gain',-60,0),duckDb:val('duck',0,30)});
+ $('notice').textContent='';
+}
+function reset(){const a=data[current];$('gain').value=a.gain;$('at').value=0;$('duck').value=a.music?9:0;code()}
+function select(id){
+ audio.pause();current=id;const a=data[id];audio.src=a.file;audio.volume=$('volume').value/100;
+ $('save').href=a.file;$('tag').textContent=(kind(a)+'  /  '+a.category).toUpperCase();$('title').textContent=a.title;$('desc').textContent=a.description;
+ $('license').textContent=a.license+'. '+a.credit+' Sumber '+a.source+' · '+a.date+' · '+a.lufs+' LUFS · '+a.peak+' dBTP.';
+ $('hash').textContent='SHA-256 '+a.sha256;reset();draw();list()
+}
+function play(){if(audio.paused)audio.play().catch(()=>{$('notice').textContent='Gagal memutar. Pastikan folder musik dan sfx ada di sebelah index.html.'});else audio.pause()}
+audio.onplay=()=>$('play').textContent='Ⅱ Jeda';audio.onpause=()=>$('play').textContent='▶ Putar';audio.ontimeupdate=draw;
+$('play').onclick=play;$('wave').onclick=e=>{audio.currentTime=e.offsetX/$('wave').clientWidth*data[current].seconds;draw()};
+$('wave').onkeydown=e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)){audio.currentTime=Math.max(0,Math.min(data[current].seconds,audio.currentTime+(e.key==='ArrowLeft'?-3:3)));draw()}};
+$('volume').oninput=()=>audio.volume=$('volume').value/100;
+$('fav').onclick=()=>{only=!only;$('fav').classList.toggle('on',only);list()};
+for(const id of ['q','type','category'])$(id).oninput=list;
+for(const id of ['at','gain','duck'])$(id).oninput=code;
+$('reset').onclick=reset;
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('snippet').value);$('notice').textContent='Trek tersalin.'}catch{$('snippet').select();$('notice').textContent='Tekan Ctrl+C untuk menyalin.'}};
+select(current);
+</script></html>

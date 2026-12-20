@@ -1,0 +1,13 @@
+{
+  "versi": "2026.12.14-01",
+  "standar": {"width":1080,"height":1920,"fps":30,"palet":"krem","musik":"petik-fajar"},
+  "pustaka": [
+    {"id":"motion-v1","path":"src/motion/index.ts"},
+    {"id":"motion-v2","path":"src/motion/v2/index.ts"},
+    {"id":"karakter-01","path":"src/karakter/index.ts"},
+    {"id":"audio-v1","path":"src/audio/index.tsx"},
+    {"id":"suara-romo-01","path":"suara-romo.mjs"}
+  ],
+  "gaya":["krem","songke","lingko"],
+  "rujukan":["src/motion","src/karakter","src/audio","src/nazaret","src/anim.tsx","src/theme.ts","src/palet.ts","package-lock.json","audio-v1/analisis.mjs","public/audio-v1/lisensi.json","pipeline/audio.mjs","pipeline.mjs","pipeline/kontrol.mjs"]
+}

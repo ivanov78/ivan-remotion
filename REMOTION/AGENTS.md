@@ -2,6 +2,8 @@
 
 Berlaku untuk Claude Code, Codex, dan Antigravity di proyek ini.
 
+Untuk episode baru atau perintah melanjutkan produksi, baca [panduan induk](../AGENTS.md) dan [alur enam tahap](../PRODUCTION-PIPELINE.md). Gunakan entry per episode dan folder privat PROJECTS. Petunjuk scenes.tsx dan transkrip bersama di bawah berlaku untuk pemeliharaan komposisi lama. Uji gaya baru melalui [laboratorium inovasi](../INOVASI/README.md).
+
 ## Proyek
 
 - Folder induk `KONTEN/`: alur kerja, struktur folder, dan folder hasil `OUTPUT-REMOTION/` ada di `../.github/copilot-instructions.md`. Baca juga.
@@ -28,3 +30,9 @@ Berlaku untuk Claude Code, Codex, dan Antigravity di proyek ini.
 - Sebelum mulai, baca `CATATAN.md` (jika ada) dan file yang akan diubah.
 - Setelah selesai, tambahkan di `CATATAN.md`: tanggal, nama asisten, apa yang diubah, dan apa yang belum selesai.
 - Jangan menghapus atau menulis ulang pekerjaan asisten lain tanpa persetujuan pengguna.
+
+## Motion Library bersama
+
+- Claude AI, Codex dan Antigravity membaca [panduan kerja](MOTION-GUIDE.md) dan [serah terima](HANDOFF.md) sebelum mengubah animasi. Catat siapa yang memegang setiap berkas dan periksa perubahan lokal.
+- Lihat [katalog](COMPONENTS.md) dan [arah visual](ART-DIRECTION.md). Gunakan ekspor dari `renungan/src/motion/index.ts`. Uji perubahan baru secara terpisah dari komposisi produksi.
+- Jalankan pemeriksaan ruang lingkup sesuai panduan. Jika perubahan lain muncul, jangan pulihkan otomatis. Penggabungan perubahan pada berkas bersama dikerjakan satu pemilik pada satu waktu.

@@ -4,7 +4,7 @@ Berkas ini dibaca agen di VS Code sebelum bekerja. Letaknya: `KONTEN/.github/cop
 
 Bahasa kerja: **Indonesia**. Jawaban singkat, jelas, langsung ke inti.
 
-Aturan gaya video (palet, tirai, teks identitas) ada di `REMOTION/AGENTS.md`. Baca juga berkas itu dan `REMOTION/CATATAN.md` sebelum bekerja. Bila ada beda, `AGENTS.md` menang untuk soal gaya, berkas ini menang untuk soal alur dan folder.
+Untuk episode baru dan lanjutan, ikuti [AGENTS.md](../AGENTS.md) dan [pipeline enam tahap](../PRODUCTION-PIPELINE.md). Baca juga REMOTION/AGENTS.md, HANDOFF.md dan entri terakhir CATATAN.md di REMOTION. Petunjuk render langsung, transkrip bersama dan contoh perintah lama di bawah hanya untuk pemeliharaan komposisi lama.
 
 ---
 
@@ -26,14 +26,13 @@ KONTEN/
 │     ├─ out/                   render percobaan (diabaikan Git)
 │     └─ transkrip.mjs          transkrip per kata
 ├─ OUTPUT-REMOTION/             hasil render yang sudah jadi (MP4)
-├─ KLIP-BROLL/                  proyek Remotion terpisah: klip mentah + cut, teks, B-roll, PiP
-├─ proyek-video/                (belum ada) proyek Shotcut / Kdenlive + klip mentah
-└─ foto/                        (belum ada) berkas kerja GIMP + foto asli
+├─ PROJECTS/                    masukan dan ruang kerja per episode
+├─ PROMPTS/                     enam tahap produksi
+└─ INOVASI/                     eksperimen terpisah
 ```
 
 Aturan:
 - Kode hanya di dalam `REMOTION/renungan/`.
-- `proyek-video/` dan `foto/` belum dibuat. Buat hanya bila diminta. Setelah ada, jangan menghapus atau menimpa isinya tanpa diminta.
 - Semua perintah npm dijalankan dari `REMOTION/renungan/`.
 
 ---
@@ -85,18 +84,6 @@ node transkrip.mjs public/nama-video.mp4
 ```
 
 Catatan lisensi: Remotion gratis untuk individu dan perusahaan kecil. Ia bukan sumber terbuka murni. Jangan menganggapnya begitu.
-
----
-
-## 3b. Proyek KLIP-BROLL
-
-Proyek terpisah dari `REMOTION/renungan/` (jangan dicampur). Semua perintah dari `KLIP-BROLL/`.
-
-- Isi `src/proyek.ts`: nama video di `public/`, `potongan` (bagian yang dipakai), `broll` (foto/klip, `pip: true` untuk pembicara mengecil di sudut), `teks`.
-- Teks kata demi kata: `node transkrip.mjs public/nama-video.mp4` (hasil di `src/transkrip.json`).
-- Titik cut sebaiknya di batas kata supaya teks tidak terpotong.
-- Pratinjau: `npm run dev`, komposisi `Klip`. Render: `npx remotion render Klip ../OUTPUT-REMOTION/nama.mp4`.
-- Ukuran 1080×1920 pada 30 fps; teks berada di area aman yang sama.
 
 ---
 

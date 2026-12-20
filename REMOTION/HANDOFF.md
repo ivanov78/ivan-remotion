@@ -2,6 +2,59 @@
 
 Ikuti [alur kerja](MOTION-GUIDE.md). Entri terbaru di atas. Awali pekerjaan dengan entri baru, ubah hanya entri sendiri dan baca ulang sebelum menyimpan. Jika tugas aktif milik pihak lain, pilih ruang kerja yang tidak bertumpang tindih atau tunggu serah terima. Hindari menyalin berkas versi lama ke atas perubahan baru.
 
+## 2026-12-20 · Kopi yang terlanjur dingin · tahap 3 (klip hook.mp4, 14 SVG, visual & manifest) · Antigravity · selesai
+
+- Antigravity menyelesaikan bagian B `PROJECTS/kopi-yang-terlanjur-dingin-f93e4526/handoff/GAMBAR-CODEX-ANTIGRAVITY.md` serta kelengkapan tahap 3:
+  1. Klip animasi pembuka `PROJECTS/kopi-yang-terlanjur-dingin-f93e4526/kartun/hook.mp4` dibuat langsung dari `kartun/01.png` (tokoh Raka rekaan Codex, wajah & busana 100% identik, tanpa foto): `1080×1920`, `30 fps`, tepat `90` bingkai (`3,00 s`), loop halus (selisih bingkai 0 vs 89 sebesar `0,94/255`), latar hijau polos `#00B140`, tanpa teks/audio/gerak kamera. Kotak isi gabungan hasil chroma key persis di `(86, 211, 994, 1319)` (pusat `x=540`, ruang bawah teks aman). Gerak mencakup 1 kedipan alami, senyum melebar lembut, angguk kepala halus, napas bahu & dada, uap kopi naik pelan di atas kemeja buram, dan 7 kilau emas kecil melintas. Lulus `ffprobe`, dekode penuh FFmpeg, dan uji chroma key `tokoh-hidup.mjs` (`chromakey=0x00B140:0.16:0.06,format=rgba,despill=type=green`) di atas `#F3E7D0` dan `#2B1D18` tanpa halo hijau.
+  2. Seluruh 14 SVG di `PROJECTS/kopi-yang-terlanjur-dingin-f93e4526/svg/` disempurnakan bergaya ilustrasi buku cerita hangat berpalet `#2B1D18/#C9573B/#F0B73E/#FFF8EA/#8FB7D8`. Validasi XML otomatis lulus (`91` ID `<defs>` unik, seluruh `viewBox` & ID animasi persis, tanpa `transform` pada elemen ber-ID, tanpa gradien `objectBoundingBox` pada garis lurus, bebas skrip/bitmap/font luar/teks) dan diperiksa visual dua putaran di Microsoft Edge Chromium headless termasuk simulasi kondisi animasi.
+  3. Kelengkapan tahap 3 ditulis di `assets/manifest.json`, `assets/visual.md`, `assets/tiga-momen-utama.png`, dan `handoff/laporan-svg.md`.
+- Batas uji mencakup dekode/chroma key statis klip serta struktur & tampilan diam/simulasi SVG di peramban; gerak penuh 30 fps Remotion bersama 9 PNG tokoh, 4 transisi baru (`tuang`, `pesan`, `beku`, `uap`), audio, dan keterbacaan ponsel fisik menunggu render `th-r01` oleh Claude Code / tahap 4. Kode `REMOTION/renungan/` dan aset `kartun/01.png`–`09.png` tidak diubah.
+
+## 2026-12-20 · Kopi yang terlanjur dingin · aset PNG · Codex · selesai
+
+- Codex menghasilkan lembar empat tokoh rekaan dan sembilan PNG transparan dengan ImageGen bawaan. Pemeriksaan templat lulus 9/9 pada ambang 1000 dan 1600 px. Semua pose dan tepi diperiksa sebagai gambar diam di latar krem dan gelap.
+- Laporan dan prompt siap salin `PROJECTS/kopi-yang-terlanjur-dingin-f93e4526/handoff/laporan-gambar.md`. Giliran Antigravity untuk klip `hook.mp4`, SVG dan kelengkapan tahap 3. Framing di video, gerak, transisi, dan audio belum diuji.
+
+## 2026-12-20 · Makan paling akhir · klip mama-hook.mp4 & 9 SVG · Antigravity · selesai
+
+- Antigravity menyelesaikan tugas bagian B di `PROJECTS/makan-paling-akhir-cd2d34dd/handoff/GAMBAR-CODEX-ANTIGRAVITY.md`:
+  1. Klip animasi pembuka `PROJECTS/makan-paling-akhir-cd2d34dd/kartun/mama-hook.mp4` dibuat langsung dari `kartun/01.png` (wajah & busana 100% identik, tanpa foto): `1080×1920`, `30 fps`, tepat `90` bingkai (`3,00 s`), loop halus (selisih bingkai 0 vs 89 sebesar `0,39/255`), latar hijau polos `#00B140`, tanpa teks/audio/gerak kamera. Gerak mencakup 1 kedipan alami, senyum melebar lembut, anggukan kepala halus, napas bahu & dada, goyangan helai rambut, serta 7 kilau emas kecil melintas. Lulus `ffprobe`, dekode penuh FFmpeg, dan uji visual chroma key di atas krem `#F3E7D0` tanpa halo hijau.
+  2. Seluruh 9 SVG di `PROJECTS/makan-paling-akhir-cd2d34dd/svg/` (`meja-ramai`, `mondar-mandir`, `bakul-nasi`, `jam-dinding`, `piring-dingin`, `hati-piring`, `urutan-akhir`, `tudung-saji`, `kursi-tarik`) disempurnakan bergaya ilustrasi buku cerita hangat berpalet `#2B1D18/#C9573B/#F0B73E/#FFF8EA/#5FA8D3`. Validasi XML otomatis lulus (66 ID `<defs>` unik, seluruh `viewBox` & ID animasi persis, tanpa `transform` pada elemen ber-ID, tanpa gradien `objectBoundingBox` pada garis lurus, bebas skrip/bitmap/font luar/teks) dan diperiksa visual dua putaran di Microsoft Edge Chromium headless beserta simulasi kondisi animasi.
+- Laporan lengkap dan prompt siap salin untuk Claude Code ada di `PROJECTS/makan-paling-akhir-cd2d34dd/handoff/laporan-svg.md`.
+- Batas uji mencakup dekode/chroma key statis klip serta struktur & tampilan diam/simulasi SVG di peramban; integrasi chroma key + pemutar `mama-hook.mp4` di adegan 1, gerak penuh 30 fps Remotion bersama 7 PNG Mama, transisi `piring` & `taplak`, audio, dan serah tahap 3–6 menunggu render `th-r01` oleh Claude Code. Kode `REMOTION/renungan/` dan `kartun/01.png`–`07.png` tidak diubah.
+
+## 2026-12-20 · Makan paling akhir · Mama rekaan · Codex · aset gambar selesai
+
+- Codex mengikuti arahan terbaru Romo dan revisi Claude Code. Lembar tokoh baru dibuat dari deskripsi dan menjadi acuan tujuh pose. PNG 01–07 lolos pemeriksa templat pada 1000 dan 1600 px serta uji visual diam pada latar terang dan gelap. Laporan dan prompt render ada di `PROJECTS/makan-paling-akhir-cd2d34dd/handoff/laporan-gambar.md`.
+- Giliran Claude Code untuk render dan Antigravity untuk klip jika diteruskan. Pipeline resmi tahap 3 masih menunggu manifest. Gerak, framing, transisi dan audio menunggu render.
+
+## 2026-12-20 · Makan paling akhir · acuan foto Mama · Codex · arsip
+
+- Codex menggambar ulang Mama sebagai kartun vektor hangat setelah Romo mengoreksi pendekatan olah foto. Acuan baru `mama-lembar-tokoh-kartun.png` dan `mama-banding-kartun.png`. Pemeriksaan dan batas kemiripan ada di `PROJECTS/makan-paling-akhir-cd2d34dd/handoff/laporan-acuan-mama.md`. Tujuh pose menunggu persetujuan Romo.
+
+## 2026-12-20 · Burung takut terbang · 12 SVG disempurnakan · Antigravity · selesai
+
+- Antigravity menyempurnakan seluruh 12 SVG di `PROJECTS/burung-takut-terbang-a55db8a7/svg/` sesuai `handoff/GAMBAR-CODEX-ANTIGRAVITY.md` bagian B (gaya ilustrasi buku cerita hangat berpalet `#2B1D18/#C9573B/#F0B73E/#FFF8EA/#5FA8D3/#34507A`, gradien halus, bayangan dalam, sorot emas, tekstur kayu/kertas ringan, glow hangat). Laporan lengkap dan prompt siap salin di `PROJECTS/burung-takut-terbang-a55db8a7/handoff/laporan-svg.md`.
+- Validasi XML otomatis lulus untuk semua 12 berkas: nama berkas, `viewBox`, seluruh ID animasi (tanpa atribut `transform` pada elemen ber-ID, termasuk `#berkas` dibungkus grup luar di `pintu-cahaya.svg`), tanpa gradien `objectBoundingBox` pada garis lurus, 91 ID `<defs>` unik lintas berkas, `#retak` satu path tunggal tanpa subpath putus di `bintang-redup.svg`, urutan tumpukan `kalender.svg` (`#h3` → `#h2` → `#h1`), tanpa skrip/bitmap/font luar, dan tanpa teks baru. Seluruh 12 SVG serta simulasi kondisi animasi diperiksa visual di Microsoft Edge Chromium headless (dengan revisi putaran kedua pada `pintu-cahaya.svg`, `langit-luas.svg`, `rantai-hati.svg`, dan `tanda-tanya.svg`).
+- Batas uji mencakup aset diam, struktur XML/ID, dan simulasi animasi statis di peramban; gerak penuh 30 fps Remotion, integrasi dengan 8 PNG Pipit & Laras (Codex), transisi baru, dan audio menunggu render `th-r02` oleh Claude Code. Kode `REMOTION/renungan/` dan aset PNG tidak diubah.
+
+## 2026-12-20 · Burung takut terbang · PNG Pipit dan Laras · Codex · selesai
+
+- Delapan PNG transparan dan lembar acuan Pipit dibuat dengan ImageGen bawaan. Pemeriksa templat lulus pada batas 1000 dan 1600 piksel. Pose dan tepi ditinjau pada latar krem dan gelap.
+- Laporan dan prompt siap salin ada di PROJECTS/burung-takut-terbang-a55db8a7/handoff/laporan-gambar.md. Giliran Claude Code untuk render th-r02 setelah SVG Antigravity siap. Posisi dalam komposisi, gerak dan audio masih menunggu render.
+
+## 2026-12-19 • Berdamai dengan masa lalu • 11 SVG disempurnakan • Antigravity
+
+- Antigravity menyempurnakan seluruh 11 SVG di `PROJECTS/elevenlabs-2026-12-19t15-30-56-ivan-voice-audio-52e9f31d/svg/` sesuai `handoff/GAMBAR-CODEX-ANTIGRAVITY.md` bagian B (gaya vektor kartun bergaris tepi `#2B1D18`, tekstur kertas ringan, bayangan dalam, sorot cahaya, detail kecil, palet hangat `#2B1D18/#C9573B/#F0B73E/#FFF8EA/#4C6D8C`). Laporan lengkap dan prompt siap salin di `PROJECTS/elevenlabs-2026-12-19t15-30-56-ivan-voice-audio-52e9f31d/handoff/laporan-svg.md`.
+- Validasi XML otomatis lulus untuk semua 11 berkas: nama berkas, `viewBox`, seluruh ID animasi, 64 ID `<defs>` unik lintas berkas, path tunggal tanpa subpath putus untuk `retak`/`retak2`/`emas`/`emas2`/`batang`, tanpa skrip/bitmap/font luar, tanpa teks baru, urutan tumpukan `kalender.svg` (`h3` → `h2` → `h1`). Seluruh 11 SVG dan lapisan `h2`/`h3` kalender diperiksa visual melalui tangkapan layar peramban Edge Chromium (termasuk revisi lanskap `jalan.svg` dan asap `rumah.svg`).
+- Batas uji mencakup aset diam dan validasi struktur; gerak 30 fps Remotion, integrasi dengan 5 PNG Laras (Codex), dan audio menunggu render `th-r02` oleh Claude Code. Kode `REMOTION/renungan/` dan aset PNG tidak diubah.
+
+## 2026-12-19 • Berdamai dengan masa lalu • aset Laras selesai • Codex
+
+- Codex membuat lembar acuan Laras dan lima PNG transparan dengan ImageGen bawaan. Hasil dan prompt di `PROJECTS/elevenlabs-2026-12-19t15-30-56-ivan-voice-audio-52e9f31d/handoff/laporan-gambar.md`.
+- Kelima PNG RGBA memiliki sisi terpanjang 1600 piksel dan ukuran di bawah 900.000 byte. Pemeriksa proyek menampilkan SEMUA OK pada batas 1000 dan 1600 piksel. Codex meninjau pose dan tepi pada latar krem dan gelap.
+- Uji mencakup aset diam. Giliran Claude Code merender th-r02 dan memeriksa posisi serta gerak di komposisi. Cek pipeline resmi masih melaporkan `audio/catatan.md` belum tersedia pada tahap 1.
+
 ## 2026-12-18 • Mama dan saya • aset kartun selesai • Codex
 
 - Codex membuat 14 ilustrasi adegan dengan ImageGen, mengikuti prompt di storyboard/BRIEF-CODEX-gambar.md dan memakai dua lembar tokoh yang kemiripannya telah disetujui Romo. Hasil di PROJECTS/elevenlabs-2026-12-18t07-36-30-roger-laid-back-c-45068bf2/kartun/01.png sampai 14.png. SHA-256 kedua lembar tokoh sama sebelum dan sesudah pekerjaan.

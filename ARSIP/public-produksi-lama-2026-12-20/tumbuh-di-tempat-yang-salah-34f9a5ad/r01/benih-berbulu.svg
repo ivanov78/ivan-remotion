@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+  <!-- Benih berbulu (dandelion) diterangi kontra-cahaya hangat (s04 melayang diagonal & berputar pelan; s09 dipegang di telapak Sari).
+       Pusat pivot tepat di (540, 960) agar mudah ditranslasi sepanjang kurva terbang s04 & dirotasi. -->
+  <defs>
+    <radialGradient id="benih-halo" cx="540" cy="942" r="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFDF5" stop-opacity="0.72" />
+      <stop offset="48%" stop-color="#FFE0A6" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#FFE0A6" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <g id="benih-berbulu" data-pivot="540,960">
+    <!-- Kontra-cahaya lembut pada bulu benih -->
+    <circle cx="540" cy="942" r="96" fill="url(#benih-halo)" />
+    <!-- Parasut bulu halus putih-krem -->
+    <g stroke="#FFFDF8" stroke-linecap="round" fill="none">
+      <line x1="540" y1="934" x2="486" y2="886" stroke-width="3.2" />
+      <line x1="540" y1="934" x2="508" y2="872" stroke-width="3.4" />
+      <line x1="540" y1="934" x2="540" y2="866" stroke-width="3.6" />
+      <line x1="540" y1="934" x2="572" y2="872" stroke-width="3.4" />
+      <line x1="540" y1="934" x2="594" y2="886" stroke-width="3.2" />
+      <line x1="540" y1="934" x2="496" y2="912" stroke-width="2.6" opacity="0.8" />
+      <line x1="540" y1="934" x2="584" y2="912" stroke-width="2.6" opacity="0.8" />
+    </g>
+    <!-- Tangkai tipis & biji kecil cokelat hangat di bawah -->
+    <line x1="540" y1="934" x2="540" y2="988" stroke="#E8D8BE" stroke-width="3.2" stroke-linecap="round" />
+    <ellipse cx="540" cy="998" rx="9" ry="16" fill="#7D5232" stroke="#FFF4D8" stroke-width="2" />
+  </g>
+</svg>
