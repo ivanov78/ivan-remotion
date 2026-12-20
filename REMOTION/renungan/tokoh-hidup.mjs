@@ -138,6 +138,42 @@ if (!fs.existsSync(ap) || flag("--atur-ulang")) {
   if (files.length > adegan.length) console.log("Gambar tak terpakai:", files.slice(adegan.length).join(", "));
 }
 const cfg0 = json(ap);
+// 1a. klip animasi berlatar hijau (#00B140) -> urutan PNG transparan terpotong ke kotak isi gabungan
+const klipInfo = {};
+for (const nama of [...new Set(cfg0.adegan.map((a) => a.klip).filter(Boolean))]) {
+  const sumber = must(path.join(kartunDir, nama));
+  const kid = nama.replace(/\.[a-z0-9]+$/i, "");
+  const dir = path.join(pub, "klip", kid);
+  const meta = path.join(dir, "meta.json");
+  if (!fs.existsSync(meta) || fs.statSync(meta).mtimeMs < fs.statSync(sumber).mtimeMs) {
+    fs.rmSync(dir, { recursive: true, force: true });
+    const raw = path.join(dir, "raw");
+    fs.mkdirSync(raw, { recursive: true });
+    const k = run("ffmpeg", ["-v", "error", "-y", "-i", sumber, "-vf", "chromakey=0x00B140:0.16:0.06,format=rgba,despill=type=green", path.join(raw, "%03d.png")]);
+    if (k.status !== 0) throw new Error("Chroma key klip gagal: " + (k.stderr || "").slice(0, 300));
+    const pk = `
+import sys, json, glob, os
+from PIL import Image
+raw, dst = sys.argv[1], sys.argv[2]
+fs = sorted(glob.glob(os.path.join(raw, "*.png")))
+bb = None
+for f in fs:
+    b = Image.open(f).getchannel("A").point(lambda v: 255 if v > 10 else 0).getbbox()
+    if b: bb = b if not bb else (min(bb[0], b[0]), min(bb[1], b[1]), max(bb[2], b[2]), max(bb[3], b[3]))
+m = 8
+bb = (max(0, bb[0] - m), max(0, bb[1] - m), bb[2] + m, bb[3] + m)
+for f in fs:
+    Image.open(f).crop(bb).save(os.path.join(dst, os.path.basename(f)))
+print(json.dumps({"n": len(fs), "x": bb[0], "y": bb[1], "w": bb[2] - bb[0], "h": bb[3] - bb[1]}))
+`;
+    const kp = run("python", ["-I", "-c", pk, raw, dir]);
+    if (kp.status !== 0) throw new Error("Pemotongan klip gagal: " + (kp.stderr || "").slice(0, 300));
+    fs.rmSync(raw, { recursive: true, force: true });
+    wr(meta, JSON.parse(kp.stdout));
+  }
+  klipInfo[nama] = { dir: "klip/" + kid, ...JSON.parse(fs.readFileSync(meta, "utf8")) };
+}
+
 // koreksi ejaan khusus episode: [{startMs, t}] mengganti teks kata yang mulai pada startMs persis (tanpa mengubah waktu)
 for (const k of cfg0.koreksi ?? []) {
   const w = words.find((x) => x.startMs === k.startMs);
@@ -190,7 +226,7 @@ const adegan = cfg0.adegan.map((a0, i, all) => {
     id: "a" + String(i + 1).padStart(2, "0"),
     startMs: i === 0 ? 0 : a.startMs,
     endMs,
-    ...(i0 ? { gambar: { file: a.file, w: i0.w, h: i0.h, jenis: a.jenis } } : {}),
+    ...(i0 ? { gambar: { file: a.file, w: i0.w, h: i0.h, jenis: a.jenis, ...(a.klip && klipInfo[a.klip] ? { klip: klipInfo[a.klip] } : {}) } } : {}),
     ...(fi ? { foto: { file: fi.file, w: fi.w, h: fi.h, mode: a.mode, sorot: a.sorot, rasio: a.rasio, fokus: a.fokus, zoom: a.zoom, geser: a.geser, miring: a.miring } } : {}),
     balik: !!a.balik,
     ...(a.palet !== undefined ? { palet: a.palet } : {}),
@@ -261,7 +297,12 @@ if (flag("--render")) {
   const nama = "tokoh-hidup-" + rev + (cup ? "-cuplikan" + cup : "");
   const bisu = path.join(out, nama + "-tanpa-sfx.mp4");
   const hasil = path.join(out, nama + ".mp4");
-  const ra = ["remotion", "render", path.join("src/produksi", id, rev, "entry.tsx"), "Episode", bisu, "--concurrency=4"];
+  // public ramping: hanya folder episode ini (persimpangan, tanpa salinan) agar Remotion tidak menyalin ratusan MB episode lain tiap render
+  const slim = path.join(here, "out", ".public-" + id);
+  fs.rmSync(slim, { recursive: true, force: true });
+  fs.mkdirSync(path.join(slim, "produksi"), { recursive: true });
+  fs.symlinkSync(pub, path.join(slim, "produksi", id), "junction");
+  const ra = ["remotion", "render", path.join("src/produksi", id, rev, "entry.tsx"), "Episode", bisu, "--concurrency=4", "--public-dir=" + slim];
   if (cup) ra.push("--frames=0-" + Math.round(+cup * 30));
   console.log("Render video…");
   const r = run("npx", ra, { cwd: here, stdio: "inherit" });

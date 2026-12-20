@@ -211,3 +211,214 @@
 - Diubah: atas pilihan pengguna, memasang trek "Summit" (Alex-Productions, CC BY 3.0, https://www.free-stock-music.com/alex-productions-summit.html) di komposisi `SuratNazaret`: berkas `renungan/public/summit.mp3`, mulai dari detik 16 trek, volume 22 dB di bawah suara Romo lalu naik ke 18 dB mulai detik 40 sampai 46 video, pudar masuk 2 detik dan keluar 4,5 detik (`volumeMusik` di `SuratNazaret.tsx`). Teks kredit wajib untuk deskripsi unggahan ada di `surat-dari-nazaret/KREDIT-MUSIK.txt`. Hasil render: `OUTPUT-REMOTION/surat-dari-nazaret-musik.mp4`; versi tanpa musik `surat-dari-nazaret.mp4` tidak ditimpa.
 - Diperiksa: tsc dan eslint lolos; volume diukur (suara -17,2 dBFS, musik -22,5 dBFS pada potongan), bukan didengar.
 - Belum selesai: pengguna belum mendengar hasilnya; titik mulai dan volume mungkin perlu disetel.
+
+## 2026-12-14, Codex (tinjauan video v3)
+- Memeriksa cuplikan Tuhan yang Harus Minta Izin v3 dan konfigurasi KLIP-BROLL. Kode dan render asli tetap.
+- Pratinjau di renungan/out/voice-v3-0.wav (asli) dan voice-v3-1.wav (EQ dan kompresi) dari detik 36-60. Keduanya -16,3 LUFS. Gambar audit-v3.jpg dan audit-kunci.jpg serta cek-0.wav dan cek-1.wav untuk pemeriksaan lokal.
+- Belum diterapkan ke produksi. Uji berikutnya disarankan pada rekaman narasi terpisah dari musik dan efek.
+
+## 2026-12-14, Codex (preset Suara Romo)
+- Menambahkan renungan/suara-romo.mjs, nazaret-edit.json dan SUARA-ROMO.md. Uji rekaman terpisah Surat dari Nazaret di out/suara-romo, dua WAV beserta laporan. Versi rapi 77,673 detik, sinkron 80,085 detik dengan jumlah sampel sama seperti sumber. Siulan dibersihkan, jeda sebelum Maria dijaga. Sambungan versi rapi didengarkan.
+- Belum mengganti audio komposisi lama. Pakai --sinkron untuk waktu lama. Salah ucap dan gangguan bersuara memerlukan penandaan manual.
+
+## 2026-12-14, Codex (Motion Library v1)
+- Menambah src/motion dan mendaftarkan MotionDemo di Root.tsx. 13 komponen baru dan dua alias lama. Panduan MOTION-GUIDE.md, COMPONENTS.md, ART-DIRECTION.md dan HANDOFF.md terhubung dari AGENTS.md. CLAUDE.md sudah merujuk AGENTS.md.
+- Uji npm run lint lulus. Demo tanpa suara out/motion-library-v1.mp4 berdurasi 12 detik, 1080 x 1920, 30 fps. SHA-256 gambar Renungan bingkai 45 skala 0,25 identik sebelum dan setelah registrasi demo. Tidak ada perbandingan penuh semua komposisi.
+- motion-check.mjs diuji dengan format Demo.tsx. motion-levels.mjs menghasilkan 2331 nilai dari WAV Nazaret versi rapi. Alat pemeriksa melaporkan perubahan dan tidak mengunci berkas. Belum ada perubahan yang diterapkan ke video produksi.
+
+## 2026-12-14, Codex (Motion Library v2)
+- Menambah src/motion/v2 dan MotionDemoV2 di Root.tsx, MOTION-V2.md, tautan katalog dan catatan serah terima. Komponen v1 tetap utuh. Demo tanpa audio di out/motion-library-v2.mp4 beserta gambar ringkasan JPG.
+- Lulus npm run lint dan motion-check. Simulasi kain 85 titik diuji untuk urutan waktu, jangkar dan angin. SHA-256 video mentah v1 360 bingkai cocok dengan empat proses (22f90bb9553d04f08958216f1c11c472406ff965c781d3f32e4a1f73b7b3e5ff).
+- Ilustrasi karakter dan kain berupa SVG 2D di bidang perspektif 3D. Belum diterapkan pada komposisi produksi. Tidak ada trek suara pada demo.
+
+## 2026-12-14, Codex (Pustaka karakter 01)
+- Menambahkan enam tokoh SVG asli di src/karakter, empat komposisi baru di Root.tsx, ekspor katalog-tokoh.mjs, KARAKTER.md dan tautan panduan. Sumber v1 dan v2 tidak berubah.
+- Hasil di out/pustaka-tokoh.html, katalog-Tokoh.png, katalog-Sudut.png, katalog-Emosi.png dan katalog-tokoh-renungan.mp4. Uji struktur SVG dan pilihan di Chrome mencakup 864 kombinasi, dengan 744 tampilan karena ekspresi belakang sama. Lint dan motion-check lulus.
+- Belum mengubah produksi atau memasang rig tubuh v2. Pemeriksaan otomatis pilihan tidak mencakup tindakan pengguna menyimpan unduhan atau menyalin ke clipboard.
+
+## 2026-12-14, Codex (sketsa bunyi 01)
+- Membuat dua instrumental sintetis 24 detik dan lima SFX di renungan/out/bunyi-01. ZIP tanpa narasi. Dua contoh Nazaret 16 detik terpisah, keduanya -18 LUFS dan -4,5 dBTP. Belum berupa loop atau musik panjang. Tidak menyentuh trek Summit atau produksi.
+
+## 2026-12-14, Codex (Audio Library v1)
+- Menambahkan public/audio-v1, src/audio, skrip audio-v1, komposisi baru AudioLibraryV1 di Root.tsx dan panduan AUDIO-V1.md. Katalog lokal berisi empat instrumental panjang serta 20 SFX sintetis. Petik Fajar menjadi pilihan awal. Summit tetap pada komposisi lama.
+- Katalog Chrome membaca 24 durasi dan memutar Petik Fajar. Lint, hash sumber, pemeriksaan ruang lingkup dan uji ducking lulus. Demo out/audio-v1/demo-petik-fajar.mp4 berdurasi 21 detik, -21,6 LUFS dan -4,7 dBTP. ZIP portabel tidak memuat narasi atau Summit.
+- Belum diterapkan pada video produksi. Auto ducking mengikuti peta energi rekaman. Uji manual tindakan unduh dan clipboard belum dilakukan.
+
+## 2026-12-14, Codex (Renungan Production Pipeline)
+- Menambahkan master, panduan alur, standar mutu, enam prompt, instruksi AGENTS/CLAUDE/GEMINI, PROJECTS/MASUK, INOVASI, skrip renungan/pipeline.mjs dan pipeline/. Menambah aturan abaikan bahan lokal di .gitignore serta rujukan di AGENTS.md Remotion.
+- Uji lokal --uji pada cuplikan Nazaret 8 detik dengan Whisper medium, edit audio, peta ducking dan JSON berpenanda kata. Uji tanpa JSON memakai kembali transkrip untuk audio yang sama. Pemeriksaan perubahan, map potongan, duplikasi, isolasi eksperimen dan urutan tahap lulus. Video uji berupa bidang warna, tidak masuk OUTPUT-REMOTION.
+- Tahap kreatif lintas aplikasi memerlukan serah terima. Tidak ada video baru yang diproduksi dan tidak ada tinjauan oleh aplikasi eksternal dalam uji. File produksi lama tetap.
+
+## 2026-12-14, Codex (panduan VS Code untuk Claude)
+
+- Menulis SERAH-TERIMA-CLAUDE-OPUS-5-5.md di akar KONTEN dengan perintah chat, konteks kreatif, acuan inovasi dan pemeriksaan hasil Claude. Tidak mengubah kode, rekaman atau video. Belum ada penugasan episode kepada Claude.
+
+## 2026-12-15, Codex (kreatif-01)
+- Integrasi konsultasi lokal 1B, SARAN-AI.md, KREATIF.md, keputusan per episode, empat mode, pemeriksaan storyboard dan ukuran tambahan. Panduan asisten dan enam templat induk diselaraskan. Salinan prompt episode lama tidak diubah.
+- npm run lint lulus. node pipeline/kreatif.test.mjs dengan FFmpeg WinGet lulus pada simulasi terpisah termasuk dua dimensi, penolakan keputusan ganda dan format keliru. Belum diuji dengan rekaman baru, penilaian artistik atau render episode nyata. Tidak menghubungi layanan luar.
+
+## 2026-12-15, Codex (giliran-01)
+- Menambahkan dashboard, laporan per tahap dan prompt siap salin di pipeline.mjs dan pipeline/giliran.mjs. Memperbarui AGENTS.md, PRODUCTION-PIPELINE.md dan pipeline/kreatif.test.mjs.
+- Lint dan simulasi 1–6 termasuk 1B lulus. Tujuh laporan diperiksa. Belum diuji lintas aplikasi atau episode nyata. Tidak ada pengiriman otomatis.
+
+## 2026-12-15 • Codex • lilin-yang-takut-habis-f6b20074
+- Master 80,614 detik, transkrip, analisis sinyal, cek dan serah 1. Uji dengar langsung belum tersedia. Periksa bisakah pada 12,70 detik. Tiga konsep disimpan. Dashboard 1B menunggu pengguna.
+## 2026-12-15 • Codex • lilin-yang-takut-habis-f6b20074 • keputusan
+- Pilih 1B selesai, Ditarik Mundur. Lima pasang penanda Whisper tercatat. Belum uji dengar atau uji visual. Menunggu tanggal tayang dan storyboard Claude Code.
+
+## 2026-12-15 • Antigravity • lilin-yang-takut-habis-f6b20074 • tahap 3
+- Selesai desain visual tahap 3 (1080x1920, tanpa teks layar): 23 SVG terpisah di `PROJECTS/lilin-yang-takut-habis-f6b20074/assets/`, `assets/manifest.json`, `assets/visual.md`, serta lembar uji ponsel `lab/uji-ponsel-tetes-s03-s05.html` (pembalikan tetes 9,86–17,18 dtk) dan `lab/tiga-momen-utama-ponsel.html`. Karangan Adventus 2 ungu + 1 merah muda menyala, lilin ke-4 ungu tetap padam dengan pantulan hangat; pemegang siluet tanpa wajah; penerima tokoh `rosa` serong-kiri tenang selaras 1:1 dengan bayangan s11. Validasi XML, bebas skrip, 58 ID defs unik, cakupan 26/26 adegan, rasio kontras WCAG, `cek` dan `serah 3` lulus. Batasan: rasterisasi Chrome headless terblokir DNS/IPC sandbox; uji ponsel fisik dan uji dengar penanda Whisper dilanjutkan di tahap 4 oleh Codex. Kode `REMOTION/renungan` tidak diubah.
+
+## 2026-12-15 • Codex • lilin-yang-takut-habis-f6b20074 tahap 4
+- Entry dan audio r01, preview MP4 serta integrasi.md. Lint, motion-check, dekode, sampel frame, cek dan serah lulus. Belum uji dengar langsung atau ponsel fisik.
+
+## 2026-12-15 • Codex • lilin-yang-takut-habis-f6b20074 tahap 6
+- r02 revisi W1–W4, final/video.mp4, qc.md, kredit.md dan OUTPUT-REMOTION. Cek, serah, lint, cakupan, dekode dan hash lulus. Belum uji dengar atau ponsel. Tidak dipublikasikan.
+
+## 2026-12-15 • Codex • lilin-yang-takut-habis-f6b20074 r03
+- Varian teks terpisah, src/tipografi, pipeline/teks.mjs dan panduan. Lint, cakupan, opsi, dekode dan hash audio lulus. Uji ponsel dan dengar langsung terbuka. Tidak ada serah ulang r02.
+
+## 2026-12-15 • Codex • unlimited-svg-d5509d92
+- Importir lokal pipeline/svg-lokal.mjs, entry eksperimen, lab A/B, KREATIF.md dan SARAN-AI.md. Lint, cakupan dan 5 uji penolakan lulus. Belum uji inferensi Baidu atau ponsel. Versi stabil tetap.
+
+## 2026-12-15 • Codex • arahan episode berikutnya
+- Romo menyukai B.mp4 dan meminta variasi font serta animasi sesuai isi. Dicatat di KREATIF.md dan SARAN-AI.md untuk brief baru. Episode Lilin dan pustaka stabil tetap utuh.
+
+## 2026-12-15 • Maria tidak memegang peta • 06b19dce
+Codex menyerahkan audio 93,458 detik dan analisis. Tiga konsep tersedia. Tunggu keputusan Romo. Hindari kutipan pada 43,13 detik karena artikulasi samar.
+## 2026-12-15 • Antigravity • maria-tidak-memegang-peta-06b19dce • tahap 3
+- Selesai desain visual tahap 3 (1080x1920, A+B Dua Kali Ya, 5 teks kinetik selektif di AMAN): 20 SVG terpisah di `PROJECTS/maria-tidak-memegang-peta-06b19dce/assets/`, spesifikasi ID karakter baru `maria` (tunik krem, kerudung nila, tanpa halo) di `assets/karakter-maria.json` tanpa mengubah profil lama/hash `src/karakter/identitas.ts`, `assets/manifest.json` (29 entri termasuk `ella`, motion, dan font Lora + Source Sans 3 OFL 1.1 di `@remotion/google-fonts`), `assets/visual.md`, serta lembar uji ponsel `lab/tiga-momen-utama-ponsel.html`. Validasi XML, bebas skrip aktif, 54 ID defs unik, cakupan 26/26 adegan, kontras WCAG, `cek` dan `serah 3` lulus. Batasan: rasterisasi Chrome headless terblokir DNS/IPC sandbox; uji ponsel fisik, akses unduh font saat render dan uji dengar penanda Whisper dilanjutkan di tahap 4 oleh Codex. Kode `REMOTION/renungan` tidak diubah.
+
+## 2026-12-15 • Codex • Maria 06b19dce tahap 4
+Pratinjau r01 2804 bingkai, koreksi s21. Lint, motion-check, dekode penuh, dengar campuran dan cek lulus. Sampel visual 84 bingkai tanpa ponsel fisik. Giliran evaluasi Claude Code.
+
+## 2026-12-15 • Codex • Maria 06b19dce • master r02b
+T1–T5 dan O1–O2 selesai. Cek dan serah 6 lulus. Hash salinan cocok. Bandingkan puncak aksen dengan ucapan dan cek ruang caption pada zoom maksimum untuk episode berikutnya. Ponsel fisik belum diuji.
+
+## 2026-12-15 • Codex • Percikan Air Kotor 41093fd1
+Tahap 1 selesai, audio 96,057 detik. Tawa pembuka dan jeda setelah orang lain dipertahankan. Dashboard 1B menunggu pilihan.
+## 2026-12-15 • Antigravity • percikan-air-kotor-41093fd1 • tahap 3
+- Selesai desain visual tahap 3 (1080x1920, A+B Tetes Ketiga + Air yang Menjadi Cermin, 12 caption hook KINETIC di AMAN): 18 SVG terpisah di `PROJECTS/percikan-air-kotor-41093fd1/assets/`, spesifikasi ID baru `teresia` dan `suster-seberang` di `assets/karakter-karmel.json` tanpa mengubah profil lama/hash `src/karakter/identitas.ts`, genggaman sebentuk kain/serbet, match cut baskom ke cangkir exact `(540,1250 r=248/212)`, pantulan wajah `ella` jernih di teh, `assets/manifest.json` (29 entri termasuk `ella`, `yohan`, motion, dan font Lora + Source Sans 3 OFL 1.1), `assets/visual.md`, serta `lab/uji-svg-teresia-43-53.html` dan `lab/tiga-momen-utama-ponsel.html`. Validasi XML, bebas skrip aktif, 41 ID defs unik, cakupan 33/33 adegan, kontras WCAG, `cek` dan `serah 3` lulus. Batasan: rasterisasi Chrome headless terblokir DNS/IPC sandbox; uji ponsel fisik, akses unduh font saat render dan uji dengar penanda Whisper/SFX/dua nada petik dilanjutkan di tahap 4 oleh Codex. Kode `REMOTION/renungan` tidak diubah.
+## 2026-12-15 • percikan-air-kotor-41093fd1 • Codex
+Tahap 4 selesai. r01 1080×1920 30 fps, 33 adegan, 12 caption. Lint, dekode penuh, sampel gambar, dengar audio terpisah, cek dan serah 4 lulus. Uji ponsel masih terbuka. Lihat preview/integrasi.md.
+
+## 2026-12-15 • percikan-air-kotor-41093fd1 • Codex • tahap 5 dan 6
+Alih tugas dari Romo. Evaluasi dan master r02 selesai. SFX +3 dB. Cek dan serah lulus, hash OUTPUT-REMOTION cocok. Uji ponsel belum dilakukan.
+
+## 2026-12-16 • Claude Code • Pelita dikunci
+- Ditambah REMOTION/PELITA.md dan entri HANDOFF. Karakter Pelita (src/stickman) dan versi lilin-pelita sudah ada. Belum: episode lewat pipeline penuh, suara langkah, tangan berjari. Gerak penuh dan audio lilin-pelita belum diuji.
+
+## 2026-12-16 • Claude Code • Tuhan datang tanpa notifikasi
+- Tahap 1, 1B, 2 dan kode src/tuhan (Pelita + dunia Lilin/Percikan). Musik tuts-hening 0,40 dan SFX x0,56 (lebih pelan dari Lilin 0,55 dan 0,8). Belum: tahap 3 resmi, persetujuan teks, konfirmasi Adventus, tahap 5 dan 6, uji dengar dan ponsel.
+
+## 2026-12-17 • Claude Code • Tuhan datang tanpa notifikasi versi Percikan
+- Entri src/tuhan-percikan dan render versi kedua. Memakai data dan SFX src/tuhan. Belum diuji gerak penuh dan audio.
+
+## 2026-12-17 • Claude Code • Lengan normal dan render v2 Percikan
+- Prop elbow="out" di src/percikan/figure.tsx (bawaan "low"), dipakai di tuhan-percikan dan pemeran. Render v2 tuhan-datang-tanpa-notifikasi-percikan-claude-v2.mp4. Belum: gerak penuh dan audio ditonton, rupa anak/lansia/imam dikunci, folder OUTPUT-REMOTION/_cek dibersihkan.
+
+## 2026-12-17 • Claude Code • Pemeran anak, lansia, imam dikunci
+- Ketiganya dikunci sebagai ID di PERCIKAN.md bagian 3 dan ditandai di src/percikan/figure.tsx (hanya komentar). Belum dipakai di video. Perubahan rupa = ID baru.
+
+## 2026-12-17 • Claude Code • Jalan ke kantor pos
+- Tahap 1, 1B, 2 dan src/jalan. Render OUTPUT-REMOTION/jalan-ke-kantor-pos-percikan-claude.mp4. Belum: tahap 3 resmi, 5, 6, uji tonton dan dengar penuh.
+
+## 2026-12-17 • Claude Code • Jalan ke kantor pos v2
+- Output: OUTPUT-REMOTION/jalan-ke-kantor-pos-percikan-claude-v2.mp4 (104 s, 1080x1920, -17,8 LUFS, puncak -3,4 dBFS; dekode lulus). v1 tidak ditimpa.
+- Perubahan: takarir per kata penuh (judul tetap bisu), 27 bidikan dengan peralihan iris/geser/potong, wajah menoleh (prop baru `turn` di figure.tsx, opt-in), mulut mengikuti suara saat imam dan anak bicara, waktu kata diselaraskan ulang (align-kata.mjs, transcript/kata.aligned.json).
+- Belum: v2 belum ditonton/didengar penuh; sambungan audio 20,4 s dan 91,5 s belum didengar; storyboard.json belum diserahkan ulang; tahap 3/5/6 resmi belum dijalankan.
+
+## 2026-12-17 • Claude Code • Usulan lembar rupa manusia penuh
+- Atas permintaan Romo (tokoh manusia normal: kaki, tangan, badan, wajah karikatur lembut). Hanya lembar rupa, belum dikunci, tidak ada video yang memakainya.
+- Berkas baru: renungan/src/pemeran/Manusia.tsx (rig Human + Head + SheetManusia, berdiri sendiri), Root.tsx pemeran ditambah Still "LembarManusia". figure.tsx dan kunci Percikan tidak diubah.
+- Hasil: OUTPUT-REMOTION/lembar-rupa-manusia-penuh.png. tsc bersih kecuali galat lama maria/scenesB.
+- Belum: pose jalan masih agak membungkuk, belum ada animasi gerak penuh, menunggu persetujuan Romo sebelum dikunci atau dipakai di v3.
+
+## 2026-12-17 • Antigravity • tumbuh-di-tempat-yang-salah-31053cdb • tahap 3
+- Selesai desain visual tahap 3 (1080x1920, Konsep A: Sari kartun hangat manusia normal + bunga di celah beton + 3 tokoh biasa tanpa karakter kantor pos, teks hanya judul di s01): 14 SVG terpisah di `PROJECTS/tumbuh-di-tempat-yang-salah-31053cdb/assets/`, profil ID baru di `assets/karakter-tumbuh.json` tanpa mengubah profil lama/hash `src/karakter/identitas.ts`, `assets/manifest.json` (18 entri), `assets/visual.md`, serta `lab/tiga-momen-utama-ponsel.html`. Validasi XML 14 SVG, bebas skrip aktif, 32 ID defs unik, cakupan 10/10 adegan, kontras WCAG judul 15,36:1, `cek` dan `serah 3` lulus. Batasan: rasterisasi Chrome headless terblokir DNS/IPC sandbox; uji ponsel fisik, akses unduh font saat render dan uji dengar audio akhir menggantung dilanjutkan di tahap 4 oleh Codex. Kode `REMOTION/renungan` tidak diubah.
+- Pembaruan kualitas (atas arahan Romo, sebelum tahap 4 berjalan): seluruh 12 SVG geometris utama diganti menjadi 10 ilustrasi lukis gouache/cat air sinematik `1080x1920` PNG (`s01.png`–`s10.png`, dibuat lewat Nano Banana dengan acuan konsistensi Sari `s02.png`, seluruh 10 gambar diinspeksi visual langsung), menyisakan 2 overlay SVG (`benih-berbulu.svg`, `cahaya-fajar-s06.svg`), `assets/manifest.json` (17 entri), `assets/visual.md`, dan `lab/tiga-momen-utama-ponsel.html`. `cek` dan `serah 3` lulus ulang (`handoff/3.json`, `handoff/laporan-3.md`). Batasan tetap: uji gerak video di ponsel fisik, akses unduh font Lora saat render, dan uji dengar audio akhir menggantung dilanjutkan di tahap 4 oleh Codex. Kode `REMOTION/renungan` tidak diubah.
+
+## 2026-12-17 • Antigravity • tumbuh-di-tempat-yang-salah-34f9a5ad • tahap 3
+- Selesai desain visual tahap 3 untuk rekaman utuh 13 adegan (70,15 dtk, `1080x1920`, Konsep A: Sari kartun hangat manusia normal + bunga kuning kecil di celah beton, tanpa karakter kantor pos, teks hanya judul `s01`, ejaan storyboard *"benihnya"*, *"menjatuhkannya"*, *"menunda"*, *"tanah yang subur"*): 13 ilustrasi lukis gouache `1080x1920` PNG (`s01.png`–`s07.png` lukisan Nano Banana; `s08.png`–`s13.png` komposit lukis & pewarnaan atmosferis Pillow berbasis lukisan/variasi Nano Banana proyek karena kuota Nano Banana habis sementara), 2 overlay SVG (`benih-berbulu.svg`, `cahaya-fajar-s06.svg`), `assets/karakter-tumbuh.json`, `assets/manifest.json` (20 entri), `assets/visual.md`, dan `lab/tiga-momen-utama-ponsel.html`. Seluruh 13 PNG diinspeksi visual langsung, ukuran eksak `1080x1920`, 2 SVG lulus XML bebas skrip, cakupan 13/13 adegan, `cek` dan `serah 3` lulus (`handoff/3.json`, `handoff/laporan-3.md`). Batasan: `s08`–`s13` komposit Pillow akibat kuota Nano Banana habis sementara (drop-in siap diganti bila diinginkan), uji ponsel fisik, akses font Lora saat render, dan uji dengar audio penuh dilanjutkan di tahap 4 oleh Codex. Kode `REMOTION/renungan` tidak diubah.
+
+## 2026-12-19 · Claude Code · jenis adegan foto di Tokoh Hidup
+- Episode.tsx: tipe `Foto`, komponen `FotoAdegan` (kartu berbingkai atau layar penuh, zoom, sapuan fokus2). Hanya penambahan; perubahan lokal sebelumnya tetap.
+- tokoh-hidup.mjs: memproses foto/jernih atau foto/asli ke public/produksi/ID/foto; PNG yang belum ada hanya memberi peringatan.
+- Episode uji: elevenlabs-2026-12-19t11-27-01-roger-laid-back-c-6a8e3ce8 (13 adegan, 7 foto, 6 kartun menunggu Antigravity, foto jernih menunggu Codex). Cuplikan: out/ID/tokoh-hidup-th-r01-cuplikan24.mp4.
+- Belum: PNG kartun, foto jernih, render penuh, ulasan tahap 5.
+
+## 2026-12-19 · Claude Code · Berdamai dengan masa lalu (elevenlabs-2026-12-19t15-30-56-ivan-voice-audio-52e9f31d) · Tokoh Hidup
+- Tahap 1 lewat pipeline.mjs mulai (audio 57,3 s, transkrip Whisper; "mengbutuhkan" dikoreksi lewat adegan.json). serah 1 dan 1B belum dicatat resmi.
+- Templat Tokoh Hidup (Episode.tsx, tokoh-hidup.mjs, aturan-sfx.json) ditambah, hanya penambahan: transisi `koran` (koran penuh terbelah dua di lipatan bergerigi, tajuk lewat `koran:"BARIS1|BARIS2"`), foto `mode:"tangkapan"` (latar koran, kartu terbelah bertemu di tengah, penanda kuning `sorot`), dan gerak SVG baru (bingkai-foto, hati-retak, hati-emas, kalender, kunci, rumah, lilin, jalan, balon, tunas, buku).
+- 11 SVG di PROJECTS/ID/svg, 2 tangkapan layar di foto/asli. adegan.json 14 adegan (5 PNG, 6 SVG, 2 tangkapan).
+- Render pratinjau th-r01 (tanpa PNG tokoh): OUTPUT-REMOTION/berdamai-dengan-masa-lalu-tokoh-hidup-r01-tanpa-png.mp4, 62,8 s, -16,6 LUFS, puncak -4,3 dBFS, dekode lulus.
+- Belum: 5 PNG tokoh (Codex), SVG lebih kaya (Antigravity, opsional), render th-r02, gerak penuh dan audio ditonton, tahap 5 dan 6. Brief: PROJECTS/ID/handoff/GAMBAR-CODEX-ANTIGRAVITY.md.
+
+## 2026-12-19 · Codex · Berdamai dengan masa lalu · lima PNG Laras
+- ImageGen bawaan menghasilkan lembar acuan dan lima pose RGBA. Berkas 01–05 di PROJECTS/elevenlabs-2026-12-19t15-30-56-ivan-voice-audio-52e9f31d/kartun masing-masing bersisi terpanjang 1600 px dan berukuran di bawah 900.000 byte.
+- Pemeriksa PNG templat lulus untuk lima aset pada batas 1000 dan 1600 px. Pose dan tepi ditinjau pada latar krem dan gelap. Hasil dan prompt siap salin ada di handoff/laporan-gambar.md.
+- Giliran Claude Code merender th-r02 serta memeriksa posisi dan gerak. Cek pipeline resmi masih melaporkan audio/catatan.md belum tersedia pada tahap 1.
+
+## 2026-12-19 · Antigravity · Berdamai dengan masa lalu · penyempurnaan 11 SVG
+- Menyempurnakan seluruh 11 SVG di `PROJECTS/elevenlabs-2026-12-19t15-30-56-ivan-voice-audio-52e9f31d/svg/` (balon, bingkai-foto, buku, hati-emas, hati-retak, jalan, kalender, kunci, lilin, rumah, tunas) dengan tekstur kertas ringan, bayangan dalam, sorot cahaya, detail kecil, dan palet hangat serasi. Laporan dan prompt siap salin di `handoff/laporan-svg.md`.
+- Validasi XML ketat lulus (11 berkas, 64 ID `<defs>` unik, semua ID animasi dan `viewBox` persis, path tunggal tanpa subpath putus untuk `retak`/`retak2`/`emas`/`emas2`/`batang`, bebas skrip/bitmap/font luar, tanpa teks baru) serta ditinjau visual lewat peramban Edge Chromium (termasuk lapisan `#h2` dan `#h3` kalender).
+- Batas uji: aset diam dan struktur; gerak penuh 30 fps di Remotion, posisi bersama 5 PNG Laras, dan audio menunggu render `th-r02` oleh Claude Code. Kode `REMOTION/renungan/` tidak diubah.
+
+## 2026-12-19 · Claude Code · Berdamai dengan masa lalu · render th-r02
+- 5 PNG Codex lolos periksa-kartun.py (SEMUA OK). SVG di svg/ sudah diganti versi lebih kaya (Antigravity). Render: OUTPUT-REMOTION/berdamai-dengan-masa-lalu-tokoh-hidup-r02.mp4, 62,8 s, -16,6 LUFS, puncak -4,3 dBFS, dekode lulus. Tujuh bingkai diam diperiksa; gerak penuh dan audio belum ditonton. Belum: tinjauan Romo, tahap 5 dan 6.
+
+## 2026-12-20 · Claude Code · Berdamai dengan masa lalu · audio baru (berdamailah-dengan-masa-lalu-cc8c52ae)
+- Audio baru "berdamailah dengan masa lalu.mp3" (57,73 s, ejaan "membutuhkan" sudah benar) diproses sebagai proyek baru lewat pipeline.mjs mulai. svg, kartun, foto dan adegan.json disalin dari proyek 52e9f31d; startMs tiap adegan dipetakan ulang per urutan kata (107 kata sama). Render th-r01: OUTPUT-REMOTION/berdamai-dengan-masa-lalu-tokoh-hidup-r03-audio-berat.mp4, 63,2 s, -16,6 LUFS, puncak -4,3 dBFS, dekode lulus. Proyek lama tidak diubah. Belum: ditonton dan didengar, tahap 5 dan 6.
+
+## 2026-12-20 · Claude Code · berdamailah-dengan-masa-lalu-cc8c52ae · tahap 1 sampai 6 dicatat, master selesai
+- Serah 1, 1B (arah langsung Romo), 2, 3, 4 disusul dari pekerjaan nyata dengan pelaksana sebenarnya Claude Code (peran Codex/Claude AI), PNG oleh Codex, SVG oleh Claude Code lalu Antigravity. Tahap 5: review.md, tanpa temuan wajib. Tahap 6: master th-r02 (balon terbang 1450 px), final/video.mp4, qc.md, kredit.md. Salinan OUTPUT-REMOTION/berdamai-dengan-masa-lalu-final.mp4, hash cocok.
+- 63,2 s, 1080x1920, -16,6 LUFS, puncak -4,3 dBFS. Lint GAGAL (8 galat lama di berkas episode lain). Belum: audio dan gerak ditonton/didengar, izin dua tangkapan layar pihak ketiga, persetujuan teks hiasan koran, uji ponsel.
+
+## 2026-12-20 · Claude Code · Burung takut terbang (burung-takut-terbang-a55db8a7) · Tokoh Hidup
+- Tahap 1 (audio 55,4 s) dan 1B (arah langsung Romo) tercatat. Storyboard di adegan.json: 18 adegan, 8 PNG (menunggu Codex), 12 SVG dasar bergerak (menunggu penyempurnaan Antigravity), transisi baru pintu, bulu, cahaya dan efek bulu jatuh di Episode.tsx (hanya penambahan, belum di-commit). Brief: PROJECTS/ID/handoff/GAMBAR-CODEX-ANTIGRAVITY.md.
+- Pratinjau tanpa PNG: OUTPUT-REMOTION/burung-takut-terbang-tokoh-hidup-r01-tanpa-png.mp4 (60,9 s, dekode lulus). Belum: PNG, SVG kaya, th-r02, serah 2 sampai 6, gerak dan audio ditonton.
+
+
+## 2026-12-20 · Codex · Burung takut terbang · delapan PNG selesai
+
+- 5 pose Pipit dan 3 pose Laras dibuat dengan ImageGen bawaan. Lembar acuan Pipit dan PNG RGBA tersedia di proyek burung-takut-terbang-a55db8a7. Seluruh PNG bersisi terpanjang 1600 piksel dan kurang dari 900.000 byte.
+- Pemeriksa 8 PNG lulus pada batas 1000 dan 1600 piksel. Codex meninjau pose dan tepi pada latar krem dan gelap. Laporan dan prompt siap salin di PROJECTS/burung-takut-terbang-a55db8a7/handoff/laporan-gambar.md.
+- Giliran Claude Code merender th-r02 setelah SVG Antigravity siap. Posisi dalam komposisi, gerak dan audio belum diuji. Cek pipeline berada di tahap 2 dan menunggu storyboard/storyboard.json.
+
+## 2026-12-20 · Antigravity · Burung takut terbang · penyempurnaan 12 SVG
+
+- Menyempurnakan seluruh 12 SVG di `PROJECTS/burung-takut-terbang-a55db8a7/svg/` (`sangkar`, `sangkar-tutup`, `tanda-tanya`, `kalender`, `langit-gelap`, `rantai-hati`, `buku`, `bintang-redup`, `pintu-akrab`, `pintu-asing`, `pintu-cahaya`, `langit-luas`) bergaya ilustrasi buku cerita hangat serasi dengan 8 PNG Codex. Laporan dan prompt siap salin di `PROJECTS/burung-takut-terbang-a55db8a7/handoff/laporan-svg.md`.
+- Validasi XML dan aturan keras lulus (12 berkas, 91 ID `<defs>` unik, seluruh `viewBox` dan ID animasi persis, tanpa `transform` pada elemen ber-ID, tanpa gradien `objectBoundingBox` pada garis lurus, `#retak` satu path tunggal tanpa subpath putus, urutan `kalender.svg` `#h3` → `#h2` → `#h1`, bebas skrip/bitmap/font luar, tanpa teks baru) serta ditinjau visual dua putaran di Microsoft Edge Chromium headless (termasuk kondisi pintu terbuka & lapisan kalender).
+- Batas uji: aset diam, struktur, dan simulasi statis di peramban; gerak penuh 30 fps di Remotion, posisi bersama 8 PNG Pipit & Laras, transisi, dan audio menunggu render `th-r02` oleh Claude Code. Kode `REMOTION/renungan/` dan aset PNG tidak diubah.
+
+## 2026-12-20 · Claude Code · burung-takut-terbang-a55db8a7 · th-r02, tahap 2 sampai 6 selesai
+- 8 PNG Codex lolos periksa-kartun (SEMUA OK), 12 SVG Antigravity lolos kontrak ID dan XML. Render th-r02 60,9 s, -16,6 LUFS, puncak -4,1 dBFS. Master di OUTPUT-REMOTION/burung-takut-terbang-final.mp4 (hash cocok). Review: tanpa temuan wajib, 4 saran opsional. Lint gagal karena galat lama di berkas episode lain. Belum: ditonton/didengar, di-commit (Episode.tsx, aturan-sfx.json, README templat).
+
+## 2026-12-20 · Codex · Makan paling akhir · acuan Mama menunggu penilaian
+
+- Mengikuti revisi brief Claude Code, Codex membuat satu potret depan dan perbandingan foto kiri/kartun kanan di `PROJECTS/makan-paling-akhir-cd2d34dd/kartun-acuan/`. Uji format PNG dan kesamaan piksel potongan panel kiri lulus. Daftar kemiripan serta batasnya ada di `handoff/laporan-acuan-mama.md` milik episode.
+- Romo menilai kemiripan sebelum Codex meneruskan tujuh pose. Animasi dan serah tahap 3 masih menunggu.
+
+## 2026-12-20 · Codex · Makan paling akhir · revisi kartun Mama
+
+Codex menggambar ulang Mama sebagai kartun vektor hangat dengan susunan wajah dari foto. Berkas `mama-lembar-tokoh-kartun.png` dan `mama-banding-kartun.png` lolos cek PNG dan diperiksa visual. Penilaian kemiripan oleh Romo dan tujuh pose masih menunggu.
+
+## 2026-12-20 · Codex · Makan paling akhir · Mama rekaan selesai
+
+Lembar acuan baru dan tujuh pose Mama rekaan dibuat dengan ImageGen bawaan sesuai arahan terbaru Romo dan brief Claude Code. Pose memakai hanya lembar rekaan baru sebagai acuan. PNG 01–07 berformat RGBA, bersisi terpanjang 1600 px, di bawah 900.000 byte, dan lolos periksa-kartun.py pada ambang 1000 dan 1600 px. Codex memeriksa gambar diam pada latar terang dan gelap. Laporan dan prompt ada di `handoff/laporan-gambar.md` milik episode. Giliran Claude Code untuk render. Pipeline resmi masih di tahap 3 menunggu manifest.
+
+
+## 2026-12-20 · Antigravity · Makan paling akhir · klip mama-hook.mp4 & penyempurnaan 9 SVG
+
+- Menyelesaikan bagian B `PROJECTS/makan-paling-akhir-cd2d34dd/handoff/GAMBAR-CODEX-ANTIGRAVITY.md`:
+  - Membuat klip animasi pembuka `PROJECTS/makan-paling-akhir-cd2d34dd/kartun/mama-hook.mp4` langsung dari `kartun/01.png` (`1080×1920`, `30 fps`, `90` bingkai / `3,00 s`, H.264 `yuv420p`, latar `#00B140`, tanpa suara/teks/gerak kamera, loop halus selisih `0,39/255`): kedipan alami 1 kali, senyum melebar lembut, anggukan kepala kecil, napas bahu, goyang helai rambut, dan 7 kilau emas melintas. Lulus `ffprobe`, dekode penuh FFmpeg, dan uji chroma key di atas `#F3E7D0`.
+  - Menyempurnakan seluruh 9 SVG di `PROJECTS/makan-paling-akhir-cd2d34dd/svg/` (`meja-ramai`, `mondar-mandir`, `bakul-nasi`, `jam-dinding`, `piring-dingin`, `hati-piring`, `urutan-akhir`, `tudung-saji`, `kursi-tarik`) bergaya buku cerita hangat. Validasi XML & aturan keras lulus (66 ID `<defs>` unik, seluruh `viewBox` & ID animasi persis, tanpa `transform` pada elemen ber-ID, tanpa gradien `objectBoundingBox` pada garis lurus, bebas skrip/bitmap/font luar/teks) dan ditinjau visual dua putaran di Edge Chromium headless termasuk simulasi animasi.
+- Laporan dan prompt siap salin untuk Claude Code di `PROJECTS/makan-paling-akhir-cd2d34dd/handoff/laporan-svg.md`.
+- Belum: integrasi pemutar & chroma key `mama-hook.mp4` di adegan 1, render `th-r01` oleh Claude Code, uji gerak penuh 30 fps & audio, serta serah tahap 3–6. Kode `REMOTION/renungan/` dan PNG `01.png`–`07.png` tidak diubah.
+
+## 2026-12-20 · Claude Code · Makan paling akhir · integrasi, render th-r01/th-r02, serah tahap 1–6
+
+- Templat Tokoh Hidup: transisi baru `piring` (juga bisa jadi pembuka adegan 1) dan `taplak`; gerak SVG untuk 9 benda meja makan; pemutar `klip` (video latar hijau #00B140 diubah jadi urutan PNG transparan di `tokoh-hidup.mjs`, adegan.json `klip`); teks kinetik ditata sejak awal agar kata tidak saling menimpa.
+- Render memakai `--public-dir` ramping (`out/.public-ID`, persimpangan ke folder episode) sehingga Remotion tidak menyalin ratusan MB episode lain.
+- Salinan olahan `public/produksi` 15 episode lama dipindah ke `ARSIP/public-produksi-lama-2026-12-20` (DAFTAR.md di dalamnya); tidak dihapus.
+- Hasil: `PROJECTS/makan-paling-akhir-cd2d34dd/final/video.mp4` (th-r02, 65,45 d, -16,6 LUFS). Belum ditonton Romo; gerak penuh dan audio tidak diperiksa manusia. Templat tetap berstatus uji.

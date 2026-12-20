@@ -9,9 +9,10 @@ export type Potong = { startMs: number; endMs: number; kata: Kata[] };
 // jenis "tokoh": satu badan penuh, berdiri di lantai dengan bayangan, bernapas dari kaki.
 // jenis "separuh": setengah badan (terpotong di tepi bawah gambar), di tengah area, bernapas dari dasar, tanpa bayangan lantai.
 // jenis "benda": benda, grafik atau banyak elemen; melayang pelan dan miring sedikit.
-export type Gambar = { file: string; w: number; h: number; jenis: "tokoh" | "separuh" | "benda" };
-export type Efek = "motes" | "rays" | "hati";
-export type Transisi = "tirai" | "lingkar" | "pita" | "hati" | "payung" | "tetes" | "sobek" | "hapus" | "serut" | "koran" | "tanpa";
+export type Klip = { dir: string; n: number; x: number; y: number; w: number; h: number };
+export type Gambar = { file: string; w: number; h: number; jenis: "tokoh" | "separuh" | "benda"; klip?: Klip };
+export type Efek = "motes" | "rays" | "hati" | "bulu";
+export type Transisi = "tirai" | "lingkar" | "pita" | "hati" | "payung" | "tetes" | "sobek" | "hapus" | "serut" | "koran" | "pintu" | "bulu" | "cahaya" | "piring" | "taplak" | "tanpa";
 // Benda SVG bergerak (payung, hujan, genangan, lampu...). svg = teks berkas; x,y = titik tengah di kanvas 1080x1920; w = lebar.
 export type Benda = { file: string; svg: string; x: number; y: number; w: number; h: number; lapisan?: "belakang" | "depan"; opa?: [number, number]; zoom?: [number, number]; geser?: [number, number]; rot?: number; tulis?: [number, number]; gosok?: number; getar?: number };
 // Foto asli sebagai adegan. mode "kartu": kartu berbingkai di atas latar foto yang sama (buram, dilunakkan krem). mode "penuh": memenuhi layar.
@@ -74,13 +75,15 @@ const Kinetik = ({ a, ms, frame, d }: { a: Adegan; ms: number; frame: number; d:
   const p = a.potong.find((c) => ms >= c.startMs - 40 && ms < c.endMs + 140);
   if (!p) return null;
   const keluar = interpolate(ms, [p.endMs - 100, p.endMs + 140], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const tampil = p.kata.filter((k) => ms >= k.startMs - 50);
+  // semua kata ditata sejak awal (kata belum muncul transparan) agar kata lain tidak bergeser dan saling menimpa
+  const tampil = p.kata;
   return (
     <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 250, opacity: keluar }}>
-      <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", alignItems: "baseline", gap: "6px 22px", width: 940, transform: `scale(${0.97 + 0.03 * keluar})` }}>
+      <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", alignItems: "baseline", gap: "6px 20px", width: 940, transform: `scale(${0.97 + 0.03 * keluar})` }}>
         {tampil.map((k, i) => {
+          const sudah = ms >= k.startMs - 50;
           const lf = Math.max(0, frame - F(k.startMs - 50 - a.startMs));
-          const pop = spring({ frame: lf, fps, config: { damping: 10, stiffness: 190, mass: 0.7 } });
+          const pop = sudah ? spring({ frame: lf, fps, config: { damping: 14, stiffness: 190, mass: 0.7 } }) : 0;
           const rot = (rnd(i + k.startMs) - 0.5) * 6;
           const ukuran = Math.min((k.tekan ? 100 : 74), 900 / Math.max(3.4, k.t.replace(/[^A-Za-z0-9]/g, "").length * 0.52));
           const garis = interpolate(lf, [3, 14], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
@@ -95,8 +98,10 @@ const Kinetik = ({ a, ms, frame, d }: { a: Adegan; ms: number; frame: number; d:
                 fontSize: ukuran,
                 lineHeight: 1.12,
                 color: k.tekan ? d.warna.aksen : d.warna.teks,
-                transform: `translateY(${(1 - pop) * 46}px) rotate(${rot * pop}deg) scale(${0.5 + 0.5 * pop})`,
-                opacity: Math.min(1, pop * 1.7),
+                display: "inline-block",
+                margin: "0 6px",
+                transform: `translateY(${(1 - pop) * 46}px) rotate(${rot * pop}deg) scale(${Math.min(1.03, 0.5 + 0.5 * pop)})`,
+                opacity: sudah ? Math.min(1, pop * 1.7) : 0,
                 textShadow: "0 3px 0 rgba(255,248,234,0.9)",
               }}
             >
@@ -124,6 +129,23 @@ const Motes = ({ frame }: { frame: number }) => (
       const r = 3 + rnd(i + 70) * 6;
       const kedip = 0.35 + 0.65 * Math.abs(Math.sin(frame / (14 + rnd(i) * 14) + i));
       return <div key={i} style={{ position: "absolute", left: x + Math.sin(frame / 30 + i) * 22, top: y + 140, width: r * 2, height: r * 2, borderRadius: "50%", background: "radial-gradient(circle, rgba(255,232,160,0.95), rgba(255,210,110,0))", opacity: kedip * 0.8 }} />;
+    })}
+  </AbsoluteFill>
+);
+
+const BuluJatuh = ({ frame }: { frame: number }) => (
+  <AbsoluteFill style={{ pointerEvents: "none" }}>
+    {Array.from({ length: 9 }, (_, i) => {
+      const lambat = 0.6 + rnd(i + 5) * 0.7;
+      const y = -140 + ((frame * lambat * 2.2 + rnd(i + 2) * 1900) % 1900);
+      const x = 80 + rnd(i + 11) * 920 + Math.sin(frame / (22 + i * 3) + i) * 70;
+      const sk = 0.55 + rnd(i + 30) * 0.7;
+      return (
+        <svg key={i} viewBox="-40 -80 80 160" width={80 * sk} height={160 * sk} style={{ position: "absolute", left: x, top: y, transform: `rotate(${Math.sin(frame / 26 + i) * 55 + i * 40}deg)`, opacity: 0.9 }}>
+          <path d="M0 -70 C 30 -36 30 36 0 74 C -30 36 -30 -36 0 -70 Z" fill={["#F0B73E", "#5FA8D3", "#FFF1CF"][i % 3]} stroke="#2B1D18" strokeWidth="3" />
+          <path d="M0 -62 L0 80" stroke="#2B1D18" strokeWidth="3" opacity=".6" />
+        </svg>
+      );
     })}
   </AbsoluteFill>
 );
@@ -275,8 +297,9 @@ const ease = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 
 const HATI = "M12 21 C 4 14, 2 9.5, 5.5 6.5 C 8 4.5, 11 5.5, 12 8 C 13 5.5, 16 4.5, 18.5 6.5 C 22 9.5, 20 14, 12 21 Z";
 const Peralihan = ({ jenis, lf, warnaLega, judul }: { jenis: Transisi; lf: number; warnaLega: string; judul?: string }) => {
   // lf: bingkai relatif terhadap batas adegan (negatif sebelum, positif sesudah)
-  const TUT = jenis === "koran" ? 6 : TUTUP;
-  const BUK = jenis === "koran" ? 15 : BUKA;
+  const DUR: Record<string, [number, number]> = { koran: [6, 15], pintu: [8, 17], bulu: [9, 15], cahaya: [7, 15], piring: [9, 17], taplak: [8, 15] };
+  const TUT = DUR[jenis]?.[0] ?? TUTUP;
+  const BUK = DUR[jenis]?.[1] ?? BUKA;
   if (jenis === "tanpa" || lf < -TUT || lf > BUK) return null;
   const tutup = lf <= 0;
   const p = ease(tutup ? (lf + TUT) / TUT : (lf) / BUK); // 0..1 pada fase masing-masing
@@ -351,6 +374,160 @@ const Peralihan = ({ jenis, lf, warnaLega, judul }: { jenis: Transisi; lf: numbe
             <HalamanKoran judul={judul} />
           </svg>
         ))}
+      </AbsoluteFill>
+    );
+  }
+  if (jenis === "pintu") {
+    // dua daun pintu kayu berayun menutup dari tepi luar; saat terbuka cahaya hangat membanjir lewat celah
+    const lebarDaun = tutup ? p : 1 - p;
+    const daun = (sisi: 0 | 1) => (
+      <div
+        key={sisi}
+        style={{
+          position: "absolute",
+          top: 0,
+          [sisi === 0 ? "left" : "right"]: 0,
+          width: 540,
+          height: 1920,
+          transformOrigin: sisi === 0 ? "0% 50%" : "100% 50%",
+          transform: `scaleX(${Math.max(0.001, lebarDaun)})`,
+          background: "linear-gradient(90deg, #A8693F 0%, #8C5230 55%, #6F3F23 100%)",
+          boxShadow: `${sisi === 0 ? "" : "-"}30px 0 60px rgba(40,20,5,0.5)`,
+          borderRight: sisi === 0 ? "10px solid #2B1D18" : "none",
+          borderLeft: sisi === 1 ? "10px solid #2B1D18" : "none",
+          boxSizing: "border-box",
+        }}
+      >
+        {[[150, 420], [650, 420], [150, 1000], [650, 560]].slice(0, 3).map(([y, h], i) => (
+          <div key={i} style={{ position: "absolute", left: 90, right: 90, top: i === 2 ? 1000 : y, height: i === 2 ? 700 : h, border: "8px solid rgba(60,30,12,0.55)", borderRadius: 18, boxShadow: "inset 0 0 40px rgba(255,210,150,0.18)" }} />
+        ))}
+        <div style={{ position: "absolute", [sisi === 0 ? "right" : "left"]: 36, top: 930, width: 28, height: 28, borderRadius: "50%", background: "#FFE08A", border: "5px solid #2B1D18" }} />
+      </div>
+    );
+    const celah = (1 - lebarDaun) * 1080;
+    return (
+      <AbsoluteFill style={{ overflow: "hidden", pointerEvents: "none" }}>
+        {!tutup ? <div style={{ position: "absolute", left: 540 - celah / 2 - 60, top: 0, width: celah + 120, height: 1920, background: `radial-gradient(ellipse at 50% 50%, rgba(255,248,214,${0.95 * (1 - p)}) 0%, rgba(255,214,120,${0.7 * (1 - p)}) 45%, rgba(255,214,120,0) 100%)` }} /> : null}
+        {daun(0)}
+        {daun(1)}
+      </AbsoluteFill>
+    );
+  }
+  if (jenis === "bulu") {
+    // pusaran bulu biru, emas dan krem menyapu layar dari kiri bawah ke kanan atas di atas kabut krem hangat
+    const kabut = tutup ? p : 1 - p;
+    const waktu = lf + TUT;
+    return (
+      <AbsoluteFill style={{ overflow: "hidden", pointerEvents: "none" }}>
+        <AbsoluteFill style={{ background: `radial-gradient(circle at 50% 55%, rgba(255,246,220,${0.98 * kabut}) 0%, rgba(255,226,160,${0.9 * kabut}) 100%)` }} />
+        {Array.from({ length: 34 }, (_, i) => {
+          const dasar = rnd(i + 1);
+          const t = (waktu * (0.9 + dasar * 0.7)) / (TUT + BUK) + rnd(i + 50) * 0.25 - 0.18;
+          const x = -200 + t * 1500 + Math.sin(t * 9 + i) * 90;
+          const y = 2000 - t * 2200 + Math.cos(t * 7 + i) * 80 + (rnd(i + 8) - 0.5) * 500;
+          const sk = 0.8 + rnd(i + 20) * 1.5;
+          const warna = ["#5FA8D3", "#F0B73E", "#FFF1CF", "#E98F8A"][i % 4];
+          return (
+            <svg key={i} viewBox="-40 -80 80 160" width={80 * sk} height={160 * sk} style={{ position: "absolute", left: x, top: y, transform: `rotate(${-40 + Math.sin(t * 8 + i) * 50 + dasar * 80}deg)`, opacity: Math.min(1, Math.max(0, t * 5)) * Math.min(1, Math.max(0, (1.05 - t) * 5)) }}>
+              <path d="M0 -70 C 30 -36 30 36 0 74 C -30 36 -30 -36 0 -70 Z" fill={warna} stroke="#2B1D18" strokeWidth="3" />
+              <path d="M0 -62 L0 80" stroke="#2B1D18" strokeWidth="3" opacity=".6" />
+              <path d="M0 -30 L18 -48 M0 -6 L22 -26 M0 18 L20 0 M0 -30 L-18 -48 M0 -6 L-22 -26 M0 18 L-20 0" stroke="#FFFFFF" strokeWidth="2" opacity=".55" />
+            </svg>
+          );
+        })}
+      </AbsoluteFill>
+    );
+  }
+  if (jenis === "cahaya") {
+    // gelembung cahaya emas dari tengah membesar menutup layar, lalu memudar dengan berkas sinar berputar dan kilau
+    const ukuran = tutup ? p : 1;
+    const op = tutup ? 1 : 1 - p;
+    const R = ukuran * 1900;
+    return (
+      <AbsoluteFill style={{ overflow: "hidden", pointerEvents: "none", opacity: op }}>
+        <div style={{ position: "absolute", left: 540 - R, top: 960 - R, width: R * 2, height: R * 2, borderRadius: "50%", background: "radial-gradient(circle, #FFFDF0 0%, #FFEBB0 35%, #F7C766 70%, rgba(247,199,102,0.0) 100%)" }} />
+        <svg viewBox="-540 -960 1080 1920" width={1080} height={1920} style={{ position: "absolute", left: 0, top: 0, transform: `rotate(${lf * 3}deg)`, opacity: 0.55 * (tutup ? p : 1) }}>
+          {Array.from({ length: 12 }, (_, i) => <polygon key={i} points={`0,0 ${Math.cos((i * Math.PI) / 6 - 0.07) * 1500},${Math.sin((i * Math.PI) / 6 - 0.07) * 1500} ${Math.cos((i * Math.PI) / 6 + 0.07) * 1500},${Math.sin((i * Math.PI) / 6 + 0.07) * 1500}`} fill="#FFF4C8" />)}
+        </svg>
+        {Array.from({ length: 16 }, (_, i) => {
+          const a = rnd(i + 3) * Math.PI * 2, d = 160 + rnd(i + 9) * 600 * (0.4 + p);
+          const sz = 18 + rnd(i + 14) * 34;
+          return <svg key={i} viewBox="-20 -20 40 40" width={sz} height={sz} style={{ position: "absolute", left: 540 + Math.cos(a) * d - sz / 2, top: 960 + Math.sin(a) * d - sz / 2, transform: `rotate(${lf * 6 + i * 20}deg) scale(${0.6 + 0.6 * Math.abs(Math.sin(lf / 4 + i))})` }}><path d="M0 -18 L4 -4 L18 0 L4 4 L0 18 L-4 4 L-18 0 L-4 -4Z" fill="#FFFFFF" stroke="#E0A526" strokeWidth="2" /></svg>;
+        })}
+      </AbsoluteFill>
+    );
+  }
+  if (jenis === "piring") {
+    // sebuah piring keramik berputar dari titik kecil membesar menutup layar (sendok dan garpu menyertai),
+    // lalu dari tengahnya terbuka lubang yang melebar; bibir piring bercincin emas dan terakota menyapu keluar
+    const R = tutup ? 60 + p * 1500 : 80 + p * 1700;
+    const spin = lf * 9;
+    const lubang = tutup ? 0 : R;
+    const bunga = Array.from({ length: 12 }, (_, i) => i);
+    return (
+      <AbsoluteFill style={{ overflow: "hidden", pointerEvents: "none" }}>
+        <svg viewBox="-540 -960 1080 1920" width={1080} height={1920} style={{ position: "absolute", left: 0, top: 0 }}>
+          <defs>
+            <mask id="lubangPiring"><rect x="-540" y="-960" width="1080" height="1920" fill="#fff" /><circle r={lubang} fill="#000" /></mask>
+            <radialGradient id="sumurPiring" cx="50%" cy="42%" r="65%"><stop offset="0" stopColor="#FFFFFF" /><stop offset="0.7" stopColor="#FFF3DC" /><stop offset="1" stopColor="#EBD7B2" /></radialGradient>
+          </defs>
+          {tutup ? (
+            <g>
+              <circle r={R + 18} fill="#2B1D18" opacity=".18" transform="translate(0 22)" />
+              <circle r={R} fill="#FFF8EA" stroke="#2B1D18" strokeWidth="6" />
+              <circle r={R * 0.93} fill="none" stroke="#C9573B" strokeWidth={Math.max(4, R * 0.045)} />
+              <circle r={R * 0.84} fill="none" stroke="#F0B73E" strokeWidth={Math.max(2, R * 0.012)} />
+              <circle r={R * 0.74} fill="url(#sumurPiring)" stroke="#D8BE92" strokeWidth="3" />
+              <g transform={`rotate(${spin})`}>
+                {bunga.map((i) => <path key={i} transform={`rotate(${i * 30}) translate(0 ${-R * 0.885})`} d={`M0 ${-R * 0.03} L${R * 0.014} 0 L0 ${R * 0.03} L${-R * 0.014} 0Z`} fill="#F0B73E" />)}
+                <path d={`M ${-R * 0.6} ${-R * 0.28} A ${R * 0.66} ${R * 0.66} 0 0 1 ${-R * 0.18} ${-R * 0.62}`} fill="none" stroke="#FFFFFF" strokeWidth={Math.max(3, R * 0.02)} strokeLinecap="round" opacity=".85" />
+              </g>
+              <g opacity={Math.min(1, p * 2) * (1 - p) * 1.6} transform={`translate(${-(1 - p) * 420 - 210} 0) rotate(${-16 + p * 10})`}>
+                <path d="M0 -150 C 18 -150 22 -120 18 -92 L 12 -60 L 12 140 C 12 156 -12 156 -12 140 L -12 -60 L -18 -92 C -22 -120 -18 -150 0 -150Z" fill="#E9E2D3" stroke="#2B1D18" strokeWidth="5" />
+              </g>
+              <g opacity={Math.min(1, p * 2) * (1 - p) * 1.6} transform={`translate(${(1 - p) * 420 + 210} 0) rotate(${16 - p * 10})`}>
+                <path d="M-18 -150 L-18 -70 C -18 -40 -10 -30 -10 -14 L -10 140 C -10 156 10 156 10 140 L 10 -14 C 10 -30 18 -40 18 -70 L 18 -150 M0 -150 L0 -60" fill="#E9E2D3" stroke="#2B1D18" strokeWidth="5" strokeLinejoin="round" />
+              </g>
+            </g>
+          ) : (
+            <g mask="url(#lubangPiring)">
+              <rect x="-540" y="-960" width="1080" height="1920" fill="#FFF8EA" />
+              <circle r="3000" fill="url(#sumurPiring)" />
+            </g>
+          )}
+          {!tutup ? (
+            <g>
+              <circle r={lubang + 26} fill="none" stroke="#2B1D18" strokeWidth="6" opacity={1 - p} />
+              <circle r={lubang + 14} fill="none" stroke="#C9573B" strokeWidth="22" opacity={1 - p * 0.9} />
+              <circle r={lubang + 38} fill="none" stroke="#F0B73E" strokeWidth="7" opacity={1 - p} />
+              <g transform={`rotate(${spin})`}>{bunga.map((i) => <circle key={i} cx={Math.cos((i * Math.PI) / 6) * (lubang + 64)} cy={Math.sin((i * Math.PI) / 6) * (lubang + 64)} r={7} fill="#FFFFFF" stroke="#E0A526" strokeWidth="3" opacity={1 - p} />)}</g>
+            </g>
+          ) : null}
+        </svg>
+      </AbsoluteFill>
+    );
+  }
+  if (jenis === "taplak") {
+    // taplak meja kotak-kotak merah-krem ditarik melintang layar dari kanan ke kiri; tepinya bergelombang berumbai
+    const maju = tutup ? 1 - p : -p; // 1 = di luar kanan, 0 = menutup, -1 = di luar kiri
+    const x = maju * 1500;
+    const gel = Array.from({ length: 21 }, (_, i) => {
+      const yy = (i * 1920) / 20;
+      const dx = Math.sin(i * 0.9 + lf * 0.55) * 46 + Math.sin(i * 2.1 - lf * 0.3) * 18;
+      return `${-dx},${yy}`;
+    });
+    return (
+      <AbsoluteFill style={{ overflow: "hidden", pointerEvents: "none" }}>
+        <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{ position: "absolute", left: 0, top: 0, transform: `translateX(${x}px)` }}>
+          <defs>
+            <pattern id="kotakTaplak" width="120" height="120" patternUnits="userSpaceOnUse"><rect width="120" height="120" fill="#FFF8EA" /><rect width="60" height="120" fill="#D9604A" opacity=".55" /><rect width="120" height="60" fill="#D9604A" opacity=".55" /></pattern>
+            <linearGradient id="lipatTaplak" x1="0" x2="1"><stop offset="0" stopColor="#2B1D18" stopOpacity=".28" /><stop offset=".12" stopColor="#2B1D18" stopOpacity="0" /><stop offset=".55" stopColor="#FFFFFF" stopOpacity=".18" /><stop offset="1" stopColor="#2B1D18" stopOpacity=".25" /></linearGradient>
+          </defs>
+          <path d={`M ${gel.join(" L ")} L -1,1920 L 1700,1920 L 1700,0 Z`} fill="#2B1D18" opacity=".2" transform="translate(-30 0)" />
+          <path d={`M ${gel.join(" L ")} L -1,1920 L 1700,1920 L 1700,0 Z`} fill="url(#kotakTaplak)" stroke="#2B1D18" strokeWidth="5" />
+          <path d={`M ${gel.join(" L ")} L -1,1920 L 1700,1920 L 1700,0 Z`} fill="url(#lipatTaplak)" />
+          {gel.map((g, i) => { const [gx, gy] = g.split(",").map(Number); return <circle key={i} cx={gx + 22} cy={gy} r={9} fill="#F0B73E" stroke="#2B1D18" strokeWidth="3" />; })}
+        </svg>
       </AbsoluteFill>
     );
   }
@@ -532,6 +709,61 @@ const cssBenda = (n: string, k: string, t: number, durT: number, tulis: number) 
     s("#orang2", `${fb}transform:translate(${(250 * e).toFixed(0)}px,${(-440 * e).toFixed(0)}px) scale(${(1 - 0.55 * e).toFixed(2)});opacity:${(1 - 0.25 * e).toFixed(2)};`);
     s("#matahari", `${fb}transform:scale(${(1 + 0.07 * sinp(t * 1.7)).toFixed(3)});`);
   }
+  // meja makan dan kawan-kawan: uap naik, ayunan lampu, jejak langkah, jarum jam, kartu keinginan terdorong ke belakang
+  if (["meja-ramai", "bakul-nasi", "tudung-saji", "mondar-mandir"].includes(n)) {
+    const mulai = n === "tudung-saji" ? 1.1 : 0;
+    for (let i = 1; i <= 3; i++) {
+      const ph = (((t - mulai) * 0.42 + i * 0.31) % 1 + 1) % 1;
+      const naik = t < mulai ? 0 : 1;
+      s("#uap" + i, `transform-box:fill-box;transform-origin:50% 100%;transform:translateY(${(-ph * 70).toFixed(1)}px) scaleY(${(0.8 + ph * 0.5).toFixed(2)}) translateX(${(sinp(t * 1.6 + i) * 8).toFixed(1)}px);opacity:${(naik * Math.sin(ph * Math.PI)).toFixed(2)};`);
+    }
+  }
+  if (n === "meja-ramai") {
+    s("#ayun", `transform-box:view-box;transform-origin:50% 0%;transform:rotate(${(2.4 * sinp(t * 1.3)).toFixed(2)}deg);`);
+    s("#cahaya", `${fb}opacity:${(0.8 + 0.2 * sinp(t * 2.6) * sinp(t * 0.8 + 1)).toFixed(2)};`);
+  }
+  if (n === "mondar-mandir") {
+    for (let i = 1; i <= 6; i++) {
+      const q = kl((t - 0.3 - i * 0.42) / 0.35);
+      s("#jejak" + i, `${fb}opacity:${q.toFixed(2)};transform:scale(${(0.6 + 0.4 * q).toFixed(2)});`);
+    }
+  }
+  if (n === "bakul-nasi") {
+    s("#sendok", `transform-box:fill-box;transform-origin:50% 100%;transform:rotate(${(7 * sinp(t * 1.8)).toFixed(2)}deg) translateY(${(-5 * Math.abs(sinp(t * 1.8))).toFixed(1)}px);`);
+    for (let i = 1; i <= 3; i++) s("#kilau" + i, `${fb}opacity:${(0.3 + 0.7 * Math.abs(sinp(t * 2.1 + i * 1.7))).toFixed(2)};transform:scale(${(0.5 + 0.7 * Math.abs(sinp(t * 2.1 + i * 1.7))).toFixed(2)}) rotate(${(t * 25 * i).toFixed(0)}deg);`);
+  }
+  if (n === "jam-dinding") {
+    s("#jarum", `transform-box:view-box;transform-origin:50% 45.45%;transform:rotate(${(t * 150).toFixed(1)}deg);`);
+    s("#jarumJam", `transform-box:view-box;transform-origin:50% 45.45%;transform:rotate(${(t * 150 / 12 + 280).toFixed(1)}deg);`);
+    s("#bandul", `transform-box:view-box;transform-origin:50% 83.5%;transform:rotate(${(9 * sinp(t * 3.1)).toFixed(2)}deg);`);
+  }
+  if (n === "piring-dingin") {
+    for (let i = 1; i <= 3; i++) {
+      const ph = (((t * 0.35) + i * 0.3) % 1 + 1) % 1;
+      s("#uap" + i, `${fb}transform:translateY(${(-ph * 36).toFixed(1)}px);opacity:${(Math.max(0, 1 - t / 3.2) * Math.sin(ph * Math.PI)).toFixed(2)};`);
+    }
+  }
+  if (n === "hati-piring") {
+    s("#hati", `${fb}transform:scale(${(1 + 0.07 * Math.max(0, sinp(t * 5))).toFixed(3)});`);
+    s("#cincin", `${fb}opacity:${(0.55 + 0.4 * sinp(t * 2.2)).toFixed(2)};transform:scale(${(1 + 0.05 * sinp(t * 2.2)).toFixed(3)});`);
+    for (let i = 1; i <= 3; i++) s("#kilau" + i, `${fb}opacity:${(0.3 + 0.7 * Math.abs(sinp(t * 2.4 + i * 1.5))).toFixed(2)};transform:scale(${(0.5 + 0.7 * Math.abs(sinp(t * 2.4 + i * 1.5))).toFixed(2)}) rotate(${(t * 30 * i).toFixed(0)}deg);`);
+  }
+  if (n === "urutan-akhir") {
+    [4, 3, 2, 1].forEach((id, k) => {
+      const q = kl((t - 0.5 - k * 0.45) / 0.9), e = q * q * (3 - 2 * q);
+      s("#k" + id, `${fb}transform:translateX(${(e * (70 + k * 40)).toFixed(0)}px) scale(${(1 - 0.18 * e).toFixed(3)});opacity:${(1 - 0.55 * e).toFixed(2)};`);
+    });
+  }
+  if (n === "tudung-saji") {
+    const q = kl((t - 0.5) / 1.1), e = q * q * (3 - 2 * q);
+    s("#tudung", `${fb}transform:translate(${(70 * e).toFixed(0)}px,${(-250 * e).toFixed(0)}px) rotate(${(14 * e).toFixed(1)}deg);opacity:${(1 - 0.85 * e).toFixed(2)};`);
+  }
+  if (n === "kursi-tarik") {
+    const q = kl((t - 0.4) / 1.1), e = q * q * (3 - 2 * q);
+    s("#kursi", `${fb}transform:translateX(${(-70 * e).toFixed(0)}px) rotate(${(-3 * e).toFixed(1)}deg);`);
+    s("#cahaya", `${fb}opacity:${(0.5 + 0.5 * e + 0.08 * sinp(t * 2.4)).toFixed(2)};transform:scale(${(0.85 + 0.2 * e).toFixed(3)});`);
+    for (let i = 1; i <= 3; i++) s("#kilau" + i, `${fb}opacity:${(e * (0.3 + 0.7 * Math.abs(sinp(t * 2.2 + i * 1.4)))).toFixed(2)};transform:scale(${(0.5 + 0.7 * Math.abs(sinp(t * 2.2 + i * 1.4))).toFixed(2)}) rotate(${(t * 28 * i).toFixed(0)}deg);`);
+  }
   if (n === "balon") s("#tali", `${fb}transform:rotate(${(5 * sinp(t * 2.1)).toFixed(2)}deg);`);
   if (n === "tunas") {
     gambar("batang", kl(t / 1.6));
@@ -544,6 +776,53 @@ const cssBenda = (n: string, k: string, t: number, durT: number, tulis: number) 
   if (n === "buku") {
     const ph = (t * 0.5) % 1;
     s("#halaman", `transform-box:view-box;transform-origin:50% 50%;transform:translateX(0) scaleX(${Math.cos(ph * Math.PI).toFixed(3)});`);
+  }
+  if (n === "sangkar") {
+    const q = kl((t - 0.5) / 1.2), e = q * q * (3 - 2 * q);
+    s("#ayun", `transform-box:view-box;transform-origin:50% 0%;transform:rotate(${(2.2 * sinp(t * 1.5)).toFixed(2)}deg);`);
+    s("#pintu", `transform-box:fill-box;transform-origin:0% 50%;transform:scaleX(${(1 - 0.86 * e).toFixed(3)});`);
+    s("#cahaya", `${fb}opacity:${(e * (0.8 + 0.2 * sinp(t * 2.4))).toFixed(2)};`);
+  }
+  if (n === "sangkar-tutup") {
+    s("#ayun", `transform-box:view-box;transform-origin:50% 0%;transform:rotate(${(1.2 * sinp(t * 1.1)).toFixed(2)}deg);`);
+    s("#lampu", `${fb}opacity:${(0.78 + 0.18 * sinp(t * 2.1)).toFixed(2)};`);
+  }
+  if (n === "tanda-tanya") {
+    [["q1", 0.1], ["q2", 0.7], ["q3", 1.3]].forEach(([id, t0], i) => {
+      const q = kl((t - +t0) / 0.5);
+      s("#" + id, `${fb}transform:translateY(${(sinp(t * 2 + i) * 8).toFixed(1)}px) scale(${(q * (1.15 - 0.15 * q)).toFixed(3)});opacity:${Math.min(1, q * 3).toFixed(2)};`);
+    });
+  }
+  if (n === "langit-gelap" || n === "langit-luas") {
+    for (let i = 1; i <= 4; i++) s("#awan" + i, `${fb}transform:translateX(${(sinp(t * 0.35 + i * 1.7) * 55 + t * (8 + i * 4)).toFixed(1)}px);`);
+    s("#matahari", `${fb}transform:scale(${(1 + 0.06 * sinp(t * 1.4)).toFixed(3)});`);
+    s("#burung", `${fb}transform:translate(${(t * 24).toFixed(0)}px,${(-t * 8 + sinp(t * 3) * 5).toFixed(1)}px);`);
+    for (let i = 1; i <= 3; i++) s("#burung" + i, `${fb}transform:translate(${(t * (46 + i * 12)).toFixed(0)}px,${(-t * (16 + i * 5) + sinp(t * 4 + i) * 8).toFixed(1)}px) scaleY(${(0.8 + 0.3 * sinp(t * 7 + i)).toFixed(2)});`);
+  }
+  if (n === "rantai-hati") {
+    s("#hati", `${fb}transform:scale(${(1 + 0.035 * Math.max(0, sinp(t * 4))).toFixed(3)});`);
+    s("#gembok", `transform-box:fill-box;transform-origin:50% 0%;transform:rotate(${(6 * sinp(t * 2.2)).toFixed(2)}deg);`);
+    s("#rantai", `${fb}transform:translate(${(1.8 * sinp(t * 9)).toFixed(1)}px,${(1.2 * sinp(t * 7)).toFixed(1)}px);`);
+  }
+  if (n === "bintang-redup") {
+    s("#bintang", `${fb}opacity:${(0.55 + 0.35 * Math.abs(sinp(t * 2.8) * sinp(t * 1.1 + 1))).toFixed(2)};transform:scale(${(0.98 + 0.02 * sinp(t * 3)).toFixed(3)});`);
+    gambar("retak", kl(t / 1.1));
+  }
+  if (n === "pintu-akrab") {
+    s("#lampu", `${fb}opacity:${(0.5 + 0.3 * Math.abs(sinp(t * 5.3) * sinp(t * 1.7))).toFixed(2)};`);
+    s("#debu", `${fb}transform:translate(${(sinp(t * 0.8) * 14).toFixed(1)}px,${(-((t * 18) % 80)).toFixed(1)}px);`);
+  }
+  if (n === "pintu-asing") {
+    s("#cahaya", `${fb}opacity:${(0.65 + 0.3 * sinp(t * 1.6)).toFixed(2)};transform:scale(${(1 + 0.03 * sinp(t * 1.6)).toFixed(3)});`);
+    for (let i = 1; i <= 4; i++) s("#bintang" + i, `${fb}opacity:${(0.4 + 0.6 * Math.abs(sinp(t * 2.3 + i * 1.3))).toFixed(2)};transform:scale(${(0.6 + 0.6 * Math.abs(sinp(t * 2.3 + i * 1.3))).toFixed(2)}) rotate(${(t * 30 * i).toFixed(0)}deg);`);
+  }
+  if (n === "pintu-cahaya") {
+    const q = kl((t - 0.3) / 1.6), e = q * q * (3 - 2 * q);
+    s("#daunKiri", `transform-box:fill-box;transform-origin:0% 50%;transform:scaleX(${(1 - 0.88 * e).toFixed(3)});`);
+    s("#daunKanan", `transform-box:fill-box;transform-origin:100% 50%;transform:scaleX(${(1 - 0.88 * e).toFixed(3)});`);
+    s("#cahaya", `${fb}opacity:${(0.5 + 0.5 * e).toFixed(2)};transform:scale(${(0.7 + 0.35 * e + 0.03 * sinp(t * 2)).toFixed(3)});`);
+    s("#berkas", `transform-box:fill-box;transform-origin:50% 100%;opacity:${(e * 0.9).toFixed(2)};transform:rotate(${(sinp(t * 0.5) * 4).toFixed(2)}deg) scale(${(0.6 + 0.5 * e).toFixed(3)});`);
+    for (let i = 1; i <= 3; i++) s("#kilau" + i, `${fb}opacity:${(e * (0.4 + 0.6 * Math.abs(sinp(t * 3 + i * 1.7)))).toFixed(2)};transform:scale(${(0.5 + 0.7 * Math.abs(sinp(t * 3 + i * 1.7))).toFixed(2)}) rotate(${(t * 40).toFixed(0)}deg);`);
   }
   return r.join("");
 };
@@ -632,6 +911,13 @@ const Tokoh = ({ a, frame, durF, d }: { a: Adegan; frame: number; durF: number; 
   return (
     <AbsoluteFill style={{ transform: `scale(${dorong})`, transformOrigin: "50% 60%", opacity: keluar }}>
       <div style={{ position: "absolute", left: AREA.cx - w * 0.38, top: lantai - 18, width: w * 0.76, height: 40, borderRadius: "50%", background: "rgba(43,25,20,0.20)", filter: "blur(12px)", transform: `scale(${bayang * masuk})`, opacity: tokoh ? 1 : g.jenis === "separuh" ? 0 : 0.8 }} />
+      {g.klip ? (
+        // klip animasi (latar hijau sudah dihapus): urutan PNG berulang, sudah berada di tempat tokoh di bingkai 1080x1920
+        <Img
+          src={staticFile("produksi/" + d.id + "/" + g.klip.dir + "/" + String((frame % g.klip.n) + 1).padStart(3, "0") + ".png")}
+          style={{ position: "absolute", left: g.klip.x, top: g.klip.y + naik * 0.6, width: g.klip.w, height: g.klip.h, transform: `scale(${masuk})`, transformOrigin: "50% 100%", filter: "drop-shadow(0 10px 14px rgba(40,20,15,0.18))" }}
+        />
+      ) : (
       <Img
         src={staticFile("produksi/" + d.id + "/kartun/" + g.file)}
         style={{
@@ -646,6 +932,7 @@ const Tokoh = ({ a, frame, durF, d }: { a: Adegan; frame: number; durF: number; 
           ...(g.jenis === "separuh" ? { WebkitMaskImage: "linear-gradient(180deg, #000 0%, #000 74%, transparent 100%)", maskImage: "linear-gradient(180deg, #000 0%, #000 74%, transparent 100%)" } : {}),
         }}
       />
+      )}
     </AbsoluteFill>
   );
 };
@@ -788,6 +1075,7 @@ const Shot = ({ a, d, ix }: { a: Adegan; d: Data; ix: number }) => {
       {lapisBenda("depan")}
       {a.efek?.includes("motes") ? <Motes frame={frame} /> : null}
       {a.efek?.includes("hati") ? <Hati frame={frame} /> : null}
+      {a.efek?.includes("bulu") ? <BuluJatuh frame={frame} /> : null}
       {d.teks === "kinetik" ? <Kinetik a={a} ms={ms} frame={frame} d={d} /> : <Caption a={a} ms={ms} d={d} />}
     </AbsoluteFill>
   );
@@ -845,6 +1133,7 @@ export const TokohHidup = ({ data: d }: { data: Data }) => {
             </Sequence>
           );
         })}
+        {d.adegan[0].transisi && d.adegan[0].transisi !== "tanpa" ? <Peralihan key="pembuka" jenis={d.adegan[0].transisi} lf={Math.round(frame * 0.55) + 2} warnaLega={d.warna.latar} /> : null}
         {d.adegan.slice(1).map((a, k) => {
           const batas = F(a.startMs);
           return <Peralihan key={a.id} jenis={a.transisi ?? (["hati", "tirai", "lingkar", "pita"] as Transisi[])[k % 4]} lf={frame - batas} warnaLega={d.warna.latar} judul={a.koran} />;

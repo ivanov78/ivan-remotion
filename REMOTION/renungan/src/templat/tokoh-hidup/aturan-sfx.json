@@ -17,6 +17,11 @@
  "gantiPer": {
   "sobek": "halaman",
   "koran": "halaman",
+  "pintu": "pintu",
+  "bulu": "kain",
+  "cahaya": "kilau",
+  "piring": "ketuk",
+  "taplak": "kain",
   "hapus": "kain",
   "serut": "sapuan"
  }
