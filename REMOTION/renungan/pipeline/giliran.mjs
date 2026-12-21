@@ -77,6 +77,9 @@ export function report(p, m, n, test, save = false) {
       "",
       ...Object.keys(receipt.files).map((f) => "- " + f),
       "",
+      ...(receipt.pelaksana
+        ? ["Dikerjakan oleh • " + receipt.pelaksana, ""]
+        : []),
       "Catatan pelaksana • " + receipt.note,
       "",
     );

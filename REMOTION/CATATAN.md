@@ -450,3 +450,140 @@ Lembar acuan baru dan tujuh pose Mama rekaan dibuat dengan ImageGen bawaan sesua
 
 - Lembar tiga tokoh rekaan dan sembilan pose transparan dibuat dengan ImageGen bawaan di `PROJECTS/bodoh-amat-4651a334/kartun-acuan/` dan `kartun/`. Pemeriksa PNG lulus 9/9 pada 1000 dan 1600 px. Pose dan tepi diperiksa sebagai gambar diam pada latar krem dan cokelat gelap.
 - Framing, gerak, transisi, chroma key, dan audio belum diuji. Giliran Antigravity untuk 15 SVG, klip pembuka, dan kelengkapan tahap 3. Laporan serta prompt siap salin tersedia di `PROJECTS/bodoh-amat-4651a334/handoff/laporan-gambar.md`.
+
+## 2026-12-21 · Codex · Perahu kosong · aset PNG selesai
+
+- Lembar Zhuangzi, Seno, Nindi dan Rina serta sembilan pose PNG transparan dibuat dengan ImageGen bawaan. Pemeriksa PNG lulus 9/9 pada ambang 1000 dan 1600 px. Sisi terpanjang 1600 px dan ukuran setiap pose di bawah 900.000 byte. Pose dan tepi diperiksa pada latar krem dan gelap.
+- Laporan dan prompt tersedia di `PROJECTS/perahu-kosong-89d602ee/handoff/laporan-gambar.md`. Giliran Antigravity untuk 12 SVG, klip pembuka dan kelengkapan tahap 3. Komposisi video, gerak, transisi, chroma key, dan audio belum diuji.
+
+## 2026-12-21 · Antigravity · Perahu kosong · 12 SVG sinematik, klip hook.mp4 & kelengkapan tahap 3
+
+- Bagian B `PROJECTS/perahu-kosong-89d602ee/handoff/GAMBAR-CODEX-ANTIGRAVITY.md` selesai: 12 SVG sinematik di `svg/` (validasi XML `92` ID `<defs>` unik, 0 galat, inspeksi 2 putaran + 6 simulasi animasi di Edge Chromium headless), klip `kartun/hook.mp4` dari `01.png` (`1080×1920`, `30 fps`, `90` bingkai, loop delta `0,411/255`, latar `#00B140`, kotak isi chroma key `x=68..1013 y=259..1294`), serta `assets/manifest.json`, `assets/visual.md`, `assets/tiga-momen-utama.png`, dan `handoff/laporan-svg.md`.
+- Catatan: Claude Code sempat merender `th-r01` dan mencatat `handoff/3.json`–`6.json` memakai SVG putaran pertama sebelum revisi putaran kedua 5 SVG (`timbangan-sama`, `gulungan-zhuangzi`, `lewat-tanpa-sapa`, `kepala-karang`, `hati-bertanya`) selesai. Berkas `final/video.mp4` dan kode `REMOTION/renungan/` tidak diubah; prompt render revisi `th-r02` siap di `handoff/laporan-svg.md`.
+
+## 2026-12-21 · Tombol hapus · tahap 1, 1B, 2 dan bahan gambar · Claude Code · menunggu Codex dan Antigravity
+
+- Episode `tombol-hapus-a40b8752` (70,6 d). Tahap 1, 1B, 2 dicatat; audio tidak didengarkan. Tahap 3 menunggu 8 PNG (Codex), 9 SVG dan `kartun/hook.mp4` (Antigravity). Prompt: `PROJECTS/tombol-hapus-a40b8752/handoff/GAMBAR-CODEX-ANTIGRAVITY.md`.
+- Templat Tokoh Hidup: transisi baru `geser`, `piksel`, `nada`, `polaroid` (diuji bingkai diam) dan gerak 9 SVG (belum diuji, menunggu berkas).
+
+## 2026-12-21 · Tombol hapus · aset PNG · Codex · selesai
+
+- Codex menyelesaikan bagian A serah terima Claude Code untuk `tombol-hapus-a40b8752` dengan ImageGen bawaan. Lembar Dimas dan Sekar ada di `kartun-acuan/lembar-tokoh.png`, delapan pose RGBA di `kartun/`.
+- Pemeriksa templat lulus 8/8 pada 1000 dan 1600 px. Semua pose bersisi terpanjang 1600 px dan di bawah 900.000 byte. Pose dan tepi ditinjau di latar krem dan gelap.
+- Laporan dan prompt siap salin di `PROJECTS/tombol-hapus-a40b8752/handoff/laporan-gambar.md`. Giliran Antigravity untuk 9 SVG, klip pembuka dan kelengkapan tahap 3. Framing video, gerak, transisi, chroma key dan audio belum diuji.
+
+## 2026-12-21 · Tombol hapus · render th-r04, tahap 4–6 · Claude Code · selesai, belum ditonton
+
+- `PROJECTS/tombol-hapus-a40b8752/final/video.mp4` dan `OUTPUT-REMOTION/tombol-hapus-final.mp4` (-16,6 LUFS). PNG Codex, SVG dan klip Antigravity.
+- Tokoh Hidup: adegan yang mulai di 0 ms kini tampil penuh sejak bingkai 0 (berlaku juga bila episode lama dirender ulang).
+- Belum: gerak penuh dan audio ditonton Romo. Templat masih berstatus uji.
+
+## 2026-12-21 · Pintu yang dibuka dari dalam · tahap 1, 1B, 2 · Claude Code · menunggu Codex dan Antigravity
+
+- Episode `pintu-yang-dibuka-dari-dalam-d542edb8` (71,8 d). Menunggu 11 PNG (Codex), 9 SVG dan klip hook/ketuk/doa (Antigravity). Prompt di `handoff/GAMBAR-CODEX-ANTIGRAVITY.md`.
+- Tokoh Hidup, pilihan baru (mati secara bawaan): `efekKata` (teks tengah bermakna), `paralaks`, transisi `tembus` (dengan `titik`) dan `ketuk`, `buram` pada benda depan.
+- Belum diuji dengan aset: tembus, paralaks, gerak 9 SVG.
+
+
+## 2026-12-21 · Codex · Pintu yang dibuka dari dalam · aset PNG selesai
+
+- Codex menyelesaikan bagian A untuk `pintu-yang-dibuka-dari-dalam-d542edb8`. Lembar Ratna, Bagas, dan Yesus dibuat dengan ImageGen bawaan. Sebelas PNG RGBA lulus pemeriksa pada ambang 1000 dan 1600 px. Semua pose bersisi terpanjang 1600 px dan di bawah 900.000 byte.
+- Pose dan tepi diperiksa pada latar krem dan gelap. Laporan dan prompt siap salin ada di `PROJECTS/pintu-yang-dibuka-dari-dalam-d542edb8/handoff/laporan-gambar.md`. Antigravity melanjutkan 9 SVG, klip hook/ketuk/doa, dan kelengkapan tahap 3. Framing, gerak, transisi, chroma key, dan audio belum diuji.
+
+## 2026-12-21 • Pintu yang dibuka dari dalam: render dan final (Claude Code)
+th-r02 (77,3 d, -16,6 LUFS, puncak -3,4 dBFS, 35 SFX). Salinan OUTPUT-REMOTION/pintu-dalam-final.mp4.
+Klip Google Flow buatan Romo dipakai (tokoh-hidup/kartun/flow, fps=30, bolak-balik); klip Antigravity tidak dipakai.
+Templat (opt-in, episode lama tidak berubah kecuali adegan pertama kini tampil tanpa memudar): efekKata, paralaks, titik tembus, buram, klip bolak, transisi baru.
+Belum: tontonan penuh, dengar audio, persetujuan Romo.
+
+
+## 2026-12-21 · Codex · Tidak apa-apa · aset PNG selesai
+
+- Bagian A Claude Code untuk `tidak-apa-apa-bb6645dd` selesai. Codex membuat lembar tokoh Nara dan Bima serta 10 PNG RGBA, memeriksa ukuran, alpha, pose dan tepi di latar krem dan gelap. Rincian dan prompt ada di `PROJECTS/tidak-apa-apa-bb6645dd/handoff/laporan-gambar.md`.
+- Antigravity melanjutkan 9 SVG dan manifest tahap 3. Framing video, gerak, chroma key, transisi, audio dan ponsel fisik belum diuji.
+
+## 2026-12-21 · Antigravity · Tidak apa-apa · tahap 3 selesai (9 SVG, manifest, visual)
+
+- Bagian B untuk `tidak-apa-apa-bb6645dd` selesai dan diserahkan (`pipeline.mjs cek` & `serah 3` lulus): 9 SVG orisinal di `PROJECTS/tidak-apa-apa-bb6645dd/svg/` (cermin di `assets/svg/`), cermin 10 PNG Codex di `assets/kartun/`, 3 cuplikan momen utama `1080×1920` di `assets/cuplikan/`, `assets/manifest.json`, `assets/visual.md`, dan `handoff/laporan-svg.md`.
+- Diuji: validasi XML/aturan keras otomatis 9/9 lulus (`57` ID `<defs>` unik, tanpa `transform` pada ID, 1 path kontinu untuk `#benang`/`#retak`/`#uap1`/`#uap2`, bebas teks/skrip/bitmap), pemeriksaan visual 2 putaran di Microsoft Edge Chromium headless (9 SVG, 3 komposit PNG+SVG, 3 momen utama ukuran ponsel), serta audit kontras WCAG 13 palet (catatan perhatian aksen `#B8432F` pada palet `6/7/8`).
+- Belum diuji: animasi CSS 9 SVG di `Episode.tsx`, 5 gambar latar hijau (`01, 05, 06, 07, 10`) & klip Google Flow, gerak 30 fps Remotion, transisi, audio/SFX, dan ponsel fisik. Kode `REMOTION/renungan/` dan aset asli `kartun/` tidak diubah. Berikutnya: Claude Code menyiapkan 5 gambar berlatar hijau untuk Google Flow dan tahap 4.
+
+## 2026-12-21 • Tidak apa-apa: render th-r02 (Claude Code)
+-16,6 LUFS, puncak -4,4 dBFS, 23 SFX. Salinan OUTPUT-REMOTION/tidak-apa-apa-final.mp4.
+Klip Google Flow buatan Romo di kartun/sekali (diputar sekali, tahan di bingkai akhir) dan kartun/flow/01 (lambaian 1,25 d, bolak-balik). Klip 07 diperlambat 1,5x.
+Baru (opt-in): mode klip sekali/, klipPas (kaki klip di y=1320), gerak 9 SVG, uap1/uap2.
+Diperiksa: tsc/eslint tokoh, dekode, loudness, bingkai sampel. Belum: tontonan penuh, dengar audio.
+
+## 2026-12-21 • Tidak apa-apa: final th-r04, tahap 4-6 dicatat (Claude Code)
+Antigravity memperbarui dua SVG setelah th-r02, render ulang. Jam pasir x=540. Versi lama: OUTPUT-REMOTION/tidak-apa-apa-tokoh-hidup-r02.mp4. Final: tidak-apa-apa-final.mp4.
+
+## 2026-12-21 · Codex · Nasib sendok · aset PNG selesai
+
+- Codex menyelesaikan bagian A Claude Code. Lembar acuan Arka dan Bu Lastri serta 11 pose RGBA tersedia di `PROJECTS/nasib-sendok-37ce1c6c/kartun-acuan/` dan `kartun/`. Pemeriksa templat lulus pada 1000 dan 1600 px. Lembar tinjauan berlatar krem dan gelap tersedia di `lab/png-codex/`.
+- Framing video, gerak, transisi, chroma key, audio dan ponsel fisik belum diuji. Antigravity melanjutkan delapan SVG dan kelengkapan tahap 3. Claude Code mendapat giliran menyiapkan lima gambar berlatar hijau. Baca `PROJECTS/nasib-sendok-37ce1c6c/handoff/laporan-gambar.md`.
+
+## 2026-12-21 · Antigravity · Nasib sendok · tahap 3 selesai (8 SVG, manifest, visual)
+
+- Bagian B untuk `nasib-sendok-37ce1c6c` selesai dan diserahkan (`pipeline.mjs cek` & `serah 3` lulus): 8 SVG orisinal di `PROJECTS/nasib-sendok-37ce1c6c/svg/` (cermin di `assets/svg/`), cermin 11 PNG Codex di `assets/kartun/`, 3 cuplikan momen utama `1080×1920` di `assets/cuplikan/`, `assets/manifest.json`, `assets/visual.md`, dan `handoff/laporan-svg.md`.
+- Diuji: validasi XML/aturan keras otomatis 8/8 lulus (`59` ID `<defs>` unik, tanpa `transform` pada ID, `#pusaran` 1 path spiral kontinu, `#g1`–`#g3` masing-masing 1 path, desain sendok identik lintas 3 SVG sendok dan selaras `01.png`/`03.png`, bebas teks/skrip/bitmap), pemeriksaan visual 3 putaran di Microsoft Edge Chromium headless (8 SVG, 3 sendok berdampingan, 3 komposit PNG+SVG `s04`/`s07`/`s14`, 3 momen utama ukuran ponsel), serta audit kontras WCAG 13 palet (catatan perhatian aksen `#B8432F` pada palet `6/7/8`).
+- Belum diuji: animasi CSS 8 SVG & transisi adukan sendok di `Episode.tsx`, 5 gambar latar hijau (`01, 03, 08, 10, 11`) & klip Google Flow, gerak 30 fps Remotion, transisi, audio/SFX, dan ponsel fisik. Kode `REMOTION/renungan/` dan aset asli `kartun/` tidak diubah. Berikutnya: Claude Code menyiapkan 5 gambar berlatar hijau untuk Google Flow dan tahap 4.
+
+## 2026-12-21 • Nasib sendok: pratinjau th-r01 (Claude Code)
+Transisi baru aduk, gerak 8 SVG. Gambar hijau di OUTPUT-REMOTION/flow-nasib-sendok. Menunggu klip Google Flow. Tahap 4 belum diserahkan.
+
+## 2026-12-21 • Nasib sendok: final th-r02 (Claude Code)
+OUTPUT-REMOTION/nasib-sendok-final.mp4. Tahap 1-6 tercatat. Belum ditonton penuh atau diterbitkan.
+
+## 2026-12-21 · Codex · Jahitan di balik pakaian · aset PNG selesai
+
+- ImageGen bawaan menghasilkan satu lembar empat tokoh dan 10 pose RGBA. Semua PNG lulus pemeriksa templat pada 1000 dan 1600 px, bersisi terpanjang 1600 px, dan berukuran di bawah 900.000 byte. Codex meninjau pose dan tepi pada latar krem dan gelap.
+- Framing video, gerak, transisi, chroma key, audio dan ponsel fisik belum diuji. Antigravity melanjutkan delapan SVG dan kelengkapan tahap 3. Claude Code menyiapkan lima gambar berlatar hijau untuk Google Flow. Rincian dan prompt ada di `PROJECTS/jahitan-di-balik-pakaian-8dcb973e/handoff/laporan-gambar.md`.
+
+## 2026-12-21 • Jahitan di balik pakaian: render th-r02 (Claude Code)
+76,97 d, -16,6 LUFS, puncak -4,1 dBFS. OUTPUT-REMOTION/jahitan-di-balik-pakaian-final.mp4. Transisi baru jahit, gerak 8 SVG, klip Flow (01 tanpa perlambatan; 05 1,5x, 06 dan 08 1,4x, 10 potong 2,5 d lalu 2,4x). Belum ditonton penuh.
+
+
+## 2026-12-21 · Antigravity · Jahitan di balik pakaian · tahap 3 selesai (8 SVG, manifest, visual)
+
+- Bagian B untuk `jahitan-di-balik-pakaian-8dcb973e` selesai dan diserahkan (`pipeline.mjs cek` & `serah 3` lulus): 8 SVG orisinal di `PROJECTS/jahitan-di-balik-pakaian-8dcb973e/svg/` (cermin di `assets/svg/`), cermin 10 PNG Codex di `assets/kartun/`, 3 cuplikan momen utama `1080×1920` di `assets/cuplikan/`, `assets/manifest.json`, `assets/visual.md`, dan `handoff/laporan-svg.md`.
+- Diuji: validasi XML/aturan keras otomatis 8/8 lulus (`65` ID `<defs>` unik, tanpa `transform` pada ID, 1 path kontinu untuk `#jahitan` dan `#benang`, kemeja tenun indigo identik antara `kain-balik.svg` & `sulaman-hati.svg`, bebas teks/skrip/bitmap), pemeriksaan visual 2 putaran di Microsoft Edge Chromium headless (8 SVG, 3-panel kemeja, 4 komposit PNG+SVG `s04`/`s07`/`s09`/`s10`, 3 cuplikan ukuran ponsel), serta audit kontras WCAG 11 palet (catatan perhatian aksen `#B8432F` pada palet `6/7/8`).
+- Catatan urutan waktu & batas uji: Claude Code sempat merender `th-r02` sebelum revisi posisi putaran ke-2 pada `pujian-kain.svg`, `etalase-tunda.svg`, dan `kepingan-hidup.svg` selesai; bila perlu menyertakan revisi tersebut, render ulang `th-r03` sebelum menutup tahap 4–6. Gerak 30 fps Remotion, audio/SFX, dan layar ponsel fisik belum diuji Antigravity. Kode `REMOTION/renungan/` dan aset asli `kartun/` tidak diubah.
+
+## 2026-12-21 • Jahitan: final th-r03, tahap 4-6 dicatat (Claude Code)
+Tahap 3 diserahkan Antigravity sendiri. Versi lama: OUTPUT-REMOTION/jahitan-di-balik-pakaian-tokoh-hidup-r02.mp4.
+
+## 2026-12-21 · Cabut label harga · bagian A tahap 3 · Codex
+
+- ImageGen bawaan menghasilkan lembar acuan Rani dan Bayu serta sembilan PNG RGBA untuk `cabut-label-harga-df3a93f1`. Seluruh pose lulus pemeriksaan Tokoh Hidup pada ambang 1000 dan 1600 px, berukuran di bawah 900.000 byte, dan ditinjau pada latar krem dan gelap.
+- Framing video, gerak, transisi, chroma key, audio dan ponsel fisik belum diuji. Antigravity melanjutkan lima SVG dan manifest. Claude Code dapat menyiapkan lima gambar berlatar hijau untuk Google Flow buatan Romo. Prompt tersedia di `PROJECTS/cabut-label-harga-df3a93f1/handoff/laporan-gambar.md`.
+
+## 2026-12-21 • Cabut label harga: render th-r01 (Claude Code)
+71,77 d, -16,6 LUFS, puncak -4,5 dBFS. OUTPUT-REMOTION/cabut-label-harga-final.mp4. Transisi baru label, gerak 5 SVG, klip Flow (04 1,3x; 06 bolak-balik). Tahap 3-6 belum dicatat: Antigravity belum serah.
+
+## 2026-12-21 · Rem · bagian A tahap 3 · Codex · selesai
+
+- ImageGen bawaan menghasilkan lembar acuan Raka dan Sinta serta sembilan PNG RGBA untuk `rem-76e07c9d`. Semua pose bersisi terpanjang 1600 px, di bawah 900.000 byte dan lulus pemeriksa Tokoh Hidup di ambang 1000 dan 1600 px. Pose dan tepi ditinjau pada latar krem dan gelap.
+- Setir pada pose 01 dan 03 diselaraskan. Framing video, gerak, transisi, chroma key, audio dan ponsel fisik belum diuji. Antigravity melanjutkan enam SVG dan kelengkapan tahap 3. Claude Code dapat menyiapkan lima gambar berlatar hijau untuk Google Flow. Laporan dan prompt ada di `PROJECTS/rem-76e07c9d/handoff/laporan-gambar.md`.
+
+
+## 2026-12-21 · Antigravity · Rem · tahap 3 selesai (6 SVG, manifest, visual)
+
+- Bagian B untuk `rem-76e07c9d` selesai dan diserahkan (`pipeline.mjs cek` & `serah 3` lulus): 6 SVG orisinal di `PROJECTS/rem-76e07c9d/svg/` (cermin di `assets/svg/`), cermin 9 PNG Codex di `assets/kartun/`, 3 cuplikan momen utama `1080×1920` di `assets/cuplikan/`, `assets/manifest.json`, `assets/visual.md`, dan `handoff/laporan-svg.md`.
+- Diuji: validasi XML/aturan keras otomatis 6/6 lulus (`49` ID `<defs>` unik, tanpa `transform` pada ID, 1 path kontinu `fill="none"` untuk `#busur`, `#kosong`, `#jalan`, `#jarum` berporos pangkal `(500,520)`, mobil sport merah identik di 3 berkas, bebas teks/angka/logo/skrip/bitmap), pemeriksaan visual 2 putaran di Microsoft Edge Chromium headless (lembar 6 SVG, uji rotasi `#jarum` `-115°/0°/+115°`, 3-panel mobil sport, komposit `s14` `rumah-tiba.svg + 09.png`, 3 cuplikan ukuran ponsel), serta audit kontras WCAG 13 palet (catatan perhatian aksen `#B8432F` pada palet `6/7/8`).
+- Belum diuji: CSS animasi 6 SVG & transisi baru jejak ban pengereman di `Episode.tsx`, 5 gambar latar hijau (`01, 03, 04, 06, 09`) & klip Google Flow, gerak 30 fps Remotion, audio/SFX, dan ponsel fisik. Kode `REMOTION/renungan/` dan aset asli `kartun/` tidak diubah. Berikutnya: Claude Code menyiapkan 5 gambar berlatar hijau untuk Google Flow dan melanjutkan integrasi tahap 4.
+
+## 2026-12-21 — rem (rem-76e07c9d)
+Tokoh Hidup th-r01 dirender: 9 PNG Codex, 6 SVG Antigravity, 5 klip Flow Romo, transisi baru "rem", gerak 6 SVG baru. Final: OUTPUT-REMOTION/rem-final.mp4 (74,40 s, -16,6 LUFS). Tahap 4–6 dicatat Claude Code; audio tidak didengarkan, belum diterbitkan.
+
+## 2026-12-21 — pelaksana sebenarnya di handoff
+Skrip pipeline/pelaksana.mjs ID TAHAP "Nama" menambah field pelaksana (role standar tetap). Opsi di pipeline.mjs sempat ditambahkan lalu dibatalkan karena berkas itu disidik tiap proyek. Claude Code memakainya sesudah serah. Handoff lama tidak diubah: pada episode yang dicatat Claude Code, role "Codex"/"Claude AI" di tahap itu adalah pembagian standar; lihat note untuk pelaksana. Uji: node --test pipeline/kreatif.test.mjs lulus.
+
+## 2026-12-21 — cabut label harga
+Tahap 3–6 dicatat Claude Code (pelaksana tercatat di handoff); Antigravity tidak menyerahkan tahap 3. Final di OUTPUT-REMOTION/SIAP POSTING.
+
+## 2026-12-22 · Codex · Piring yang pecah · bagian A tahap 3
+
+Lembar acuan tiga tokoh dan sembilan pose PNG transparan selesai untuk `piring-yang-pecah-5b65c101`. Pemeriksa Tokoh Hidup lulus 9/9 pada 1000 dan 1600 px. Tepi dan pose ditinjau pada latar krem dan gelap. Gerak, framing, teks, chroma key, transisi, audio dan ponsel fisik belum diuji. Antigravity melanjutkan tujuh SVG dan kelengkapan tahap 3. Claude Code dapat menyiapkan lima gambar berlatar hijau. Rincian di `handoff/laporan-gambar.md`.
+
+## 2026-12-22 — piring yang pecah
+Tokoh Hidup th-r01 final di OUTPUT-REMOTION/SIAP POSTING/piring-yang-pecah-final.mp4. Transisi baru pecah dan kintsugi, gerak 7 SVG baru. Pelajaran: efekKata "retak" menutupi huruf caption, hindari; caption dari transkrip berkutip dibersihkan lewat "koreksi" di adegan.json.

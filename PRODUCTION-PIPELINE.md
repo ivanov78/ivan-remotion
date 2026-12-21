@@ -19,7 +19,7 @@ Katakan **“Tampilkan dashboard renungan aktif”** atau jalankan dari KONTEN
     node REMOTION/renungan/pipeline.mjs dashboard
     node REMOTION/renungan/pipeline.mjs dashboard ID
 
-Untuk beberapa episode gunakan status lalu pilih ID. Dashboard memeriksa bukti dan menampilkan giliran terkini di terminal. Setiap serah dan pilih menyimpan salinan laporan saat itu di handoff/laporan-N.md. Salin hanya blok prompt ke chat penerima yang punya akses KONTEN. Sesudah tahap 1 Codex tetap menangani 1B. Dalam CONSULT sesudah konsep.json tersedia, tampilkan dashboard dan tunggu pengguna. Sesudah tahap 6 tampilkan hasil lokal tanpa mengirim ke aplikasi lain. Kolom penanggung jawab menunjukkan pembagian peran standar. Catatan serah menyebut pelaksana aktual dan batas pemeriksaan.
+Untuk beberapa episode gunakan status lalu pilih ID. Dashboard memeriksa bukti dan menampilkan giliran terkini di terminal. Setiap serah dan pilih menyimpan salinan laporan saat itu di handoff/laporan-N.md. Salin hanya blok prompt ke chat penerima yang punya akses KONTEN. Sesudah tahap 1 Codex tetap menangani 1B. Dalam CONSULT sesudah konsep.json tersedia, tampilkan dashboard dan tunggu pengguna. Sesudah tahap 6 tampilkan hasil lokal tanpa mengirim ke aplikasi lain. Kolom penanggung jawab menunjukkan pembagian peran standar. Catatan serah menyebut pelaksana aktual dan batas pemeriksaan. Bila pelaksananya berbeda dari peran standar, jalankan sesudah serah `node REMOTION/renungan/pipeline/pelaksana.mjs ID TAHAP "Claude Code"`; nama itu tersimpan di handoff dan tampil di dashboard.
 
 ## Memilih gaya dan ukuran
 

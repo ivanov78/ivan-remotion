@@ -153,7 +153,7 @@ for (const nama of [...new Set(cfg0.adegan.map((a) => a.klip).filter(Boolean))])
     fs.rmSync(dir, { recursive: true, force: true });
     const raw = path.join(dir, "raw");
     fs.mkdirSync(raw, { recursive: true });
-    const k = run("ffmpeg", ["-v", "error", "-y", "-i", sumber, "-vf", "chromakey=0x00B140:0.16:0.06,format=rgba,despill=type=green", path.join(raw, "%03d.png")]);
+    const k = run("ffmpeg", ["-v", "error", "-y", "-i", sumber, "-vf", "fps=30,scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2:color=0x00B140,chromakey=0x00B140:0.16:0.06,format=rgba,despill=type=green", path.join(raw, "%03d.png")]);
     if (k.status !== 0) throw new Error("Chroma key klip gagal: " + (k.stderr || "").slice(0, 300));
     const pk = `
 import sys, json, glob, os
@@ -175,7 +175,13 @@ print(json.dumps({"n": len(fs), "x": bb[0], "y": bb[1], "w": bb[2] - bb[0], "h":
     fs.rmSync(raw, { recursive: true, force: true });
     wr(meta, JSON.parse(kp.stdout));
   }
-  klipInfo[nama] = { dir: "klip/" + kid, ...JSON.parse(fs.readFileSync(meta, "utf8")) };
+  klipInfo[nama] = { dir: "klip/" + kid, ...(nama.startsWith("flow/") ? { bolak: true } : {}), ...(nama.startsWith("sekali/") ? { sekali: true } : {}), ...JSON.parse(fs.readFileSync(meta, "utf8")) };
+  // klipPas: kaki klip disamakan dengan PNG diam (y=1320) supaya tidak menimpa teks
+  if (cfg0.klipPas) {
+    const k = klipInfo[nama];
+    const f = Math.min(1.15, 1150 / k.h, 1060 / k.w);
+    klipInfo[nama] = { ...k, w: Math.round(k.w * f), h: Math.round(k.h * f), x: Math.round(540 - (k.w * f) / 2), y: Math.round(1320 - k.h * f) };
+  }
 }
 
 // koreksi ejaan khusus episode: [{startMs, t}] mengganti teks kata yang mulai pada startMs persis (tanpa mengubah waktu)
@@ -237,6 +243,7 @@ const adegan = cfg0.adegan.map((a0, i, all) => {
     ...(a.tepat ? { tepat: true } : {}),
     ...(a.transisi ? { transisi: a.transisi } : {}),
     ...(a.koran ? { koran: a.koran } : {}),
+    ...(a.titik ? { titik: a.titik } : {}),
     ...(benda.length ? { benda } : {}),
     ...(a.efek ? { efek: a.efek } : {}),
     potong: chunk(ws),
@@ -244,7 +251,7 @@ const adegan = cfg0.adegan.map((a0, i, all) => {
 });
 
 // 3. data.json, entry.tsx, aset
-const data = { id, rev, kertas: !!cfg0.kertas, durationMs: duck.durationMs, closingFrames: cfg0.penutup ? 165 : 45, ...(cfg0.penutup ? { penutup: cfg0.penutup } : {}), teks: cfg0.teks ?? "caption", warna: cfg0.warna, adegan };
+const data = { id, rev, kertas: !!cfg0.kertas, durationMs: duck.durationMs, closingFrames: cfg0.penutup ? 165 : 45, ...(cfg0.penutup ? { penutup: cfg0.penutup } : {}), teks: cfg0.teks ?? "caption", ...(cfg0.efekKata ? { efekKata: cfg0.efekKata } : {}), ...(cfg0.paralaks ? { paralaks: true } : {}), warna: cfg0.warna, adegan };
 const src = path.join(here, "src/produksi", id, rev);
 wr(path.join(src, "data.json"), data);
 wr(
