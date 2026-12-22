@@ -1,5 +1,7 @@
 # Petunjuk Kerja: Folder KONTEN (Foto, Video, Animasi)
 
+> **Alur baku berlaku**: baca bagian "ALUR BAKU" di PRODUCTION-PIPELINE.md. Claude Code mengerjakan semua tahap; Codex dan Antigravity hanya menggambar PNG dan SVG; mode DIRECTED langsung; jangan membuat alur baru; variasi hanya di isi gerak.
+
 Berkas ini dibaca agen di VS Code sebelum bekerja. Letaknya: `KONTEN/.github/copilot-instructions.md`.
 
 Bahasa kerja: **Indonesia**. Jawaban singkat, jelas, langsung ke inti.

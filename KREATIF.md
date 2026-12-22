@@ -1,12 +1,14 @@
 # Dari suara ke gambar
 
+> **Alur baku berlaku**: baca bagian "ALUR BAKU" di PRODUCTION-PIPELINE.md. Claude Code mengerjakan semua tahap; Codex dan Antigravity hanya menggambar PNG dan SVG; mode DIRECTED langsung; jangan membuat alur baru; variasi hanya di isi gerak.
+
 Untuk eksplorasi SVG, rujuk INOVASI/SVG-LOKAL.md dari akar KONTEN. Ajukan hanya ketika ada masalah visual spesifik. Kaitkan satu tindakan, sudut kamera dan perubahan cahaya dengan kata atau jeda yang nyata. Gunakan lab terpisah. Tunggu pilihan episode sebelum membawa hasil ke produksi.
 
 ## Teks yang mengikuti suara
 
 ### Caption hook untuk renungan baru
 
-Dalam konsultasi, tawarkan KINETIC selektif dengan caption hook sebagai pilihan utama. Penonton yang memulai tanpa suara perlu menangkap pergumulan, perubahan batin dan ajakan. Pertahankan arah TEKS eksplisit, termasuk NONE, serta syarat persetujuan di bawah. Jumlah caption mengikuti rekaman. Sepuluh caption pada Maria hanya contoh episode.
+Mode teks mengikuti arahan Romo per episode. Bila tidak disebut, pakai caption biasa seperti episode terakhir; KINETIC selektif hanya bila diminta. Penonton yang memulai tanpa suara perlu menangkap pergumulan, perubahan batin dan ajakan. Pertahankan arah TEKS eksplisit, termasuk NONE, serta syarat persetujuan di bawah. Jumlah caption mengikuti rekaman. Sepuluh caption pada Maria hanya contoh episode.
 
 | Fungsi | Pertanyaan editorial | Contoh gerak |
 |---|---|---|
@@ -23,7 +25,7 @@ Untuk renungan berikutnya, Romo menyukai kedekatan kamera, tatapan dan cahaya pa
 
 Jika teks diizinkan, variasikan font dan gerak menurut fungsi. Pilih satu pasangan font yang selaras untuk episode. Misalnya judul serif sinematik dengan jarak huruf yang perlahan membuka, kata kunci tegas bergerak mengikuti tindakan, lalu pertanyaan penutup tampil tenang. Pertimbangkan tulisan tangan untuk refleksi pribadi atau teks yang tersingkap oleh cahaya. Pilih yang sesuai makna. Dalam Creative DNA catat font, bobot, pemicu waktu dan gerakan per fungsi. Verifikasi ketersediaan serta lisensi font. Uji teknik baru di INOVASI dan cek keterbacaan pada ukuran ponsel.
 
-Saat konsultasi, baca TEKS dalam arah pengguna. Bila belum ditentukan, usulkan KINETIC selektif pada titik balik dan satu contoh tanpa teks. Tunggu persetujuan untuk tulisan baru. Dalam AUTO tanpa izin teks, gunakan NONE. Catat keputusan bersama konsep. Arahan eksplisit mengalahkan pilihan bawaan.
+Saat konsultasi, baca TEKS dalam arah pengguna. Bila belum ditentukan, pakai caption biasa dengan efek kata pada titik balik. Tulisan di luar narasi hanya atas persetujuan. Dalam AUTO tanpa izin teks, gunakan NONE. Catat keputusan bersama konsep. Arahan eksplisit mengalahkan pilihan bawaan.
 
 | Mode | Perlakuan |
 |---|---|
@@ -45,16 +47,16 @@ Satu episode, satu keputusan kreatif. Gunakan ucapan asli dan arahan pengguna se
 
 ## 1 • Mendengar sebelum menggambar
 
-Codex membaca brief/arah.json. Sesudah meninjau audio final dan transkrip, tulis di analysis/
+Claude Code membaca brief/arah.json. Sesudah meninjau audio final dan transkrip, tulis di analysis/
 
 - analisis-narasi.md memuat tema, makna iman, konflik, audiens dugaan, metafora, pembuka, klimaks, resolusi, ritme dan durasi. Bedakan pengamatan dari tafsir. Jelaskan bagian yang belum didengar.
 - peta-emosi.json dan momen-penting.json masing-masing berupa larik berurutan seperti [{"atMs":1240,"catatan":"Kata pulang melemah, mungkin ragu. Pertahankan jeda."}]. Gunakan waktu asli audio final dalam ms. Peta pertama mengikuti perubahan energi dan emosi. Peta kedua menandai kata, jeda, titik balik dan peluang visual. Selisih waktu kata hanya petunjuk, dengarkan ulang.
 
-## 1B • Memilih arah bersama Codex
+## 1B • Memilih arah
 
-Setelah serah 1, baca consultation/PROMPT-SARAN-AI.md dan kerjakan konsultasi lokal langsung. Prompt sudah memuat transkrip lengkap. Tawarkan tautan siap salin kepada pengguna. Sebelum membagikan, pengguna dapat menyamarkan nama, lokasi atau bagian pribadi pada salinan. Tidak ada pengiriman otomatis atau kewajiban memakai layanan luar.
+Setelah serah 1, Claude Code mengerjakan 1B langsung dari arahan Romo; consultation/PROMPT-SARAN-AI.md hanya dipakai bila Romo ingin saran luar. Prompt sudah memuat transkrip lengkap. Tawarkan tautan siap salin kepada pengguna. Sebelum membagikan, pengguna dapat menyamarkan nama, lokasi atau bagian pribadi pada salinan. Tidak ada pengiriman otomatis atau kewajiban memakai layanan luar.
 
-- CONSULT bawaan. Tulis consultation/konsep.json berisi empat string A, B, C dan rekomendasi. Simpan uraian lengkap setiap opsi. Sajikan tiga kartu konsep dan alasan pilihan terbaik. Tunggu pengguna memilih, menggabungkan atau memberi arah lain. Jangan menganggap rekomendasi sebagai persetujuan.
+- CONSULT hanya bila Romo memintanya (bukan bawaan). Tulis consultation/konsep.json berisi empat string A, B, C dan rekomendasi. Simpan uraian lengkap setiap opsi. Sajikan tiga kartu konsep dan alasan pilihan terbaik. Tunggu pengguna memilih, menggabungkan atau memberi arah lain. Jangan menganggap rekomendasi sebagai persetujuan.
 - AUTO. Timbang alternatif dan pilih sendiri. Catat konsep lengkap dan alasan lewat pilih dengan --otomatis.
 - DIRECTED. Pertahankan unsur yang diminta dan lengkapi detail terbuka. CUSTOM. Terjemahkan arahan bebas termasuk batasan dan larangan. Jika pengguna sudah memberi arah jelas, rekam langsung dengan pilih. Jika meminta konsultasi, gunakan CONSULT dengan --arahan sejak mulai.
 - Bila ada jawaban eksternal, simpan hanya yang benar-benar diterima di consultation/saran-claude.md, saran-gemini.md atau saran-chatgpt.md. Gunakan nama baru untuk susulan. Bandingkan bukti, beda pendapat, kelayakan dan konsekuensi. Ringkas dalam keputusan. Jangan menciptakan suara mayoritas.
@@ -114,7 +116,7 @@ Tambahkan ke setiap scene bidang string kamera, cahaya, akting serta objek frami
 
 ## 3–6 • Dari rancangan ke layar
 
-3. Antigravity memetakan aset per scene dan ID tokoh. Pisahkan bidang kedalaman, titik sendi, masker cahaya dan bayangan. Sediakan ruang di luar bingkai untuk gerakan. Periksa sudut diskret dan desain tangan. Untuk bidikan tanpa tokoh gunakan aksi benda dalam akting.
-4. Codex memakai satu timeline dan audio. Gunakan useVideoConfig untuk tata letak per ukuran, dengan framing dari storyboard. Daftarkan hanya ukuran terpilih di entry episode. CinematicCamera, ParallaxScene, FocusPull, CandleFlame, DivineLight dan FloatingDust tersedia di src/motion. Tempelkan sumber cahaya pada dunia adegan, gerakkan bayangan sesuai objek. Uji teknik baru terpisah melalui INOVASI. Hindari peregangan dan crop otomatis.
-5. Claude memeriksa setiap ukuran secara terpisah. Tonton juga tanpa suara untuk menguji cerita, lalu dengarkan tanpa gambar. Catat waktu, ukuran, masalah, dampak dan perbaikan. Periksa mata, sumbu, kontinuitas properti, arah bayangan, kedipan cahaya, kontras dan area aman.
-6. Codex menguji ulang per ukuran termasuk frame awal, perubahan dan akhir. Cantumkan setiap ukuran dalam qc.md beserta hasil dan batas uji. Master utama mengikuti nama lama. Tambahan memakai preview/preview-LEBARxTINGGI.mp4 dan final/video-LEBARxTINGGI.mp4 sesuai MULAI.md. Target MP4 H.264, AAC 48 kHz, 30 fps. Jangan membuat ukuran lain.
+3. Gambar: Codex membuat PNG dan Antigravity membuat SVG sesuai handoff/GAMBAR-CODEX-ANTIGRAVITY.md; Claude Code memetakan aset per scene dan ID tokoh. Pisahkan bidang kedalaman, titik sendi, masker cahaya dan bayangan. Sediakan ruang di luar bingkai untuk gerakan. Periksa sudut diskret dan desain tangan. Untuk bidikan tanpa tokoh gunakan aksi benda dalam akting.
+4. Claude Code memakai satu timeline dan audio. Gunakan useVideoConfig untuk tata letak per ukuran, dengan framing dari storyboard. Daftarkan hanya ukuran terpilih di entry episode. CinematicCamera, ParallaxScene, FocusPull, CandleFlame, DivineLight dan FloatingDust tersedia di src/motion. Tempelkan sumber cahaya pada dunia adegan, gerakkan bayangan sesuai objek. Uji teknik baru terpisah melalui INOVASI. Hindari peregangan dan crop otomatis.
+5. Claude Code memeriksa setiap ukuran secara terpisah. Tonton juga tanpa suara untuk menguji cerita, lalu dengarkan tanpa gambar. Catat waktu, ukuran, masalah, dampak dan perbaikan. Periksa mata, sumbu, kontinuitas properti, arah bayangan, kedipan cahaya, kontras dan area aman.
+6. Claude Code menguji ulang per ukuran termasuk frame awal, perubahan dan akhir. Cantumkan setiap ukuran dalam qc.md beserta hasil dan batas uji. Master utama mengikuti nama lama. Tambahan memakai preview/preview-LEBARxTINGGI.mp4 dan final/video-LEBARxTINGGI.mp4 sesuai MULAI.md. Target MP4 H.264, AAC 48 kHz, 30 fps. Jangan membuat ukuran lain.

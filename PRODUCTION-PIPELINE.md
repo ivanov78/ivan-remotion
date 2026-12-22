@@ -1,5 +1,22 @@
 # Renungan Production Pipeline
 
+## ALUR BAKU (berlaku; mengalahkan semua bagian lain di dokumen ini)
+
+Alur ini diambil dari episode yang berhasil (Piring, Pintu, Tombol hapus, Rem, Cabut label, Santo Yosef). Jangan merancang alur baru. Yang boleh bervariasi hanya isi gerak: transisi bertema cerita, gerak SVG, efek kata, kamera menembus benda, klip Flow. Brand tetap.
+
+1. **Mode DIRECTED langsung.** Arahan singkat Romo cukup (templat, ukuran, konsep). Tanpa dialog tiga konsep dan tanpa menunggu pilihan, kecuali Romo memintanya. Mode teks mengikuti arahan Romo per episode.
+2. **Claude Code mengerjakan semua tahap**: 1, 1B, 2, manifest, visual.md, cek, serah, komposisi, render, QC, tahap 4 sampai 6. Catat pelaksana dengan `pipeline/pelaksana.mjs ID TAHAP "Claude Code"`.
+3. **Codex dan Antigravity hanya menggambar.** Codex membuat PNG transparan, Antigravity membuat SVG (viewBox 1000x1000, ID gerak, tanpa teks, skrip atau bitmap). Mereka tidak menyusun storyboard, manifest atau serah, dan tidak mendapat prompt giliran pipeline. Semua permintaan gambar ditulis di `handoff/GAMBAR-CODEX-ANTIGRAVITY.md`: Blok A untuk Codex (lembar tokoh dan sekitar 10 PNG), Blok B untuk Antigravity (5 sampai 9 SVG).
+4. **Urutan.** Tahap 1, 1B, 2, lalu tulis GAMBAR-CODEX-ANTIGRAVITY.md. Setelah PNG dan SVG tiba, Claude Code mengisi manifest dan visual.md lalu serah tahap 3. Siapkan 5 gambar hijau 1080x1920 (#00B140) di `OUTPUT-REMOTION/flow-NAMA/` beserta `prompt-flow.txt`. Romo membuat 5 klip di Google Flow. Klip disalin ke `kartun/sekali/NN.mp4` (NN = nomor PNG). Lalu render Tokoh Hidup: `node REMOTION/renungan/tokoh-hidup.mjs ID --rev th-r01 --render`.
+5. **Tahap 4, 5, 6** oleh Claude Code (pratinjau, tinjauan, QC dan kredit). Final disalin ke `OUTPUT-REMOTION/SIAP POSTING/NAMA-final.mp4` (COPYFILE_EXCL). Folder SUDAH POSTING diisi Romo.
+6. **Setiap prompt yang harus Romo salin ditampilkan utuh di chat dalam blok kode**, bukan hanya ditautkan ke berkas.
+7. **Setiap tahap selesai dicatat di akhir `REMOTION/CATATAN.md`**: tanggal, pelaksana, hasil, batas uji.
+8. Berkas yang sudah diserahkan terkunci hash. Jangan diubah. Revisi ditaruh di berkas berakhiran `-revisi` dan dijelaskan di BACA-DULU.md. Jangan memalsukan bukti serah.
+9. SFX lembut -38 LUFS, tidak dinaikkan. Pelita baku tidak diubah. Tokoh Hidup belum ditawarkan sebagai baku sebelum Romo menyetujui.
+10. Jangan mengirim bahan ke layanan luar atau menerbitkan tanpa arahan Romo. Laporkan jujur apa yang belum diuji (audio belum didengar, gerak penuh belum ditonton).
+
+Bagian di bawah ini adalah rujukan teknis perintah. Bila ada yang bertentangan dengan alur baku di atas (CONSULT, tiga konsep, tabel giliran Codex/Antigravity, KINETIC selektif wajib), alur baku yang berlaku.
+
 ## Tipografi per episode
 
 Untuk memilih teks sejak awal gunakan salah satu contoh dari KONTEN. Perintah ini memanggil pipeline.mjs mulai dan mencatat TEKS di brief/arah.json. Opsi format, audio, JSON dan mode kreatif tetap berlaku. Tanpa opsi teks gunakan perintah mulai biasa.
@@ -8,9 +25,9 @@ Untuk memilih teks sejak awal gunakan salah satu contoh dari KONTEN. Perintah in
     node REMOTION/renungan/pipeline/teks.mjs --teks=NONE --mode=AUTO
     node REMOTION/renungan/pipeline/teks.mjs --teks=CUSTOM "--arahan=Hanya pertanyaan akhir, huruf gading tanpa gerak"
 
-Pilihan teks saja tetap memakai CONSULT. Tambahan arahan gaya mengikuti aturan DIRECTED kecuali mode disebut eksplisit. Tujuh pilihan dan cara menguji tercantum di KREATIF.md.
+Pilihan teks mengikuti arahan Romo dan tetap DIRECTED. Tujuh pilihan dan cara menguji tercantum di KREATIF.md.
 
-Untuk renungan baru, konsultasi mengusulkan caption hook melalui KINETIC selektif. Dari analisis audio sampai QC, ikuti bagian “Caption hook untuk renungan baru” di KREATIF.md. Simpan teks dan waktu yang disetujui bersama pilihan kreatif. Preferensi per episode tetap diutamakan.
+Tanpa arahan teks, pakai caption biasa dengan efek kata pada titik balik seperti episode terakhir. KINETIC selektif hanya bila Romo memintanya. Preferensi per episode diutamakan.
 
 ## Dashboard dan perpindahan giliran
 
@@ -19,15 +36,15 @@ Katakan **“Tampilkan dashboard renungan aktif”** atau jalankan dari KONTEN
     node REMOTION/renungan/pipeline.mjs dashboard
     node REMOTION/renungan/pipeline.mjs dashboard ID
 
-Untuk beberapa episode gunakan status lalu pilih ID. Dashboard memeriksa bukti dan menampilkan giliran terkini di terminal. Setiap serah dan pilih menyimpan salinan laporan saat itu di handoff/laporan-N.md. Salin hanya blok prompt ke chat penerima yang punya akses KONTEN. Sesudah tahap 1 Codex tetap menangani 1B. Dalam CONSULT sesudah konsep.json tersedia, tampilkan dashboard dan tunggu pengguna. Sesudah tahap 6 tampilkan hasil lokal tanpa mengirim ke aplikasi lain. Kolom penanggung jawab menunjukkan pembagian peran standar. Catatan serah menyebut pelaksana aktual dan batas pemeriksaan. Bila pelaksananya berbeda dari peran standar, jalankan sesudah serah `node REMOTION/renungan/pipeline/pelaksana.mjs ID TAHAP "Claude Code"`; nama itu tersimpan di handoff dan tampil di dashboard.
+Untuk beberapa episode gunakan status lalu pilih ID. Dashboard memeriksa bukti dan menampilkan giliran terkini di terminal. Setiap serah dan pilih menyimpan salinan laporan saat itu di handoff/laporan-N.md. Prompt gambar untuk Codex dan Antigravity ditampilkan utuh di chat. Sesudah tahap 6 tampilkan hasil lokal tanpa mengirim ke aplikasi lain. Kolom penanggung jawab di dashboard memakai pembagian lama; pelaksana sebenarnya Claude Code. Catatan serah menyebut pelaksana aktual dan batas pemeriksaan. Setelah tiap serah, jalankan sesudah serah `node REMOTION/renungan/pipeline/pelaksana.mjs ID TAHAP "Claude Code"`; nama itu tersimpan di handoff dan tampil di dashboard.
 
 ## Memilih gaya dan ukuran
 
-Ikuti [panduan kreatif](KREATIF.md). Tahap 1B bagian dari giliran Codex. Sesudah serah 1, Codex langsung menggunakan [prompt konsultasi](SARAN-AI.md) yang sudah terisi di consultation/PROMPT-SARAN-AI.md. Dalam CONSULT tunggu pilihan pengguna sebelum menyerahkan ke Claude. Untuk menjeda dan membuka lagi gunakan lanjut ID. Pilih sekali dengan pilih ID "keputusan". Saran luar opsional.
+Ikuti [panduan kreatif](KREATIF.md). Tahap 1B dikerjakan Claude Code langsung dari arahan Romo, lalu dicatat dengan pilih ID "keputusan". [Prompt konsultasi](SARAN-AI.md) dan saran luar opsional, hanya bila Romo memintanya.
 
 | Katakan kepada asisten | Opsi setelah mulai |
 |---|---|
-| Mulai renungan baru | CONSULT, hanya 9:16 |
+| Mulai renungan baru | DIRECTED, 9:16 |
 | Pilihkan sendiri konsep, semua format | --mode=AUTO --format=semua |
 | Kartun hangat sinematik, lebar saja | --format=16:9 "--arahan=Kartun hangat sinematik" |
 | Tawarkan tiga konsep Manggarai, vertikal dan persegi | --mode=CONSULT --format=9:16,1:1 "--arahan=Lingkungan Manggarai" |
@@ -40,17 +57,17 @@ Ukuran pertama adalah utama. Pilihan semua mencakup 9:16, 16:9, 1:1 dan 4:5. Gun
 
 Letakkan satu audio di [PROJECTS/MASUK](PROJECTS/MASUK/). Bila tersedia, beri JSON nama dasar yang sama. Anda juga bisa memberikan jalur audio dan JSON langsung dalam percakapan. Gunakan rekaman narasi terpisah bila ada.
 
-| Giliran | Katakan kepada asisten | Hasil |
+| Tahap | Katakan kepada asisten | Hasil (pelaksana: Claude Code; Codex dan Antigravity hanya gambar) |
 | --- | --- | --- |
-| 1 · Codex | **Mulai renungan baru.** | Master suara, peta ducking, waktu kata dan catatan |
-| 1B · Codex | **Pilih B dengan akhir A.** | Konsep, prompt siap salin dan keputusan kreatif |
-| 2 · Claude AI | **Lanjutkan renungan aktif.** | Storyboard dan arah kreatif |
-| 3 · Antigravity | **Lanjutkan renungan aktif.** | Visual, lapisan dan manifest |
-| 4 · Codex | **Lanjutkan renungan aktif.** | Komposisi dan pratinjau |
-| 5 · Claude AI | **Lanjutkan renungan aktif.** | Evaluasi bertimestamp |
-| 6 · Codex | **Lanjutkan renungan aktif.** | Master, QC dan kredit |
+| 1 | **Mulai renungan baru.** | Master suara, peta ducking, waktu kata dan catatan |
+| 1B | **Pilih B dengan akhir A.** | Konsep, prompt siap salin dan keputusan kreatif |
+| 2 | **Lanjutkan renungan aktif.** | Storyboard dan arah kreatif |
+| 3 (gambar dari Codex dan Antigravity) | **Lanjutkan renungan aktif.** | Visual, lapisan dan manifest |
+| 4 | **Lanjutkan renungan aktif.** | Komposisi dan pratinjau |
+| 5 | **Lanjutkan renungan aktif.** | Evaluasi bertimestamp |
+| 6 | **Lanjutkan renungan aktif.** | Master, QC dan kredit |
 
-Sebut ID bila beberapa episode aktif. Contoh “Lanjutkan damai-12ab34cd”. Tiga aplikasi berbagi berkas jika masing-masing memiliki akses ke folder KONTEN. Pipeline tidak membuka aplikasi lain atau mengirim data. Untuk asisten tanpa akses berkas, berikan brief dan materi yang relevan melalui saluran yang Anda pilih. Asisten lokal dapat menyimpan jawaban yang diterima serta menjalankan pemeriksaan dan serah terima. Catat siapa yang benar-benar bekerja. Untuk bekerja di satu aplikasi saja, minta asisten yang sama menjalankan peran berurutan dan mencatat batas evaluasi independen.
+Sebut ID bila beberapa episode aktif. Contoh “Lanjutkan damai-12ab34cd”. Pipeline tidak membuka aplikasi lain atau mengirim data. Codex dan Antigravity hanya menerima Blok A dan B dari GAMBAR-CODEX-ANTIGRAVITY.md dan mengembalikan gambar. Claude Code menyimpan hasilnya, menjalankan pemeriksaan dan serah terima, dan mencatat batas evaluasi (tinjauan tahap 5 bukan evaluasi independen).
 
 ## Petunjuk asisten
 
@@ -64,7 +81,7 @@ Baca AGENTS.md di KONTEN dan REMOTION. Periksa git status serta HANDOFF. Dari KO
     node REMOTION/renungan/pipeline.mjs cek ID
     node REMOTION/renungan/pipeline.mjs serah ID 1 "Codex memeriksa sambungan dan nama. Catatan ada di audio/catatan.md."
 
-Ganti ID dan nomor tahap dengan nilai nyata. lanjut menampilkan prompt saat ini. cek memeriksa struktur keluaran. serah mengulangi cek dan menulis bukti tahap baru termasuk hash. Gunakan catatan aktual. Selalu ikuti brief/MASTER-PROMPT.md dan brief/QUALITY-STANDARD.md milik episode. Beri tahu pengguna asisten berikutnya dan ID. Satu tahap dipegang satu asisten. Gunakan REMOTION/HANDOFF.md untuk menandai pemilik sebelum bekerja. Bukti tidak dapat menilai mutu artistik dan tidak menggantikan ulasan.
+Ganti ID dan nomor tahap dengan nilai nyata. lanjut menampilkan prompt saat ini. cek memeriksa struktur keluaran. serah mengulangi cek dan menulis bukti tahap baru termasuk hash. Gunakan catatan aktual. Selalu ikuti brief/MASTER-PROMPT.md dan brief/QUALITY-STANDARD.md milik episode. Beri tahu pengguna asisten berikutnya dan ID. Claude Code memegang semua tahap. Gunakan REMOTION/HANDOFF.md bila Codex atau Antigravity sedang mengerjakan gambar. Bukti tidak dapat menilai mutu artistik dan tidak menggantikan ulasan.
 
 ## Pilihan saat memulai
 

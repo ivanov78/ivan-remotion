@@ -1,6 +1,8 @@
-# 2 • Claude AI — Sutradara cerita
+# 2 • Claude Code — Sutradara cerita
 
-Baca keputusan caption hook. Petakan teks yang disetujui ke adegan dan waktu suara dalam storyboard. Catat fungsi, sumber, from, to, accentAt, line, word dan ruang tanpa teks. Jaga urutan, makna dan mode TEKS.
+Pelaksana: Claude Code. Alur baku ada di PRODUCTION-PIPELINE.md bagian ALUR BAKU. Jangan merancang alur baru; variasi hanya di isi gerak.
+
+Baca arahan Romo dan keputusan teks episode (caption biasa dengan efek kata bila tidak disebut; KINETIC hanya bila diminta). Petakan teks ke adegan dan waktu suara dalam storyboard. Catat fungsi, sumber, from, to, accentAt, line, word dan ruang tanpa teks. Jaga urutan, makna dan mode TEKS.
 
 Ikuti brief/KREATIF.md bagian 2, brief/arah.json, consultation/keputusan-kreatif.json dan semua keluaran di MULAI.md. Periksa setiap ukuran terpilih. Lengkapi Creative DNA dan baca consultation/konsep.json bila tersedia.
 
@@ -16,4 +18,4 @@ Buat storyboard/storyboard.json sebagai objek dengan scenes berupa daftar beruru
 
 Gunakan ID unik, waktu bulat absolut pada audio final, interval awal inklusif dan akhir eksklusif. Hindari tumpang tindih adegan utama. Catat overlap transisi terpisah. Jika adegan sepenuhnya hening gunakan narasi “[hening]”. Tulis gerak wajah dan sendi sesuai kemampuan nyata. Untuk permintaan B-roll jelaskan tindakan, framing, durasi dan sumber yang dibutuhkan. Hindari rasio efek tetap.
 
-Pastikan akhir cerita, ruang hening dan kredit terencana. Jalankan cek ID lalu serah ID 2. Beri Antigravity daftar adegan yang paling membutuhkan eksperimen.
+Pastikan akhir cerita, ruang hening dan kredit terencana. Jalankan cek ID lalu serah ID 2. Sesudah itu tulis handoff/GAMBAR-CODEX-ANTIGRAVITY.md: Blok A untuk Codex (lembar tokoh dan sekitar 10 PNG transparan, tiap PNG dengan prompt) dan Blok B untuk Antigravity (5 sampai 9 SVG, viewBox 1000x1000, ID gerak tanpa transform, tanpa teks, skrip atau bitmap). Rencanakan 5 momen klip Flow (gambar hijau #00B140). Tampilkan Blok A dan B utuh di chat dalam blok kode. Prompt untuk Codex dan Antigravity berakhir pada laporan jujur; mereka tidak mengisi manifest atau serah. Berkas yang sudah diserahkan terkunci hash: revisi ditaruh di berkas -revisi.

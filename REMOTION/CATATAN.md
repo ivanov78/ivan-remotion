@@ -587,3 +587,24 @@ Lembar acuan tiga tokoh dan sembilan pose PNG transparan selesai untuk `piring-y
 
 ## 2026-12-22 — piring yang pecah
 Tokoh Hidup th-r01 final di OUTPUT-REMOTION/SIAP POSTING/piring-yang-pecah-final.mp4. Transisi baru pecah dan kintsugi, gerak 7 SVG baru. Pelajaran: efekKata "retak" menutupi huruf caption, hindari; caption dari transkrip berkutip dibersihkan lewat "koreksi" di adegan.json.
+
+## 2026-12-22 · Codex · Santo Yosef · bagian A tahap 3
+
+Dua lembar acuan dan 17 PNG transparan selesai. Seluruh PNG lulus pemeriksa Tokoh Hidup pada 1000 dan 1600 px dan ditinjau pada latar krem dan gelap. Framing, gerak, audio dan ponsel fisik belum diuji. Rincian dan batas kemunculan ayah ada di `PROJECTS/santo-yosef-e07a24d5/handoff/laporan-gambar.md`. Claude Code memegang kelengkapan dan serah tahap 3.
+
+## 2026-12-22 · Claude Code · Santo Yosef · tahap 1, 1B, 2 dan 3
+
+Episode `santo-yosef-e07a24d5` (80,1 d, 9:16, Tokoh Hidup). Konsep A "Tangan Yosef" dipilih Romo; ayah masa kini muncul di akhir; transisi baru serut-kayu (belum dibuat di Episode.tsx). Tahap 1, 1B, 2 dan 3 dikerjakan dan diserahkan Claude Code; Codex hanya 17 PNG, Antigravity hanya 9 SVG (laporan jujur di `handoff/laporan-gambar.md` dan `handoff/laporan-svg.md`). Storyboard yang berlaku: `storyboard/storyboard-revisi.json` (storyboard.json lama terkunci hash serah 2; lihat `storyboard/BACA-DULU.md`). Peta PNG Codex ke adegan ada di `assets/visual.md`. Lima gambar hijau dan prompt Flow di `OUTPUT-REMOTION/flow-santo-yosef` (01, 05, 09, 15, 21). Pelajaran pagi ini: sempat memakai alur CONSULT dari AGENTS.md alih-alih alur DIRECTED episode kemarin, lalu dikembalikan. Menunggu 5 klip Flow di `kartun/sekali/` (01, 05, 09, 15, 21.mp4). Belum dirender; audio belum didengar manusia; mode teks (caption biasa atau kinetik selektif) belum dipilih Romo.
+
+## 2026-12-22 · Claude Code · Santo Yosef tahap 4 sampai 6, render, dan revisi dokumen
+
+- Render Tokoh Hidup th-r02 (85,6 detik, 1080x1920, -16,6 LUFS). Transisi baru `serutkayu`, gerak 9 SVG baru di Episode.tsx. Final disalin ke OUTPUT-REMOTION/SIAP POSTING/santo-yosef-final.mp4. Tahap 4, 5, 6 diserahkan.
+- Batas uji: audio belum didengar, gerak penuh belum ditonton manusia. Sisa masalah: kain putih dari perapian-kain.svg tampak seperti papan kecil di atas api.
+- Dokumen lama direvisi atas perintah Romo: bagian "ALUR BAKU" ditambah di PRODUCTION-PIPELINE.md (tabel giliran diubah), catatan penunjuk di AGENTS.md, GEMINI.md, MASTER-PROMPT.md, SERAH-TERIMA, KREATIF.md, SARAN-AI.md, PROJECTS/README.md, REMOTION/AGENTS.md, .github/copilot-instructions.md; CLAUDE.md diganti dua kalimat. Isi lama di bawahnya tidak dihapus.
+- Pembersihan isi lama menyusul di entri yang sama: AGENTS.md, GEMINI.md, MASTER-PROMPT.md, KREATIF.md, SARAN-AI.md, PROJECTS/README.md, SERAH-TERIMA dan PRODUCTION-PIPELINE.md sudah ditulis ulang (CONSULT, tiga konsep, giliran Codex/Antigravity dihapus). Belum: prompts/01..06 dan INOVASI/README.md (salinan di brief/ terkunci hash).
+
+## 2026-12-22 · Claude Code · PROMPTS/01..06 ditulis ulang
+
+- Judul dan isi enam prompt tahap kini menyebut Claude Code sebagai pelaksana. Nama berkas tidak diubah karena dipakai pipeline. Tahap 2 menulis GAMBAR-CODEX-ANTIGRAVITY.md; tahap 3 memetakan PNG dan SVG serta menyiapkan prompt Flow; tahap 4 memakai tokoh-hidup.mjs th-r01; tahap 6 menyalin ke SIAP POSTING.
+- Uji: kreatif.test.mjs lulus (simulasi tahap 1–6); cek santo-yosef tanpa galat. Proyek lama tetap memakai salinan prompt lama di brief/-nya sendiri; hanya episode baru memakai teks baru.
+- INOVASI/README.md ikut ditulis ulang (percobaan dikerjakan Claude Code; Codex PNG, Antigravity SVG).

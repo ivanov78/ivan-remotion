@@ -1,5 +1,7 @@
 # Panduan bersama untuk asisten AI
 
+> **Alur baku berlaku**: baca bagian "ALUR BAKU" di PRODUCTION-PIPELINE.md. Claude Code mengerjakan semua tahap; Codex dan Antigravity hanya menggambar PNG dan SVG; mode DIRECTED langsung; jangan membuat alur baru; variasi hanya di isi gerak.
+
 Berlaku untuk Claude Code, Codex, dan Antigravity di proyek ini.
 
 Untuk episode baru atau perintah melanjutkan produksi, baca [panduan induk](../AGENTS.md) dan [alur enam tahap](../PRODUCTION-PIPELINE.md). Gunakan entry per episode dan folder privat PROJECTS. Petunjuk scenes.tsx dan transkrip bersama di bawah berlaku untuk pemeliharaan komposisi lama. Uji gaya baru melalui [laboratorium inovasi](../INOVASI/README.md).
