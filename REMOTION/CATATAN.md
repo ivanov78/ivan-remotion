@@ -608,3 +608,23 @@ Episode `santo-yosef-e07a24d5` (80,1 d, 9:16, Tokoh Hidup). Konsep A "Tangan Yos
 - Judul dan isi enam prompt tahap kini menyebut Claude Code sebagai pelaksana. Nama berkas tidak diubah karena dipakai pipeline. Tahap 2 menulis GAMBAR-CODEX-ANTIGRAVITY.md; tahap 3 memetakan PNG dan SVG serta menyiapkan prompt Flow; tahap 4 memakai tokoh-hidup.mjs th-r01; tahap 6 menyalin ke SIAP POSTING.
 - Uji: kreatif.test.mjs lulus (simulasi tahap 1–6); cek santo-yosef tanpa galat. Proyek lama tetap memakai salinan prompt lama di brief/-nya sendiri; hanya episode baru memakai teks baru.
 - INOVASI/README.md ikut ditulis ulang (percobaan dikerjakan Claude Code; Codex PNG, Antigravity SVG).
+
+## 2026-12-22 · Claude Code · Harga sebuah nama · tahap 1, 1B, 2
+
+- ID harga-sebuah-nama-844b6a95, 65,0 detik, 1080x1920, Tokoh Hidup, DIRECTED langsung. Tahap 1 (audio -17,1 LUFS, tanpa potongan), 1B (konsep A "Yang Tinggal"), 2 (16 adegan) diserahkan. Pelaksana ketiganya Claude Code.
+- handoff/GAMBAR-CODEX-ANTIGRAVITY.md ditulis: Blok A Codex (lembar tokoh + 10 PNG), Blok B Antigravity (9 SVG). Menunggu gambar. Klip Flow s01, s07, s10, s13, s16.
+- Batas: audio belum didengar; storyboard dari transkrip.
+
+## 2026-12-22 · Claude Code · Harga sebuah nama · tahap 3 dan persiapan render
+
+- Codex: 10 PNG + 2 lembar. Antigravity: 9 SVG (laporan-svg.md tidak ditulis; XML, ID, keamanan diperiksa Claude Code). Manifest dan visual.md ditulis, tahap 3 diserahkan.
+- Gambar hijau Flow di OUTPUT-REMOTION/flow-harga-sebuah-nama/ untuk s01, s07, s10, s13, s16. Klip ditunggu di PROJECTS/.../kartun/sekali/ (01, 07, 10, 13, 16).
+- Episode.tsx: transisi baru lampu, mobil, cat dan gerak 9 SVG baru (rumah, mobil, lemari, kursi, amplop, meja makan, pintu kunjungan, kardus, cahaya nama). tsc hanya galat lama maria/scenesB.tsx. adegan.json 16 adegan siap; tokoh-hidup.mjs menyiapkan th-r01 tanpa galat. Render belum.
+- PRODUCTION-PIPELINE.md dan PROMPTS/03: klip dinamai nomor adegan, bukan nomor PNG.
+
+## 2026-12-22 · Claude Code · Harga sebuah nama · render th-r01, tahap 4 sampai 6
+
+- Render th-r01 selesai: 70,49 s, 1080x1920, -16,6 LUFS, peak -4,4 dBFS, dekode tanpa galat. Tahap 4, 5, 6 diserahkan. Final: OUTPUT-REMOTION/SIAP POSTING/harga-sebuah-nama-final.mp4 (hash cocok dengan final/video.mp4).
+- Transisi baru lampu, mobil, cat; gerak 9 SVG baru.
+- Pelajaran render: jangan menjalankan dua tokoh-hidup.mjs bersamaan untuk ID yang sama (keduanya menghapus public/produksi/ID/klip lalu berebut). Satu perintah saja; arahkan keluaran ke berkas log dan baca galat aslinya, jangan hanya tail. Bila folder klip/sekali/NN rusak, hapus foldernya lalu jalankan ulang.
+- Batas: audio belum didengar, gerak penuh belum ditonton manusia. Saran opsional: rumah s02 tertutup keluarga, pintu s10 sebagian tertutup.

@@ -12,7 +12,7 @@ export type Potong = { startMs: number; endMs: number; kata: Kata[] };
 export type Klip = { dir: string; sekali?: boolean; bolak?: boolean; n: number; x: number; y: number; w: number; h: number };
 export type Gambar = { file: string; w: number; h: number; jenis: "tokoh" | "separuh" | "benda"; klip?: Klip };
 export type Efek = "motes" | "rays" | "hati" | "bulu";
-export type Transisi = "tirai" | "lingkar" | "pita" | "hati" | "payung" | "tetes" | "sobek" | "hapus" | "serut" | "koran" | "pintu" | "bulu" | "cahaya" | "piring" | "taplak" | "tuang" | "pesan" | "beku" | "uap" | "angin" | "daun" | "tunas" | "film" | "glitch" | "buku" | "bola" | "kabut" | "riak" | "tabrak" | "lensa" | "geser" | "piksel" | "nada" | "polaroid" | "tembus" | "ketuk" | "aduk" | "jahit" | "label" | "rem" | "pecah" | "kintsugi" | "serutkayu" | "tanpa";
+export type Transisi = "tirai" | "lingkar" | "pita" | "hati" | "payung" | "tetes" | "sobek" | "hapus" | "serut" | "koran" | "pintu" | "bulu" | "cahaya" | "piring" | "taplak" | "tuang" | "pesan" | "beku" | "uap" | "angin" | "daun" | "tunas" | "film" | "glitch" | "buku" | "bola" | "kabut" | "riak" | "tabrak" | "lensa" | "geser" | "piksel" | "nada" | "polaroid" | "tembus" | "ketuk" | "aduk" | "jahit" | "label" | "rem" | "pecah" | "kintsugi" | "serutkayu" | "lampu" | "mobil" | "cat" | "tanpa";
 // Benda SVG bergerak (payung, hujan, genangan, lampu...). svg = teks berkas; x,y = titik tengah di kanvas 1080x1920; w = lebar.
 export type Benda = { file: string; svg: string; x: number; y: number; w: number; h: number; lapisan?: "belakang" | "depan"; opa?: [number, number]; zoom?: [number, number]; geser?: [number, number]; rot?: number; tulis?: [number, number]; gosok?: number; getar?: number; buram?: number };
 // Foto asli sebagai adegan. mode "kartu": kartu berbingkai di atas latar foto yang sama (buram, dilunakkan krem). mode "penuh": memenuhi layar.
@@ -327,7 +327,7 @@ const ease = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 
 const HATI = "M12 21 C 4 14, 2 9.5, 5.5 6.5 C 8 4.5, 11 5.5, 12 8 C 13 5.5, 16 4.5, 18.5 6.5 C 22 9.5, 20 14, 12 21 Z";
 const Peralihan = ({ jenis, lf, warnaLega, judul }: { jenis: Transisi; lf: number; warnaLega: string; judul?: string }) => {
   // lf: bingkai relatif terhadap batas adegan (negatif sebelum, positif sesudah)
-  const DUR: Record<string, [number, number]> = { koran: [6, 15], pintu: [8, 17], bulu: [9, 15], cahaya: [7, 15], piring: [9, 17], taplak: [8, 15], tuang: [10, 18], pesan: [9, 15], beku: [10, 18], uap: [9, 17], angin: [9, 16], daun: [10, 19], tunas: [10, 18], film: [8, 15], glitch: [7, 13], buku: [10, 16], bola: [10, 17], kabut: [10, 18], riak: [9, 17], tabrak: [5, 12], lensa: [9, 14], geser: [8, 13], piksel: [8, 13], nada: [9, 15], polaroid: [10, 16], tembus: [6, 10], ketuk: [8, 14], aduk: [10, 16], jahit: [12, 15], label: [10, 14], rem: [9, 13], pecah: [8, 16], kintsugi: [12, 16], serutkayu: [10, 16] };
+  const DUR: Record<string, [number, number]> = { koran: [6, 15], pintu: [8, 17], bulu: [9, 15], cahaya: [7, 15], piring: [9, 17], taplak: [8, 15], tuang: [10, 18], pesan: [9, 15], beku: [10, 18], uap: [9, 17], angin: [9, 16], daun: [10, 19], tunas: [10, 18], film: [8, 15], glitch: [7, 13], buku: [10, 16], bola: [10, 17], kabut: [10, 18], riak: [9, 17], tabrak: [5, 12], lensa: [9, 14], geser: [8, 13], piksel: [8, 13], nada: [9, 15], polaroid: [10, 16], tembus: [6, 10], ketuk: [8, 14], aduk: [10, 16], jahit: [12, 15], label: [10, 14], rem: [9, 13], pecah: [8, 16], kintsugi: [12, 16], serutkayu: [10, 16], lampu: [9, 16], mobil: [8, 14], cat: [9, 15] };
   const TUT = DUR[jenis]?.[0] ?? TUTUP;
   const BUK = DUR[jenis]?.[1] ?? BUKA;
   if (jenis === "tanpa" || lf < -TUT || lf > BUK) return null;
@@ -1172,6 +1172,54 @@ const Peralihan = ({ jenis, lf, warnaLega, judul }: { jenis: Transisi; lf: numbe
               <div style={{ position: "absolute", top: 0, bottom: 0, [dari < 0 ? "right" : "left"]: 0, width: 90, background: "#FFF6EA", borderLeft: dari < 0 ? "5px solid #2B1D18" : "none", borderRight: dari < 0 ? "none" : "5px solid #2B1D18" }} />
             </div>
           );
+        })}
+      </AbsoluteFill>
+    );
+  }
+  if (jenis === "lampu") {
+    // lampu menyala: lingkaran cahaya hangat membesar dari titik jendela, beberapa bintik lampu menyala satu per satu
+    const r = tutup ? p * 2300 : 2300 * (1 - p);
+    return (
+      <AbsoluteFill style={{ overflow: "hidden", pointerEvents: "none" }}>
+        <div style={{ position: "absolute", left: 270 - r, top: 1130 - r, width: r * 2, height: r * 2, borderRadius: "50%", background: "radial-gradient(circle at 50% 50%, #FFF1BF 0 12%, #F8CE6B 30%, #E8A04A 60%, #8A5A36 100%)", boxShadow: "0 0 120px 40px rgba(248,206,107,0.55)" }} />
+        {[[200, 1050], [330, 1100], [250, 1210], [420, 1000], [160, 1190]].map(([x, y], i) => {
+          const on = Math.min(1, Math.max(0, (p - i * 0.1) * 6));
+          return <div key={i} style={{ position: "absolute", left: x - 26, top: y - 34, width: 52, height: 68, borderRadius: 8, background: "#FFF1BF", border: "5px solid #2B1D18", opacity: tutup ? on : 1 - on, boxSizing: "border-box" }} />;
+        })}
+      </AbsoluteFill>
+    );
+  }
+  if (jenis === "mobil") {
+    // mobil lewat: mobil biru melintas dari kiri ke kanan dan menarik tirai warna di belakangnya
+    const x = -460 + p * 1980;
+    return (
+      <AbsoluteFill style={{ overflow: "hidden", pointerEvents: "none" }}>
+        <div style={{ position: "absolute", top: 0, bottom: 0, background: "#2F4F6A", left: tutup ? 0 : x + 360, width: tutup ? Math.max(0, x + 360) : 1080 }} />
+        <svg viewBox="0 0 460 220" width={460} height={220} style={{ position: "absolute", left: x, top: 880 }}>
+          <path d="M20,150 L40,100 Q60,70 110,66 L300,66 Q360,70 392,110 L440,128 Q452,134 452,150 L452,170 L20,170 Z" fill="#5F82AB" stroke="#2B1D18" strokeWidth="7" strokeLinejoin="round" />
+          <path d="M120,76 L290,76 Q340,80 366,112 L110,112 Z" fill="#CFE3F2" stroke="#2B1D18" strokeWidth="5" strokeLinejoin="round" />
+          <rect x="426" y="128" width="26" height="14" rx="4" fill="#FFF1BF" stroke="#2B1D18" strokeWidth="4" />
+          {[110, 360].map((cx) => (
+            <g key={cx} transform={`rotate(${x * 0.9} ${cx} 172)`}>
+              <circle cx={cx} cy={172} r={38} fill="#2B1D18" />
+              <circle cx={cx} cy={172} r={20} fill="#C9C2B5" stroke="#2B1D18" strokeWidth="4" />
+              <path d={`M${cx - 20},172 H${cx + 20} M${cx},152 V192`} stroke="#2B1D18" strokeWidth="5" />
+            </g>
+          ))}
+        </svg>
+      </AbsoluteFill>
+    );
+  }
+  if (jenis === "cat") {
+    // cat menyapu: pita cat hijau, krem, dan oker menyapu layar bergantian dengan ujung bulat seperti sapuan kuas lebar
+    const n = 6;
+    const warna = ["#7FA37A", "#F0E2C4", "#C98A4B", "#7FA37A", "#F0E2C4", "#C98A4B"];
+    return (
+      <AbsoluteFill style={{ overflow: "hidden", pointerEvents: "none" }}>
+        {Array.from({ length: n }, (_, i) => {
+          const q = Math.min(1, Math.max(0, (p - i * 0.07) / (1 - n * 0.07 + 0.07)));
+          const x = tutup ? -112 + 112 * q : 112 * q;
+          return <div key={i} style={{ position: "absolute", left: 0, top: (i * 100) / n - 0.3 + "%", width: "100%", height: 100 / n + 0.8 + "%", transform: `translateX(${x}%)`, background: warna[i], borderTop: "5px solid #2B1D18", borderBottom: "5px solid #2B1D18", borderRight: "5px solid #2B1D18", borderRadius: "0 120px 120px 0", boxSizing: "border-box" }} />;
         })}
       </AbsoluteFill>
     );
@@ -2220,6 +2268,77 @@ const cssBenda = (n: string, k: string, t: number, durT: number, tulis: number) 
   if (n === "cahaya-hangat") {
     s("#cahaya", `${fb}opacity:${(0.82 + 0.15 * sinp(t * 1.1)).toFixed(2)};transform:scale(${(1 + 0.05 * sinp(t * 0.9)).toFixed(3)});`);
     for (let i = 1; i <= 3; i++) s("#kilau" + i, `${fb}opacity:${(0.45 + 0.5 * Math.max(0, sinp(t * 1.5 + i * 2.1))).toFixed(2)};transform:scale(${(0.85 + 0.3 * Math.max(0, sinp(t * 1.5 + i * 2.1))).toFixed(3)});`);
+  }
+  if (n === "rumah-berganti") {
+    const on = Math.min(1, Math.max(0, (t - 0.3) / 1.1));
+    s("#jendela1", `opacity:${(0.25 + 0.75 * on * (0.94 + 0.06 * sinp(t * 7))).toFixed(2)};`);
+    s("#jendela2", `opacity:${(0.2 + 0.8 * Math.min(1, Math.max(0, (t - 0.7) / 1.1)) * (0.94 + 0.06 * sinp(t * 6 + 1))).toFixed(2)};`);
+    s("#lampu-teras", `${fb}opacity:${(0.6 + 0.4 * Math.min(1, Math.max(0, (t - 1.1) / 0.9))).toFixed(2)};`);
+    s("#cahaya", `${fb}opacity:${(0.3 + 0.55 * on + 0.08 * sinp(t * 2.3)).toFixed(2)};transform:scale(${(1 + 0.04 * sinp(t * 1.7)).toFixed(3)});`);
+    const sw = Math.min(1, Math.max(0, (t - 0.3) / 1.9));
+    s("#cat", `transform:translateX(${(sw * sw * (3 - 2 * sw) * 640).toFixed(0)}px);`);
+  }
+  if (n === "mobil-lewat") {
+    s("#badan", `transform:translateY(${(3 * sinp(t * 9)).toFixed(1)}px);`);
+    s("#roda1", `${fb}transform:rotate(${(t * 420).toFixed(0)}deg);`);
+    s("#roda2", `${fb}transform:rotate(${(t * 420).toFixed(0)}deg);`);
+    s("#lampu-depan", `${fb}opacity:${(0.85 + 0.15 * sinp(t * 3)).toFixed(2)};`);
+    s("#cahaya-lampu", `${fb}opacity:${(0.6 + 0.2 * sinp(t * 2.2)).toFixed(2)};`);
+    for (let i = 0; i < 3; i++) {
+      const ph = (t * 0.7 + i * 0.33) % 1;
+      s("#debu", `${fb}transform:translateX(${(-60 * ph).toFixed(0)}px);opacity:${(0.8 * (1 - ph)).toFixed(2)};`);
+    }
+  }
+  if (n === "lemari-baju") {
+    const buka = Math.min(1, Math.max(0, t / 0.9));
+    s("#pintu-kiri", `transform-box:fill-box;transform-origin:0% 50%;transform:scaleX(${(1 - 0.12 * (1 - buka) + 0.02 * sinp(t * 1.4)).toFixed(3)});`);
+    s("#pintu-kanan", `transform-box:fill-box;transform-origin:100% 50%;transform:scaleX(${(1 - 0.12 * (1 - buka) + 0.02 * sinp(t * 1.4 + 1)).toFixed(3)});`);
+    for (let i = 1; i <= 3; i++) {
+      const lepas = Math.min(1, Math.max(0, (t - 0.7 - i * 0.35) / 0.9));
+      s("#baju" + i, `transform-box:fill-box;transform-origin:50% 0%;transform:rotate(${((5 + 2 * i) * sinp(t * (1.5 + 0.3 * i) + i) * (1 - lepas)).toFixed(1)}deg) translate(${(60 * lepas * (i % 2 ? 1 : -1)).toFixed(0)}px,${(-170 * lepas * lepas).toFixed(0)}px);opacity:${(1 - lepas * 0.85).toFixed(2)};`);
+    }
+    s("#tumpukan", `${fb}opacity:${(1 - Math.min(1, Math.max(0, (t - 1.9) / 1.2)) * 0.5).toFixed(2)};`);
+  }
+  if (n === "kursi-jabatan") {
+    s("#kursi", `transform-box:fill-box;transform-origin:50% 100%;transform:rotate(${(3 * sinp(t * 0.9)).toFixed(2)}deg);`);
+    s("#plakat", `${fb}transform:scale(${(1 + 0.025 * sinp(t * 1.4)).toFixed(3)});`);
+    s("#cahaya", `${fb}opacity:${(0.7 + 0.15 * sinp(t * 2)).toFixed(2)};`);
+    s("#lampu-meja", `${fb}opacity:${(0.9 + 0.08 * sinp(t * 11) * sinp(t * 2.3)).toFixed(2)};`);
+    for (let i = 1; i <= 2; i++) s("#kertas" + i, `${fb}transform:translate(${(10 * sinp(t * 0.8 + i)).toFixed(0)}px,${(-6 * sinp(t * 1.1 + i * 2)).toFixed(0)}px) rotate(${(3 * sinp(t * 0.7 + i)).toFixed(1)}deg);`);
+  }
+  if (n === "amplop") {
+    const bk = Math.min(1, Math.max(0, (t - 0.2) / 0.9));
+    s("#tutup", `transform-box:fill-box;transform-origin:50% 0%;transform:scaleY(${(1 - 1.7 * bk).toFixed(3)});`);
+    s("#uang1", `${fb}transform:translate(${(8 * sinp(t * 1.2)).toFixed(0)}px,${(-40 * bk).toFixed(0)}px) rotate(${(-4 * bk).toFixed(1)}deg);`);
+    s("#uang2", `${fb}transform:translate(${(-8 * sinp(t * 1.1 + 1)).toFixed(0)}px,${(-70 * bk).toFixed(0)}px) rotate(${(5 * bk).toFixed(1)}deg);`);
+    s("#kilau", `${fb}opacity:${(0.5 + 0.5 * Math.abs(sinp(t * 2.6))).toFixed(2)};transform:scale(${(0.9 + 0.2 * sinp(t * 3)).toFixed(3)});`);
+  }
+  if (n === "meja-makan") {
+    s("#lampu", `transform-box:fill-box;transform-origin:50% 0%;transform:rotate(${(1.4 * sinp(t * 1.1)).toFixed(2)}deg);`);
+    s("#cahaya", `${fb}opacity:${(0.8 + 0.15 * sinp(t * 2.3) * sinp(t * 0.8 + 1)).toFixed(2)};transform:scale(${(1 + 0.03 * sinp(t * 1.5)).toFixed(3)});`);
+    for (let i = 1; i <= 3; i++) {
+      const ph = (t * 0.3 + i * 0.33) % 1;
+      s("#uap" + i, `${fb}transform:translate(${(16 * (i - 2) * ph).toFixed(0)}px,${(-130 * ph).toFixed(0)}px);opacity:${(Math.min(1, ph * 5) * (1 - ph)).toFixed(2)};`);
+    }
+  }
+  if (n === "pintu-kunjungan") {
+    const bk = Math.min(1, Math.max(0, (t - 0.3) / 1.2));
+    s("#pintu", `transform-box:fill-box;transform-origin:0% 50%;transform:scaleX(${(1 - 0.55 * bk * bk * (3 - 2 * bk)).toFixed(3)});`);
+    s("#cahaya-dalam", `${fb}opacity:${(0.4 + 0.5 * bk + 0.06 * sinp(t * 2.4)).toFixed(2)};transform:scale(${(1 + 0.05 * sinp(t * 1.6)).toFixed(3)});`);
+    s("#lampu-teras", `${fb}opacity:${(0.85 + 0.1 * sinp(t * 6) * sinp(t * 1.9)).toFixed(2)};`);
+    s("#keset", `${fb}transform:translateX(${(4 * sinp(t * 0.8)).toFixed(1)}px);`);
+  }
+  if (n === "tumpukan-kardus") {
+    s("#kardus1", `transform-box:fill-box;transform-origin:50% 100%;transform:rotate(${(1.2 * sinp(t * 1.3)).toFixed(2)}deg);`);
+    s("#kardus2", `transform-box:fill-box;transform-origin:50% 100%;transform:rotate(${(2 * sinp(t * 1.5 + 1)).toFixed(2)}deg);`);
+    s("#kardus3", `transform-box:fill-box;transform-origin:50% 100%;transform:rotate(${(3 * sinp(t * 1.7 + 2)).toFixed(2)}deg) translateX(${(6 * sinp(t * 1.1)).toFixed(0)}px);`);
+    s("#kunci", `${fb}transform:translateY(${(10 * Math.abs(sinp(t * 2.1))).toFixed(0)}px) rotate(${(12 * sinp(t * 2.1)).toFixed(0)}deg);`);
+    s("#debu", `${fb}transform:translate(${(14 * sinp(t * 0.7)).toFixed(0)}px,${(-30 * ((t * 0.15) % 1)).toFixed(0)}px);opacity:${(0.5 + 0.3 * sinp(t * 1.3)).toFixed(2)};`);
+  }
+  if (n === "cahaya-nama") {
+    s("#cahaya", `${fb}opacity:${(0.75 + 0.2 * sinp(t * 1.7)).toFixed(2)};transform:scale(${(1 + 0.06 * sinp(t * 1.2)).toFixed(3)});`);
+    s("#cincin", `${fb}opacity:${(0.5 + 0.35 * sinp(t * 1.4)).toFixed(2)};transform:scale(${(1 + 0.08 * sinp(t * 1.4)).toFixed(3)});`);
+    for (let i = 1; i <= 3; i++) s("#kilau" + i, `${fb}opacity:${(0.4 + 0.6 * Math.abs(sinp(t * (1.6 + 0.4 * i) + i))).toFixed(2)};transform:scale(${(0.8 + 0.3 * sinp(t * 2 + i)).toFixed(3)}) translateY(${(-20 * ((t * 0.2 + i * 0.3) % 1)).toFixed(0)}px);`);
   }
   return r.join("");
 };

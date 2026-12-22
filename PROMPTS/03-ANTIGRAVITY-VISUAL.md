@@ -12,7 +12,7 @@ Baca brief, storyboard dan catatan tahap 2. Gunakan REMOTION/ART-DIRECTION.md, K
 
 Salin dan petakan gambar yang tiba ke assets/ (PNG ke kartun/, SVG ke svg/). Bila nomor PNG berbeda dari storyboard, petakan di visual.md; jangan minta ulang bila bisa dipakai. Gunakan ID karakter tetap, sudut, busana dan skala yang konsisten. Pisahkan bidang latar, wajah, mata, anggota tubuh dan properti. Tuliskan pusat rotasi dan viewBox SVG. Gunakan gambar tanpa skrip aktif. Periksa lisensi dan akses sumber. Untuk B-roll yang belum tersedia, usulkan visual orisinal yang benar-benar dapat dibuat.
 
-Tinjau gambar pada ukuran ponsel. Siapkan 5 gambar hijau 1080x1920 (#00B140 = RGB 0,177,64) di OUTPUT-REMOTION/flow-NAMA/ beserta prompt-flow.txt, dan tampilkan prompt Flow utuh di chat. Setelah Romo membuat klip, salin ke kartun/sekali/NN.mp4 (NN = nomor PNG).
+Tinjau gambar pada ukuran ponsel. Siapkan 5 gambar hijau 1080x1920 (#00B140 = RGB 0,177,64) di OUTPUT-REMOTION/flow-NAMA/ beserta prompt-flow.txt, dan tampilkan prompt Flow utuh di chat. Setelah Romo membuat klip, salin ke kartun/sekali/NN.mp4 (NN = nomor adegan).
 
 Tulis assets/visual.md berisi keputusan artistik per adegan, file acuan, titik gerak, ukuran, ruang teks, sumber cahaya, urutan kedalaman, waktu kontak objek untuk SFX, batas dan solusi cadangan. Buat assets/manifest.json dengan bentuk berikut.
 
