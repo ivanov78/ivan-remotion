@@ -4,7 +4,7 @@ Disetujui Romo 2026-12-23 (episode FB Pro). Untuk video yang sumbernya Romo bica
 
 **Kapan dipilih:** hanya bila ada rekaman wajah Romo bicara ke kamera. Bila sumbernya hanya suara tanpa wajah Romo, pakai Lukisan Hidup (gambar lukisan), Coret Lincah (stickman dan teks kinetik) atau Tokoh Hidup (masih uji), bukan templat ini.
 
-Rujukan kode (jangan diubah; salin untuk episode baru): `src/produksi/fb-pro/fp-r01/` (Episode.tsx, entry.tsx, fp.mjs). Hasil rujukan: OUTPUT-REMOTION/SIAP POSTING/fb-pro-final.mp4.
+Rujukan kode (jangan diubah; salin untuk episode baru): `rujukan-fp-r01/` di folder ini (Episode.tsx, entry.tsx, fp.mjs, serta kata.json dan cues.json contoh). Salinan kerjanya ada di `src/produksi/fb-pro/fp-r01/` tetapi folder produksi diabaikan git, jadi folder rujukan inilah yang tersimpan. Saat menyalin ke episode baru, ganti jalur `src/produksi/fb-pro/fp-r01` dan nama folder `fb-pro` di fp.mjs, serta DUR_MS, OFF, KARTU dan ILUS. Hasil rujukan: OUTPUT-REMOTION/SIAP POSTING/fb-pro-final.mp4.
 
 ## Alur (Claude Code semua tahap; Codex hanya PNG, Antigravity hanya SVG)
 1. **Potong awal dan akhir.** Cari jeda dengan `ffmpeg -af silencedetect=n=-35dB:d=0.7` dan lihat bingkai awal/akhir. Potong sekitar 0,3 detik sebelum kata pertama dan 0,5 detik sesudah kata terakhir, sebelum Romo meraih kamera. Simpan ke berkas baru `NAMA-potong.mp4` (asli tidak diubah), re-encode crf 16, fade 0,15 detik di awal, 0,2 di akhir.

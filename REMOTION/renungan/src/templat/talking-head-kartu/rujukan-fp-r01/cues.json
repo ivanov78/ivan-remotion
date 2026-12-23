@@ -1,0 +1,43 @@
+{
+ "ilus": [
+  {
+   "id": "ponsel-fb",
+   "a": 8.8,
+   "b": 17,
+   "label": "Berselancar di Facebook Pro",
+   "file": "ponsel-fb.png"
+  },
+  {
+   "id": "gelembung-marah",
+   "a": 86.5,
+   "b": 95,
+   "label": "Bukan tempat memaki",
+   "file": "gelembung-marah.svg"
+  },
+  {
+   "id": "teman-komunitas",
+   "a": 156.6,
+   "b": 161.2,
+   "label": "Menemukan sahabat",
+   "file": "teman-komunitas.png"
+  },
+  {
+   "id": "keluarga-baru",
+   "a": 161.2,
+   "b": 165.4,
+   "label": "Keluarga baru",
+   "file": "keluarga-baru.png"
+  },
+  {
+   "id": "didengar",
+   "a": 165.4,
+   "b": 172,
+   "label": "Ada yang mendengarkan",
+   "file": "didengar.png"
+  },
+  {
+   "id": "koin-dolar",
+   "file": "koin-dolar.svg"
+  }
+ ]
+}
