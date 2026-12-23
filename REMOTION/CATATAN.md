@@ -628,3 +628,48 @@ Episode `santo-yosef-e07a24d5` (80,1 d, 9:16, Tokoh Hidup). Konsep A "Tangan Yos
 - Transisi baru lampu, mobil, cat; gerak 9 SVG baru.
 - Pelajaran render: jangan menjalankan dua tokoh-hidup.mjs bersamaan untuk ID yang sama (keduanya menghapus public/produksi/ID/klip lalu berebut). Satu perintah saja; arahkan keluaran ke berkas log dan baca galat aslinya, jangan hanya tail. Bila folder klip/sekali/NN rusak, hapus foldernya lalu jalankan ulang.
 - Batas: audio belum didengar, gerak penuh belum ditonton manusia. Saran opsional: rumah s02 tertutup keluarga, pintu s10 sebagian tertutup.
+
+## 2026-12-22 • Claude Code • bencana-manggarai-raya-509a0e10 tahap 1
+- Rekaman talking head (video 464x832, 92,6 dtk) dari PROJECTS/MASUK/bencana-manggarai. DIRECTED 9:16, TEKS=CUSTOM (caption biasa, kinetik sesekali), konsep "Satu detik, satu malam".
+- Audio 92609 ms tanpa potongan (sinkron bibir utuh), -17,35 LUFS. Ejaan narasi dikoreksi, waktu kata diukur ulang per segmen (transcript/kata-segmen.json), analysis/ dan audio/catatan.md ditulis. Serah tahap 1 lulus.
+- Batas uji: audio belum didengar langsung. "kecalihan AI" (~41 dtk) belum pasti. kata.json bawaan pipeline kasar, jangan dipakai untuk kinetik.
+
+## 2026-12-22 • Claude Code • bencana-manggarai-raya-509a0e10 tahap 1B dan 2
+- 1B: keputusan kreatif direkam dari arahan Romo (DIRECTED, konsep "Satu detik, satu malam", caption biasa, kinetik 4 kali). Kata di 41 dtk dikonfirmasi Romo: "kecanggihan AI". Berkas tahap 1 yang terkunci tidak diubah; koreksi di transcript/narasi-revisi.txt dan audio/catatan-revisi.md.
+- Tahap 2: storyboard 15 adegan (0-92609 ms), creative-direction.md, handoff/GAMBAR-CODEX-ANTIGRAVITY.md (6 PNG Codex, 9 SVG Antigravity, 5 momen Flow s09, s10, s11, s13, s14). Serah tahap 2 lulus.
+- Batas: audio belum didengar, gerak belum ditonton. Komposisi "video Romo dalam jendela" belum ada di templat; diuji di tahap 4. Menunggu PNG dan SVG.
+
+## 2026-12-23 • Claude Code • bencana-manggarai-raya-509a0e10 revisi storyboard
+- Romo memilih Style 1 (jendela aplikasi dan kursor) hanya untuk s07-s11. storyboard-revisi.json dan storyboard/BACA-DULU-revisi.md ditulis; berkas tahap 2 terkunci tidak diubah.
+- Klip Flow menjadi s10, s11, s12, s13, s14 (s09 dihapus). Handoff gambar tidak berubah.
+- Batas: gerak belum ditonton; klik s09 (~46,6 dtk) perkiraan; lapisan video belum diuji.
+
+## 2026-12-23 • Claude Code • bencana-manggarai-raya-509a0e10 tahap 3
+- Gambar tiba: 6 PNG (Codex, periksa-kartun SEMUA OK) dan 9 SVG (Antigravity, laporan-svg.md tidak dibuat; XML, ID, viewBox, transform diperiksa Claude Code, render dilihat di Edge). Disalin ke assets/, manifest 15 aset, visual.md, serah tahap 3.
+- 5 gambar hijau Flow 1080x1920 (0,177,64) di OUTPUT-REMOTION/flow-bencana-manggarai/ untuk s10, s11, s12, s13, s14 beserta prompt-flow.txt.
+- Batas: gerak, jendela video Romo dan kontras caption belum diuji. Menunggu 5 klip Flow di kartun/sekali/NN.mp4.
+- 2026-12-23 revisi: Romo menilai PNG 01-04 (tangan memegang ponsel) aneh. Diakui benar: anatomi salah (jempol dan jari di sisi sama pada 02). Revisi minta Codex gambar ulang 01-04 sebagai 01-revisi..04-revisi (ponsel datar dilihat dari atas, telunjuk). Prompt di handoff/GAMBAR-revisi-tangan.md. Klip Flow 10, 11, 14 ditahan sampai gambar baru tiba; 12 dan 13 sah.
+- 2026-12-23: Codex menyerahkan 01-revisi..04-revisi (laporan-gambar-revisi.md, periksa-kartun SEMUA OK). Claude Code melihat montase: anatomi benar, ponsel 01-03 sejajar. assets/manifest-revisi.json dan visual-revisi.md ditulis (tahap 3 terkunci tidak diubah). Gambar hijau Flow 10, 11, 14 dibuat ulang; lama dipindah ke lama-jangan-dipakai. Menunggu 5 klip Flow.
+
+## 2026-12-23 — bencana-manggarai-raya-509a0e10, tahap 4 (komposisi bm-r01, PNG statis)
+- Pelaksana: Claude Code. Komposisi khusus episode di `renungan/src/produksi/bencana-manggarai-raya-509a0e10/bm-r01/` (templat Tokoh Hidup tidak punya lapisan video Romo; templat tidak diubah). Perintah: `node src/produksi/.../bm-r01/bm.mjs siapkan|still|render`.
+- Hasil: `renungan/out/bencana-manggarai-raya-509a0e10/bm-bm-r01.mp4` (1080x1920, 30 fps, 94,1 dtk, -16,8 LUFS, puncak -4,2 dBFS); versi bisu `bm-bm-r01-tanpa-sfx.mp4`. Pakai PNG statis; klip Flow belum dibuat Romo.
+- Waktu hasil pengukuran ulang dipakai (tidak tertulis di storyboard-revisi): gempa 7,13; klik teruskan 46,9; "sepanjang malam" 56,24; "menahan jari" 65,0; "Tahan jari" 82,21.
+- Batas uji: hanya 6 bingkai video jadi dan 28 bingkai diam yang dilihat. Gerak penuh belum ditonton, audio belum didengar. Belum disalin ke SIAP POSTING.
+- Diperbaiki sore itu juga dan dirender ulang: jendela aplikasi baru muncul 33,9 dtk (sebelumnya kosong 31,9–34,3); kinetik "menahan jari" dinaikkan agar tidak menimpa ponsel. Hasil ulang 94,1 dtk, -16,8 LUFS.
+
+## 2026-12-23 — bencana-manggarai-raya-509a0e10, versi sederhana bm-r02 (menggantikan bm-r01 atas penolakan Romo)
+- Pelaksana: Claude Code. Romo menolak bm-r01 (terlalu rumit). bm-r02: Romo besar di depan kamera, latar pastel berganti per bagian (gaya video lain), teks kinetik tebal di belakang dan di atas Romo, caption bawah dengan kata kunci dalam kotak kuning (rujukan: tangkapan layar dari Romo).
+- Romo dipisahkan dari latar dengan rembg (u2net_human_seg, lingkungan terpisah di scratchpad; model diunduh dari GitHub sekali, tidak ada bahan terkirim). Hasil `romo-alpha.webm` (VP9 alfa) di public/produksi/ID. Kode di `renungan/src/produksi/bencana-manggarai-raya-509a0e10/bm-r02/`.
+- Hasil: `renungan/out/bencana-manggarai-raya-509a0e10/bm-bm-r02.mp4` (1080x1920, 94,1 dtk, -16,8 LUFS, puncak -4,2). SFX lembut -38 LUFS pada kata kinetik. Tanpa gambar karakter, PNG, atau klip Flow.
+- Batas uji: 8 bingkai video jadi dilihat; gerak penuh belum ditonton, audio belum didengar; tepi rambut/tangan saat doa (pose menangkup) belum diperiksa teliti. Belum disalin ke SIAP POSTING.
+
+## 2026-12-23 • Claude Code • FB Pro (talking head + kartu carousel)
+- Video PROJECTS/MASUK/fb pro/fb pro-potong.mp4 (potong awal 1,2 s dan akhir 3,2 s dari asli 3:24; asli tidak diubah).
+- Komposisi baru REMOTION/renungan/src/produksi/fb-pro/fp-r01 (Episode.tsx, fp.mjs): Romo penuh, 4 kartu carousel buatan kode, slot ilustrasi PNG/SVG, caption Impact kotak kuning.
+- Permintaan gambar: PROJECTS/MASUK/fb pro/handoff/GAMBAR-CODEX-ANTIGRAVITY.md (4 PNG Codex, 2 SVG Antigravity).
+- Belum: render penuh, SFX, ilustrasi; hanya still kartu yang dilihat. Transkrip Whisper medium, kata awal digeser manual.
+- 2026-12-23 (lanjutan, Claude Code): 4 PNG Codex dan 2 SVG Antigravity tiba, lolos cek (SVG tanpa teks/bitmap/skrip). Render penuh fp-r01: REMOTION/renungan/out/fb-pro/fp-r01.mp4 (199,9 s, 1080x1920, suara Romo asli, tanpa SFX). Draf untuk ditonton Romo, belum ke SIAP POSTING. Diuji: lembar bingkai tiap 8 detik dan volume; belum ditonton gerak penuhnya dan belum didengar.
+- 2026-12-23 (Claude Code): SFX sapuan lembut -38 LUFS di 15 pergantian kartu/ilustrasi (fp.mjs sfx). Hasil OUTPUT-REMOTION/fb-pro/fb-pro-draf-r01-sfx.mp4. Belum didengar.
+- 2026-12-23 (Claude Code): revisi caption (Tuhan Yesus, berselancar, ekstrem, Meta, dolar, kreator), render ulang fp-r01 + SFX. Final: OUTPUT-REMOTION/SIAP POSTING/fb-pro-final.mp4. Diuji: bingkai awal dan akhir. Draf lama tetap di OUTPUT-REMOTION/fb-pro/.
+- 2026-12-23 (Claude Code): templat baku 4 'Talking Head Kartu' dikunci Romo. Dokumen: REMOTION/renungan/src/templat/talking-head-kartu/README.md (+ kata-dari-whisper.mjs); terdaftar di AGENTS.md. Rujukan kode: src/produksi/fb-pro/fp-r01.
