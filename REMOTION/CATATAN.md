@@ -673,3 +673,28 @@ Episode `santo-yosef-e07a24d5` (80,1 d, 9:16, Tokoh Hidup). Konsep A "Tangan Yos
 - 2026-12-23 (Claude Code): SFX sapuan lembut -38 LUFS di 15 pergantian kartu/ilustrasi (fp.mjs sfx). Hasil OUTPUT-REMOTION/fb-pro/fb-pro-draf-r01-sfx.mp4. Belum didengar.
 - 2026-12-23 (Claude Code): revisi caption (Tuhan Yesus, berselancar, ekstrem, Meta, dolar, kreator), render ulang fp-r01 + SFX. Final: OUTPUT-REMOTION/SIAP POSTING/fb-pro-final.mp4. Diuji: bingkai awal dan akhir. Draf lama tetap di OUTPUT-REMOTION/fb-pro/.
 - 2026-12-23 (Claude Code): templat baku 4 'Talking Head Kartu' dikunci Romo. Dokumen: REMOTION/renungan/src/templat/talking-head-kartu/README.md (+ kata-dari-whisper.mjs); terdaftar di AGENTS.md. Rujukan kode: src/produksi/fb-pro/fp-r01.
+
+## 2026-12-23 • Claude Code • kursi-kosong-38408668 tahap 1
+- Sumber PROJECTS/MASUK/kursi kosong/kursi kosong.mp3 (23,8 detik, tanpa JSON). Master audio/final.wav -17,09 LUFS, -2 dBTP, tanpa potongan. 53 kata, transkrip tanpa salah eja. Analisis, peta emosi, momen penting dan catatan audio ditulis. Mode tercatat CONSULT (belum ada arahan Romo); 1B dikerjakan langsung setelah arahan.
+- Batas uji: audio belum didengar manusia; waktu jeda dari waktu kata Whisper. Natal 'beberapa jam lagi': unggah paling lambat 24 Desember.
+
+## 2026-12-23 • Claude Code • kursi-kosong-38408668 tahap 1B dan 2
+- 1B: keputusan Romo dicatat lewat pilih (Tokoh Hidup 9:16, konsep A 'Kursi yang Menunggu', caption biasa kotak kuning). Mode tercatat CONSULT karena mulai tanpa arahan, jadi konsep.json memuat A (dipilih) dan B, C sebagai pembanding formal.
+- Tahap 2: storyboard 7 adegan, creative-direction.md, handoff/GAMBAR-CODEX-ANTIGRAVITY.md (8 PNG, 7 SVG, 5 momen Flow: s01, s02, s05, s06, s07). Transisi baru: kursi geser, pintu terbuka, cahaya senja, bantal empuk, bintang kilau, cahaya turun.
+- Batas: audio belum didengar, gerak belum dibuat. Menunggu PNG dan SVG.
+
+## 2026-12-23 • Claude Code • kursi-kosong-38408668 tahap 3
+- Gambar tiba: 8 PNG Codex (periksa-kartun SEMUA OK) dan 7 SVG Antigravity (laporan-svg.md tidak dibuat; XML, ID, keamanan diperiksa Claude Code; dilihat di peramban). Manifest 17 aset, visual.md, serah 3.
+- 5 gambar hijau Flow 1080x1920 (0,177,64) di OUTPUT-REMOTION/flow-kursi-kosong/ untuk s01, s02, s05, s06, s07 + prompt-flow.txt. Menunggu 5 klip Romo di kartun/sekali/NN.mp4.
+- Batas: gerak belum dibuat, audio belum didengar.
+
+## 2026-12-23 — Claude Code — Kursi kosong: render Tokoh Hidup th-r01
+- Render penuh 25,3 s, 1080x1920, 18,8 MB; mean -19,7 dB (SFX lembut, 8 efek). Draf: OUTPUT-REMOTION/kursi-kosong/kursi-kosong-draf.mp4.
+- Templat Tokoh Hidup: tambah `kotakMs` (kotak kuning di caption), transisi kursigeser/senja/bantal/bintang/turun, gerak 7 SVG.
+- Belum: ditonton Romo, audio belum didengar, tahap 4-6 belum diserahkan, belum ke SIAP POSTING, perubahan templat belum di-commit.
+
+## 2026-12-23 — Claude Code — Kursi kosong: tahap 4–6 selesai
+- Romo memilih draf pertama (tas adegan 1 sedikit di bawah dudukan). Draf2 (kursi diperbaiki) tidak dipakai, ada di OUTPUT-REMOTION/kursi-kosong.
+- Final: OUTPUT-REMOTION/SIAP POSTING/kursi-kosong-final.mp4 (25,3 s, -16,67 LUFS, -4,30 dBTP, SHA-256 c58a31ab…2107). QC/kredit di PROJECTS/kursi-kosong-38408668/final.
+- Batas uji: audio belum didengar saya, gerak penuh ditonton Romo saja. Tidak dikirim/diterbitkan. Tayang paling lambat 24 Des.
+- Variasi layak dipakai lagi: kotak kuning di caption biasa (kotakMs), transisi kursigeser/senja/bantal/bintang/turun. Perubahan templat Tokoh Hidup belum di-commit.

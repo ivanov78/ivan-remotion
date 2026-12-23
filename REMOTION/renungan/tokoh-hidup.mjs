@@ -251,7 +251,7 @@ const adegan = cfg0.adegan.map((a0, i, all) => {
 });
 
 // 3. data.json, entry.tsx, aset
-const data = { id, rev, kertas: !!cfg0.kertas, durationMs: duck.durationMs, closingFrames: cfg0.penutup ? 165 : 45, ...(cfg0.penutup ? { penutup: cfg0.penutup } : {}), teks: cfg0.teks ?? "caption", ...(cfg0.efekKata ? { efekKata: cfg0.efekKata } : {}), ...(cfg0.paralaks ? { paralaks: true } : {}), warna: cfg0.warna, adegan };
+const data = { id, rev, kertas: !!cfg0.kertas, durationMs: duck.durationMs, closingFrames: cfg0.penutup ? 165 : 45, ...(cfg0.penutup ? { penutup: cfg0.penutup } : {}), teks: cfg0.teks ?? "caption", ...(cfg0.efekKata ? { efekKata: cfg0.efekKata } : {}), ...(cfg0.kotakMs ? { kotakMs: cfg0.kotakMs } : {}), ...(cfg0.paralaks ? { paralaks: true } : {}), warna: cfg0.warna, adegan };
 const src = path.join(here, "src/produksi", id, rev);
 wr(path.join(src, "data.json"), data);
 wr(
