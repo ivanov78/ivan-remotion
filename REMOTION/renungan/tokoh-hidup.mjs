@@ -138,6 +138,20 @@ if (!fs.existsSync(ap) || flag("--atur-ulang")) {
   if (files.length > adegan.length) console.log("Gambar tak terpakai:", files.slice(adegan.length).join(", "));
 }
 const cfg0 = json(ap);
+// sisipJeda {ms, tambah}: menambah hening pada narasi tanpa mengubah berkas tahap 1; semua waktu sesudah ms digeser
+let narasi = final;
+if (cfg0.sisipJeda) {
+  const { ms: di, tambah } = cfg0.sisipJeda;
+  const geser = (t) => (t >= di ? t + tambah : t);
+  narasi = path.join(pub, "narasi-jeda.wav");
+  const j = run("ffmpeg", ["-v", "error", "-y", "-i", final, "-filter_complex", `[0]atrim=0:${di / 1000},asetpts=PTS-STARTPTS,aformat=sample_rates=48000:channel_layouts=mono[a];anullsrc=r=48000:cl=mono:d=${tambah / 1000}[s];[0]atrim=${di / 1000},asetpts=PTS-STARTPTS,aformat=sample_rates=48000:channel_layouts=mono[b];[a][s][b]concat=n=3:v=0:a=1`, narasi]);
+  if (j.status !== 0) throw new Error("Sisip jeda gagal: " + j.stderr.slice(0, 300));
+  duck.durationMs += tambah;
+  for (const w of words) (w.startMs = geser(w.startMs)), (w.endMs = geser(w.endMs));
+  for (const a of cfg0.adegan) a.startMs = geser(a.startMs);
+  for (const x of cfg0.sfxTambah ?? []) x.dariMs = geser(x.dariMs);
+  for (const x of cfg0.sfxLatar ?? []) (x.dariMs = geser(x.dariMs)), (x.keMs = geser(x.keMs));
+}
 // 1a. klip animasi berlatar hijau (#00B140) -> urutan PNG transparan terpotong ke kotak isi gabungan
 const klipInfo = {};
 for (const nama of [...new Set(cfg0.adegan.map((a) => a.klip).filter(Boolean))]) {
@@ -215,8 +229,10 @@ const chunk = (ws) => {
 const awal = words.map((w, i) => i).filter((i) => i === 0 || /[.?!]["”']?$/.test(words[i - 1].t));
 const snapIdx = (ms) => awal.reduce((b, i) => (Math.abs(words[i].startMs - ms) < Math.abs(words[b].startMs - ms) ? i : b), awal[0]);
 const kataTerdekat = (ms) => words.reduce((b, w, i) => (Math.abs(w.startMs - ms) < Math.abs(words[b].startMs - ms) ? i : b), 0);
-const idx = cfg0.adegan.map((a, i) => (i === 0 ? 0 : a.tepat ? kataTerdekat(a.startMs) : snapIdx(a.startMs)));
-const batas = idx.map((k, i) => (i === 0 ? 0 : Math.min(words[k].startMs, words[k - 1].endMs)));
+// persis: batas adegan tepat di startMs (boleh di tengah jeda), kata mulai dari yang pertama sesudahnya
+const sesudah = (ms) => { const k = words.findIndex((w) => w.startMs >= ms - 50); return k < 0 ? words.length : k; };
+const idx = cfg0.adegan.map((a, i) => (i === 0 ? 0 : a.persis ? sesudah(a.startMs) : a.tepat ? kataTerdekat(a.startMs) : snapIdx(a.startMs)));
+const batas = idx.map((k, i) => (i === 0 ? 0 : cfg0.adegan[i].persis ? cfg0.adegan[i].startMs : Math.min(words[k].startMs, words[k - 1].endMs)));
 const adegan = cfg0.adegan.map((a0, i, all) => {
   const a = { ...a0, startMs: batas[i] };
   const endMs = all[i + 1] ? batas[i + 1] : duck.durationMs;
@@ -241,6 +257,7 @@ const adegan = cfg0.adegan.map((a0, i, all) => {
     balik: !!a.balik,
     ...(a.palet !== undefined ? { palet: a.palet } : {}),
     ...(a.tepat ? { tepat: true } : {}),
+    ...Object.fromEntries(["warnaTeks", "berita", "hujan", "gelap", "skala", "dy"].filter((x) => a[x] !== undefined).map((x) => [x, a[x]])),
     ...(a.transisi ? { transisi: a.transisi } : {}),
     ...(a.koran ? { koran: a.koran } : {}),
     ...(a.titik ? { titik: a.titik } : {}),
@@ -251,7 +268,7 @@ const adegan = cfg0.adegan.map((a0, i, all) => {
 });
 
 // 3. data.json, entry.tsx, aset
-const data = { id, rev, kertas: !!cfg0.kertas, durationMs: duck.durationMs, closingFrames: cfg0.penutup ? 165 : 45, ...(cfg0.penutup ? { penutup: cfg0.penutup } : {}), teks: cfg0.teks ?? "caption", ...(cfg0.efekKata ? { efekKata: cfg0.efekKata } : {}), ...(cfg0.kotakMs ? { kotakMs: cfg0.kotakMs } : {}), ...(cfg0.paralaks ? { paralaks: true } : {}), warna: cfg0.warna, adegan };
+const data = { id, rev, ...(cfg0.teksBawah ? { teksBawah: cfg0.teksBawah } : {}), kertas: !!cfg0.kertas, durationMs: duck.durationMs, closingFrames: cfg0.penutup ? 165 : 45, ...(cfg0.penutup ? { penutup: cfg0.penutup } : {}), teks: cfg0.teks ?? "caption", ...(cfg0.efekKata ? { efekKata: cfg0.efekKata } : {}), ...(cfg0.kotakMs ? { kotakMs: cfg0.kotakMs } : {}), ...(cfg0.paralaks ? { paralaks: true } : {}), warna: cfg0.warna, adegan };
 const src = path.join(here, "src/produksi", id, rev);
 wr(path.join(src, "data.json"), data);
 wr(
@@ -275,7 +292,7 @@ registerRoot(() => (
 ));
 `,
 );
-fs.copyFileSync(final, path.join(pub, "narasi.wav"));
+fs.copyFileSync(narasi, path.join(pub, "narasi.wav"));
 fs.mkdirSync(path.join(pub, rev), { recursive: true });
 fs.copyFileSync(path.join(T, "Lora.woff2"), path.join(pub, rev, "Lora.woff2"));
 fs.copyFileSync(path.join(T, "lora-OFL.txt"), path.join(pub, rev, "lora-OFL.txt"));
@@ -299,7 +316,7 @@ for (const a of adegan)
 if (cfg0.penutup && cfg.tekan) sfx.push({ id: cfg.tekan.id, at: duck.durationMs + 1100, dur: cfg.tekan.dur });
 sfx.sort((x, y) => x.at - y.at);
 // lapisan bunyi latar (misalnya hujan tipis): diulang, lebih pelan dari SFX biasa, memudar masuk dan keluar
-const latarSfx = (cfg0.sfxLatar ?? []).map((l) => ({ id: l.id, at: l.dariMs, dur: l.keMs - l.dariMs, lufs: Math.min(l.lufs ?? -40, cfg.targetLufs) }));
+const latarSfx = (cfg0.sfxLatar ?? []).map((l) => ({ id: l.id, at: l.dariMs, dur: l.keMs - l.dariMs, musik: !!l.musik, lufs: l.sesuaiBrief ? l.lufs : Math.min(l.lufs ?? -40, cfg.targetLufs) }));
 
 if (flag("--render")) {
   const cup = opt("--cuplikan", null);
@@ -325,9 +342,9 @@ if (flag("--render")) {
   if (r.status !== 0) throw new Error("Render gagal");
   const reg = json(path.join(here, "src/audio/registry.json"));
   const total = (duck.durationMs / 1000 + (cfg0.penutup ? 5.5 : 1.5)).toFixed(2);
-  const a = ["-v", "error", "-y", "-i", final];
+  const a = ["-v", "error", "-y", "-i", narasi];
   sfx.forEach((x) => a.push("-i", path.join(here, "public/audio-v1/sfx", x.id + ".wav")));
-  latarSfx.forEach((x) => a.push("-stream_loop", "-1", "-i", path.join(here, "public/audio-v1/sfx", x.id + ".wav")));
+  latarSfx.forEach((x) => a.push("-stream_loop", "-1", "-i", path.join(here, "public/audio-v1", x.musik ? "musik" : "sfx", x.id + (x.musik ? ".mp3" : ".wav"))));
   const f = [`[0:a]aformat=sample_rates=48000:channel_layouts=stereo,apad=whole_dur=${total}[n]`];
   latarSfx.forEach((x, i) => {
     const d = x.dur / 1000;

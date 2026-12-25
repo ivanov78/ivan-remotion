@@ -2,6 +2,7 @@
 // Isi episode dari data.json (dibuat oleh tokoh-hidup.mjs). SFX dicampur terpisah lewat ffmpeg.
 import { useEffect, useState } from "react";
 import { Mark } from "../../shapes";
+import { Berita, Hujan, PeralihanGua, cssGua } from "./GuaNatal";
 import { AbsoluteFill, Audio, Img, Sequence, cancelRender, continueRender, delayRender, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 
 export type Kata = { t: string; startMs: number; endMs: number; tekan?: boolean };
@@ -12,7 +13,7 @@ export type Potong = { startMs: number; endMs: number; kata: Kata[] };
 export type Klip = { dir: string; sekali?: boolean; bolak?: boolean; n: number; x: number; y: number; w: number; h: number };
 export type Gambar = { file: string; w: number; h: number; jenis: "tokoh" | "separuh" | "benda"; klip?: Klip };
 export type Efek = "motes" | "rays" | "hati" | "bulu";
-export type Transisi = "tirai" | "lingkar" | "pita" | "hati" | "payung" | "tetes" | "sobek" | "hapus" | "serut" | "koran" | "pintu" | "bulu" | "cahaya" | "piring" | "taplak" | "tuang" | "pesan" | "beku" | "uap" | "angin" | "daun" | "tunas" | "film" | "glitch" | "buku" | "bola" | "kabut" | "riak" | "tabrak" | "lensa" | "geser" | "piksel" | "nada" | "polaroid" | "tembus" | "ketuk" | "aduk" | "jahit" | "label" | "rem" | "pecah" | "kintsugi" | "serutkayu" | "lampu" | "mobil" | "cat" | "kursigeser" | "senja" | "bantal" | "bintang" | "turun" | "tanpa";
+export type Transisi = "tirai" | "lingkar" | "pita" | "hati" | "payung" | "tetes" | "sobek" | "hapus" | "serut" | "koran" | "pintu" | "bulu" | "cahaya" | "piring" | "taplak" | "tuang" | "pesan" | "beku" | "uap" | "angin" | "daun" | "tunas" | "film" | "glitch" | "buku" | "bola" | "kabut" | "riak" | "tabrak" | "lensa" | "geser" | "piksel" | "nada" | "polaroid" | "tembus" | "ketuk" | "aduk" | "jahit" | "label" | "rem" | "pecah" | "kintsugi" | "serutkayu" | "lampu" | "mobil" | "cat" | "kursigeser" | "senja" | "bantal" | "bintang" | "turun" | "g-arus" | "g-jerami" | "g-tetes" | "g-selimut" | "g-kartu" | "g-hias" | "g-redup" | "g-tetesbesar" | "g-robek" | "g-lipat" | "g-cahaya" | "g-jejak" | "tanpa";
 // Benda SVG bergerak (payung, hujan, genangan, lampu...). svg = teks berkas; x,y = titik tengah di kanvas 1080x1920; w = lebar.
 export type Benda = { file: string; svg: string; x: number; y: number; w: number; h: number; lapisan?: "belakang" | "depan"; opa?: [number, number]; zoom?: [number, number]; geser?: [number, number]; rot?: number; tulis?: [number, number]; gosok?: number; getar?: number; buram?: number };
 // Foto asli sebagai adegan. mode "kartu": kartu berbingkai di atas latar foto yang sama (buram, dilunakkan krem). mode "penuh": memenuhi layar.
@@ -20,7 +21,7 @@ export type Benda = { file: string; svg: string; x: number; y: number; w: number
 // Tangkapan layar: penanda kuning menyapu persegi (x,y,w,h pecahan 0..1 dari gambar) mulai detik ke-`mulai` selama `lama` detik.
 export type Sorot = { x: number; y: number; w: number; h: number; mulai: number; lama?: number };
 export type Foto = { file: string; w: number; h: number; mode?: "kartu" | "penuh" | "tangkapan"; sorot?: Sorot[]; rasio?: number; fokus?: [number, number]; fokus2?: [number, number]; zoom?: [number, number]; geser?: [number, number]; miring?: number };
-export type Adegan = { id: string; startMs: number; endMs: number; foto?: Foto; gambar?: Gambar; palet?: number; benda?: Benda[]; balik?: boolean; efek?: Efek[]; transisi?: Transisi; koran?: string; titik?: [number, number]; potong: Potong[] };
+export type Adegan = { warnaTeks?: string; berita?: boolean; hujan?: number; gelap?: number; skala?: number; dy?: number; id: string; startMs: number; endMs: number; foto?: Foto; gambar?: Gambar; palet?: number; benda?: Benda[]; balik?: boolean; efek?: Efek[]; transisi?: Transisi; koran?: string; titik?: [number, number]; potong: Potong[] };
 // efek teks sesuai arti kata; hanya dipakai bila data.efekKata ada (sekaligus membuat teks selalu di tengah)
 export type EfekKata = "retak" | "ketuk" | "dobrak" | "buka" | "napas" | "gema" | "lunglai" | "cahaya";
 export type Penutup = { nama: string; sub?: string; palet?: number };
@@ -83,7 +84,7 @@ const Kinetik = ({ a, ms, frame, d }: { a: Adegan; ms: number; frame: number; d:
   // mode tengah: semua kata sudah terlihat samar lalu menyala, jadi baris selalu tampak seimbang di tengah
   const tengah = !!d.efekKata;
   return (
-    <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 250, opacity: keluar }}>
+    <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: (d as { teksBawah?: number }).teksBawah ?? 250, opacity: keluar }}>
       <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", alignItems: "baseline", gap: "6px 20px", width: 940, transform: `scale(${0.97 + 0.03 * keluar})` }}>
         {tampil.map((k, i) => {
           const sudah = ms >= k.startMs - 50;
@@ -96,7 +97,7 @@ const Kinetik = ({ a, ms, frame, d }: { a: Adegan; ms: number; frame: number; d:
           const tu = sudah ? (ms - k.startMs) / 1000 : -1; // detik sejak kata diucapkan
           const kot = !!d.kotakMs?.some((m) => Math.abs(m - k.startMs) <= 40); // kotak kuning pada kata kunci (hanya bila data.kotakMs ada)
           const red = (x: number) => (tu < 0 ? 0 : Math.exp(-tu * x));
-          let tx = 0, ty = 0, sk = 1, ls = 0, sh = "0 3px 0 rgba(255,248,234,0.9)", putar = 0;
+          let tx = 0, ty = 0, sk = 1, ls = 0, sh = (d.warna as { bayang?: string }).bayang ?? "0 3px 0 rgba(255,248,234,0.9)", putar = 0;
           if (ef === "ketuk") tx = tu >= 0 && tu < 0.75 ? Math.sin(tu * 34) * 12 * red(3) : 0;
           if (ef === "dobrak") sk = 1 + 0.55 * red(9);
           if (ef === "buka") ls = tu < 0 ? 0 : 9 * Math.min(1, tu / 0.7);
@@ -240,6 +241,9 @@ const PALET = [
   { a: "#E2F1E0", b: "#B4D6B6", blob: "#84BB8B", blob2: "#F2FAF1", halo: "#F8FDF7" }, // 13 mint kertas
   { a: "#EBE2F5", b: "#C4B0DD", blob: "#A58BCB", blob2: "#F6F1FB", halo: "#FAF7FD" }, // 14 lilac kertas
   { a: "#DFEDF9", b: "#A6C7E6", blob: "#78A8D4", blob2: "#F1F7FC", halo: "#F8FBFE" }, // 15 biru kertas
+  { a: "#1B2C4D", b: "#0B1428", blob: "#2F4F6A", blob2: "#24406B", halo: "#35557F" }, // 16 malam
+  { a: "#141B2B", b: "#07090F", blob: "#1F2A44", blob2: "#1A2338", halo: "#2A3A5C" }, // 17 gelap
+  { a: "#3A2A22", b: "#171017", blob: "#8A5A36", blob2: "#5A3A2A", halo: "#8C6436" }, // 18 hangat malam
 ];
 const Latar = ({ ix, frame, cy, halo, garis }: { ix: number; frame: number; cy: number; halo: boolean; garis?: boolean }) => {
   const c = PALET[ix % PALET.length];
@@ -333,6 +337,7 @@ const Peralihan = ({ jenis, lf, warnaLega, judul }: { jenis: Transisi; lf: numbe
   const DUR: Record<string, [number, number]> = { koran: [6, 15], pintu: [8, 17], bulu: [9, 15], cahaya: [7, 15], piring: [9, 17], taplak: [8, 15], tuang: [10, 18], pesan: [9, 15], beku: [10, 18], uap: [9, 17], angin: [9, 16], daun: [10, 19], tunas: [10, 18], film: [8, 15], glitch: [7, 13], buku: [10, 16], bola: [10, 17], kabut: [10, 18], riak: [9, 17], tabrak: [5, 12], lensa: [9, 14], geser: [8, 13], piksel: [8, 13], nada: [9, 15], polaroid: [10, 16], tembus: [6, 10], ketuk: [8, 14], aduk: [10, 16], jahit: [12, 15], label: [10, 14], rem: [9, 13], pecah: [8, 16], kintsugi: [12, 16], serutkayu: [10, 16], lampu: [9, 16], mobil: [8, 14], cat: [9, 15], kursigeser: [8, 14], senja: [9, 16], bantal: [8, 14], bintang: [9, 16], turun: [10, 16] };
   const TUT = DUR[jenis]?.[0] ?? TUTUP;
   const BUK = DUR[jenis]?.[1] ?? BUKA;
+  if (jenis.startsWith("g-")) return <PeralihanGua jenis={jenis} lf={lf} />;
   if (jenis === "tanpa" || lf < -TUT || lf > BUK) return null;
   const tutup = lf <= 0;
   const p = ease(tutup ? (lf + TUT) / TUT : (lf) / BUK); // 0..1 pada fase masing-masing
@@ -1392,7 +1397,7 @@ const Peralihan = ({ jenis, lf, warnaLega, judul }: { jenis: Transisi; lf: numbe
 // Benda SVG bergerak: berkas SVG dimasukkan sebagai teks, bagian bernama (id) digerakkan lewat CSS per bingkai.
 const nama = (f: string) => f.replace(/\.svg$/, "");
 const sinp = (x: number) => Math.sin(x);
-const cssBenda = (n: string, k: string, t: number, durT: number, tulis: number) => {
+const cssBenda = (n: string, k: string, t: number, durT: number, tulis: number, mode?: string) => {
   const fb = "transform-box:fill-box;transform-origin:center;";
   const r: string[] = [];
   const s = (sel: string, rules: string) => r.push(`.${k} ${sel}{${rules}}`);
@@ -2465,6 +2470,7 @@ const cssBenda = (n: string, k: string, t: number, durT: number, tulis: number) 
     s("#cincin", `${fb}opacity:${(0.5 + 0.35 * sinp(t * 1.4)).toFixed(2)};transform:scale(${(1 + 0.08 * sinp(t * 1.4)).toFixed(3)});`);
     for (let i = 1; i <= 3; i++) s("#kilau" + i, `${fb}opacity:${(0.4 + 0.6 * Math.abs(sinp(t * (1.6 + 0.4 * i) + i))).toFixed(2)};transform:scale(${(0.8 + 0.3 * sinp(t * 2 + i)).toFixed(3)}) translateY(${(-20 * ((t * 0.2 + i * 0.3) % 1)).toFixed(0)}px);`);
   }
+  r.push(cssGua(n, k, t, durT, mode));
   return r.join("");
 };
 const SvgBenda = ({ b, i, frame, durF, ix }: { b: Benda; i: number; frame: number; durF: number; ix: number }) => {
@@ -2520,7 +2526,7 @@ const SvgBenda = ({ b, i, frame, durF, ix }: { b: Benda; i: number; frame: numbe
         transform: `scale(${masuk * zoom}) rotate(${goyang + (b.rot ?? 0) + gosokR}deg)`,
         filter: b.buram ? `blur(${b.buram}px)` : "drop-shadow(0 12px 16px rgba(30,20,20,0.18))",
       }}
-      dangerouslySetInnerHTML={{ __html: `<style>${kidal("svg")}{width:100%;height:100%;display:block}${cssBenda(n, k, t, durF / FPS, tulisP)}</style>` + b.svg.replace(/id="(tulisan|retak|retak2|emas|emas2|batang|jalur|benang|lingkar|uap1|uap2|pusaran|jahitan|pita)"/g, 'id="$1" pathLength="100"') }}
+      dangerouslySetInnerHTML={{ __html: `<style>${kidal("svg")}{width:100%;height:100%;display:block}${cssBenda(n, k, t, durF / FPS, tulisP, (b as { mode?: string }).mode)}</style>` + b.svg.replace(/id="(tulisan|retak|retak2|emas|emas2|batang|jalur|kabel|jejak|alir1|alir2|benang|lingkar|uap1|uap2|pusaran|jahitan|pita)"/g, 'id="$1" pathLength="100"') }}
     />
     </>
   );
@@ -2529,12 +2535,12 @@ const SvgBenda = ({ b, i, frame, durF, ix }: { b: Benda; i: number; frame: numbe
 const Tokoh = ({ a, frame, durF, d }: { a: Adegan; frame: number; durF: number; d: Data }) => {
   const { fps } = useVideoConfig();
   const g = a.gambar!;
-  const skala0 = Math.min(AREA.lebar / g.w, (AREA.bottom - AREA.top) / g.h);
+  const skala0 = Math.min(AREA.lebar / g.w, (AREA.bottom - AREA.top) / g.h) * (a.skala ?? 1);
   const w = g.w * skala0;
   const h = g.h * skala0;
   const tokoh = g.jenis === "tokoh";
   const bernapas = g.jenis !== "benda";
-  const lantai = AREA.bottom;
+  const lantai = AREA.bottom + (a.dy ?? 0);
   const top = tokoh ? lantai - h : (AREA.top + AREA.bottom) / 2 - h / 2;
   // masuk: pantulan pegas kecil
   // adegan pembuka langsung hadir sejak bingkai 0 (intro jelas, sampul tidak kosong)
@@ -2727,8 +2733,11 @@ const Shot = ({ a, d, ix, keluarTembus }: { a: Adegan; d: Data; ix: number; kelu
       {a.efek?.includes("motes") ? <Motes frame={frame} /> : null}
       {a.efek?.includes("hati") ? <Hati frame={frame} /> : null}
       {a.efek?.includes("bulu") ? <BuluJatuh frame={frame} /> : null}
+      {a.gelap ? <AbsoluteFill style={{ background: "#03040A", opacity: a.gelap * Math.min(1, frame / Math.max(1, durF * 0.8)) }} /> : null}
+      {a.hujan ? <Hujan frame={frame} kuat={a.hujan} /> : null}
+      {a.berita ? <Berita frame={frame} /> : null}
       </AbsoluteFill>
-      <AbsoluteFill style={{ opacity: Math.max(0, 1 - q * 2.5) }}>{d.teks === "kinetik" ? <Kinetik a={a} ms={ms} frame={frame} d={d} /> : <Caption a={a} ms={ms} d={d} />}</AbsoluteFill>
+      <AbsoluteFill style={{ opacity: Math.max(0, 1 - q * 2.5) }}>{d.teks === "kinetik" ? <Kinetik a={a} ms={ms} frame={frame} d={a.warnaTeks ? { ...d, warna: { ...d.warna, teks: a.warnaTeks, aksen: "#A3321F", bayang: "0 3px 0 rgba(255,248,234,0.9)" } as Data["warna"] } : d} /> : <Caption a={a} ms={ms} d={d} />}</AbsoluteFill>
     </AbsoluteFill>
   );
 };
