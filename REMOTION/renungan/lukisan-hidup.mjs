@@ -161,8 +161,8 @@ if (!fs.existsSync(gp) || flag("--atur-ulang")) {
 const g = json(gp);
 
 // 4. data.json, entry.tsx, aset publik
-const closingFrames = 45;
-const data = { id, rev, durationMs: duck.durationMs, closingFrames, scenes, captions, cam: g.cam, sway: g.sway, efek: g.efek };
+const closingFrames = g.closingFrames ?? 45;
+const data = { id, rev, durationMs: duck.durationMs, closingFrames, scenes, captions: g.captions ?? captions, cam: g.cam, sway: g.sway, efek: g.efek, opsi: g.opsi };
 const src = path.join(here, "src/produksi", id, rev);
 wr(path.join(src, "data.json"), data);
 wr(
@@ -194,6 +194,7 @@ for (const s of sb) {
   if (fs.existsSync(f)) fs.copyFileSync(f, path.join(pub, rev, s.id + ".png"));
   else console.warn("PERINGATAN: gambar " + s.id + ".png belum ada");
 }
+for (const l of Object.values(g.opsi?.lapis ?? {})) for (const f of [l.latar, l.lapis]) fs.copyFileSync(must(path.join(P, "assets", f)), path.join(pub, rev, f));
 for (const e of Object.values(g.efek).flat()) if (e.t === "seed") fs.copyFileSync(path.join(P, "assets", e.file), path.join(pub, rev, e.file));
 fs.copyFileSync(path.join(T, "font/Lora.woff2"), path.join(pub, rev, "Lora.woff2"));
 fs.copyFileSync(path.join(T, "font/lora-OFL.txt"), path.join(pub, rev, "lora-OFL.txt"));
@@ -215,12 +216,12 @@ if (flag("--render")) {
     const a = ["-v", "error", "-y"];
     if (only) a.push("-f", "lavfi", "-t", total, "-i", "anullsrc=r=48000:cl=stereo");
     else a.push("-i", final);
-    g.sfx.forEach((x) => a.push("-i", path.join(here, "public/audio-v1/sfx", x.id + ".wav")));
+    g.sfx.forEach((x) => a.push("-i", x.file ? path.join(P, x.file) : path.join(here, "public/audio-v1/sfx", x.id + ".wav")));
     const f = [`[0:a]aformat=sample_rates=48000:channel_layouts=stereo,apad=whole_dur=${total}[n]`];
     g.sfx.forEach((x, i) => {
       const d = x.dur / 1000;
-      const vol = Math.pow(10, (cfg.targetLufs - reg[x.id].lufs) / 20) * (x.vol ?? 1);
-      f.push(`[${i + 1}:a]aformat=sample_rates=48000:channel_layouts=stereo,atrim=0:${d},asetpts=PTS-STARTPTS,lowpass=f=${cfg.lowpassHz},afade=t=in:d=${cfg.fadeMasukDetik},afade=t=out:st=${Math.max(0.05, d - cfg.fadeKeluarDetik)}:d=${Math.min(cfg.fadeKeluarDetik, d - 0.05)},volume=${vol.toFixed(4)},adelay=${x.at}|${x.at}[s${i}]`);
+      const vol = Math.pow(10, (cfg.targetLufs - (x.lufs ?? reg[x.id].lufs)) / 20) * (x.vol ?? 1);
+      f.push(`[${i + 1}:a]aformat=sample_rates=48000:channel_layouts=stereo,atrim=0:${d},asetpts=PTS-STARTPTS,lowpass=f=${cfg.lowpassHz},afade=t=in:d=${x.fadeIn ?? cfg.fadeMasukDetik},afade=t=out:st=${Math.max(0.05, d - cfg.fadeKeluarDetik)}:d=${Math.min(cfg.fadeKeluarDetik, d - 0.05)},volume=${vol.toFixed(4)},adelay=${x.at}|${x.at}[s${i}]`);
     });
     f.push(`[n]${g.sfx.map((_, i) => `[s${i}]`).join("")}amix=inputs=${g.sfx.length + 1}:normalize=0:duration=first,alimiter=limit=0.95[a]`);
     if (only) a.push("-filter_complex", f.join(";"), "-map", "[a]", o);

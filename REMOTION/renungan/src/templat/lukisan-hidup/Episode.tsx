@@ -22,7 +22,20 @@ export type Efek =
   | { t: "crack"; x: number; y: number }
   | { t: "seed"; file: string; x0: number; y0: number; x1: number; y1: number };
 
+// Opsi per episode (PROJECTS/ID/lukisan-hidup/gerak.json -> "opsi"). Semua boleh kosong.
+export type Lapis = { latar: string; lapis: string; geser: number; debu: [number, number]; zoom?: { s: number; cx: number; cy: number; sy: number } };
+export type Opsi = {
+  captionTop?: number;
+  captionSize?: number;
+  fadeAkhir?: number;
+  fade?: Record<string, number>;
+  origin?: Record<string, [number, number]>;
+  lapis?: Record<string, Lapis>;
+  jejak?: Record<string, number[][]>;
+};
+
 export type Data = {
+  opsi?: Opsi;
   id: string;
   rev: string;
   durationMs: number;
@@ -272,6 +285,59 @@ const Effects = ({ list, len, id, rev }: { list?: Efek[]; len: number; id: strin
   </>
 );
 
+// Lapisan bergerak: latar + tokoh transparan yang diseret, dengan debu di kaki kursi.
+const Seret = ({ l, len, dir }: { l: Lapis; len: number; dir: string }) => {
+  const frame = useCurrentFrame();
+  const t = frame / Math.max(1, len);
+  const dx = -l.geser + 2 * l.geser * t;
+  const langkah = Math.abs(Math.sin((frame / FPS) * Math.PI * 1.7));
+  const getar = Math.sin(frame * 2.3) * 1.6;
+  const z = l.zoom;
+  const penuh = { position: "absolute", width: "100%", height: "100%" } as const;
+  return (
+    <AbsoluteFill style={z ? { transformOrigin: `${z.cx}px ${z.cy}px`, transform: `translate(${540 - z.cx}px, ${z.sy - z.cy}px) scale(${z.s})` } : undefined}>
+      <Img src={staticFile(dir + l.latar)} style={{ ...penuh, transform: `translateX(${-18 * t}px) scale(1.04)` }} />
+      <Img src={staticFile(dir + l.lapis)} style={{ ...penuh, transform: `translate(${dx}px, ${-7 * langkah + getar}px)` }} />
+      {Array.from({ length: 14 }).map((_, i) => {
+        const p = ((frame + i * 3) % 22) / 22;
+        const d = 10 + p * 34 + rnd(i) * 12;
+        return (
+          <div
+            key={i}
+            style={{
+              position: "absolute",
+              left: l.debu[0] + dx - p * (60 + rnd(i + 3) * 70) - d / 2,
+              top: l.debu[1] - p * (18 + rnd(i + 7) * 40) - d / 2,
+              width: d,
+              height: d,
+              borderRadius: "50%",
+              background: "rgba(214,184,146,0.9)",
+              filter: "blur(5px)",
+              opacity: (1 - p) * 0.75,
+            }}
+          />
+        );
+      })}
+    </AbsoluteFill>
+  );
+};
+
+// Dua garis jejak seretan yang tergambar pelan. Tiap garis: [x1, y1, x2, y2].
+const Jejak = ({ list }: { list: number[][] }) => {
+  const frame = useCurrentFrame();
+  const p = interpolate(frame, [12, 55], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  return (
+    <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+      {list.map(([x1, y1, x2, y2], i) => (
+        <g key={i} strokeLinecap="round" opacity={p > 0 ? 1 : 0}>
+          <line x1={x1} y1={y1} x2={x1 + (x2 - x1) * p} y2={y1 + (y2 - y1) * p} stroke="rgba(70,45,30,0.7)" strokeWidth={9} />
+          <line x1={x1 + 6} y1={y1} x2={x1 + 6 + (x2 - x1) * p} y2={y1 + (y2 - y1) * p} stroke="rgba(255,236,200,0.75)" strokeWidth={3} />
+        </g>
+      ))}
+    </svg>
+  );
+};
+
 const Judul = ({ text }: { text: string }) => {
   const frame = useCurrentFrame();
   const o = interpolate(frame, [18, 48, 100, 130], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
@@ -297,7 +363,7 @@ const Judul = ({ text }: { text: string }) => {
   );
 };
 
-const Caption = ({ list }: { list: Data["captions"] }) => {
+const Caption = ({ list, top, size = 58 }: { list: Data["captions"]; top?: number; size?: number }) => {
   const frame = useCurrentFrame();
   const ms = (frame * 1000) / FPS;
   const c = list.find((x) => ms >= x.startMs && ms < x.endMs);
@@ -306,18 +372,19 @@ const Caption = ({ list }: { list: Data["captions"] }) => {
   const o = interpolate(local, [0, 0.18], [0, 1], { extrapolateRight: "clamp" });
   const rise = interpolate(local, [0, 0.22], [28, 0], { extrapolateRight: "clamp" });
   return (
-    <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 150 }}>
+    <AbsoluteFill style={top === undefined ? { justifyContent: "flex-end", alignItems: "center", paddingBottom: 150 } : { justifyContent: "flex-start", alignItems: "center", paddingTop: top }}>
       <div
         style={{
           opacity: o,
           transform: `translateY(${rise}px) scale(${0.96 + 0.04 * Math.min(1, local / 0.22)})`,
           fontFamily: "LoraLocal, serif",
           fontWeight: 600,
-          fontSize: 58,
+          fontSize: size,
           lineHeight: 1.25,
           color: "#FFF6E6",
           textAlign: "center",
           width: 900,
+          whiteSpace: "pre-line",
           padding: "18px 30px",
           borderRadius: 24,
           background: "rgba(30,20,12,0.55)",
@@ -332,7 +399,10 @@ const Caption = ({ list }: { list: Data["captions"] }) => {
 
 const Shot = ({ d, s, first }: { d: Data; s: Data["scenes"][number]; first: boolean }) => {
   const frame = useCurrentFrame();
-  const fade = first ? 0 : FADE;
+  const fade = first ? 0 : (d.opsi?.fade?.[s.id] ?? FADE);
+  const origin = d.opsi?.origin?.[s.id];
+  const lapis = d.opsi?.lapis?.[s.id];
+  const jejak = d.opsi?.jejak?.[s.id];
   const len = F(s.endMs) - F(s.startMs) + fade;
   const [s0, s1, x0, x1, y0, y1] = d.cam[s.id] ?? [1, 1.05, 0, 0, 0, 0];
   const t = frame / Math.max(1, len);
@@ -344,8 +414,9 @@ const Shot = ({ d, s, first }: { d: Data; s: Data["scenes"][number]; first: bool
   const src = staticFile("produksi/" + d.id + "/" + d.rev + "/" + s.id + ".png");
   return (
     <AbsoluteFill style={{ opacity, overflow: "hidden", background: "#000" }}>
-      <AbsoluteFill style={{ transform: `translate(${x}%, ${y}%) scale(${scale})` }}>
-        <Img src={src} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+      <AbsoluteFill style={{ transform: `translate(${x}%, ${y}%) scale(${scale})`, transformOrigin: origin ? `${origin[0]}px ${origin[1]}px` : undefined }}>
+        {lapis ? <Seret l={lapis} len={len} dir={"produksi/" + d.id + "/" + d.rev + "/"} /> : <Img src={src} style={{ width: "100%", height: "100%", objectFit: "cover" }} />}
+        {jejak ? <Jejak list={jejak} /> : null}
         <SwayLayer list={d.sway[s.id]} src={src} />
         <Effects list={d.efek[s.id]} len={len} id={d.id} rev={d.rev} />
       </AbsoluteFill>
@@ -360,13 +431,13 @@ export const LukisanHidup = ({ data: d }: { data: Data }) => {
   useFont(staticFile("produksi/" + d.id + "/" + d.rev + "/Lora.woff2"));
   const frame = useCurrentFrame();
   const total = durasi(d);
-  const out = interpolate(frame, [total - 60, total - 15], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const out = interpolate(frame, d.opsi?.fadeAkhir ? [total - d.opsi.fadeAkhir, total - 1] : [total - 60, total - 15], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
     <AbsoluteFill style={{ background: "#000" }}>
       <Audio src={staticFile("produksi/" + d.id + "/narasi.wav")} />
       <AbsoluteFill style={{ opacity: out }}>
         {d.scenes.map((s, i) => {
-          const from = Math.max(0, F(s.startMs) - (i ? FADE : 0));
+          const from = Math.max(0, F(s.startMs) - (i ? (d.opsi?.fade?.[s.id] ?? FADE) : 0));
           const end = i === d.scenes.length - 1 ? total : F(s.endMs);
           return (
             <Sequence key={s.id} from={from} durationInFrames={end - from}>
@@ -375,8 +446,8 @@ export const LukisanHidup = ({ data: d }: { data: Data }) => {
           );
         })}
       </AbsoluteFill>
-      <Sequence durationInFrames={total - 30}>
-        <Caption list={d.captions} />
+      <Sequence durationInFrames={d.opsi?.fadeAkhir ? total : total - 30}>
+        <Caption list={d.captions} top={d.opsi?.captionTop} size={d.opsi?.captionSize} />
       </Sequence>
     </AbsoluteFill>
   );

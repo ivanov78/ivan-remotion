@@ -698,3 +698,64 @@ Episode `santo-yosef-e07a24d5` (80,1 d, 9:16, Tokoh Hidup). Konsep A "Tangan Yos
 - Final: OUTPUT-REMOTION/SIAP POSTING/kursi-kosong-final.mp4 (25,3 s, -16,67 LUFS, -4,30 dBTP, SHA-256 c58a31ab…2107). QC/kredit di PROJECTS/kursi-kosong-38408668/final.
 - Batas uji: audio belum didengar saya, gerak penuh ditonton Romo saja. Tidak dikirim/diterbitkan. Tayang paling lambat 24 Des.
 - Variasi layak dipakai lagi: kotak kuning di caption biasa (kotakMs), transisi kursigeser/senja/bantal/bintang/turun. Perubahan templat Tokoh Hidup belum di-commit.
+
+## 2026-12-25 • Claude Code • kursi-biru-edb3d969 tahap 1 dan draf storyboard
+- Sumber PROJECTS/MASUK/kursi biru/kursi biru.mp3 (42,8 s). Tahap 1 diserahkan; ejaan Andaikan, kebagian, bagi-Nya dikoreksi. Audio belum didengar.
+- Draf PROJECTS/kursi-biru-edb3d969/storyboard/storyboard-kursi-biru.md (45,1 s, 8 adegan). Menunggu persetujuan Romo dan pilihan templat; 1B dan tahap 2 belum diserahkan, belum ada permintaan gambar.
+
+## 2026-12-25 • Claude Code • kursi-biru-edb3d969 tahap 2 dan permintaan gambar
+- Storyboard disetujui Romo (Lukisan Hidup, anak laki-laki). Tahap 2 diserahkan; handoff/GAMBAR-CODEX-ANTIGRAVITY.md (lembar + 14 PNG, tanpa SVG). Menunggu PNG Codex.
+- Untuk tahap 4: caption pita atas, lapisan bergerak s01/s02, tahan akhir 2,3 s (opsi per episode).
+
+## 2026-12-25 • Claude Code • kursi-biru-edb3d969 tahap 3 dan 4
+- 14 PNG Codex diterima; s02 diganti bidikan dekat lapisan s01. Render r01 45,14 s, -16,6 LUFS: PROJECTS/kursi-biru-edb3d969/preview/preview.mp4.
+- Templat Lukisan Hidup: opsi per episode (caption atas, lapisan diseret+debu, titik zoom, jejak, fade, tahan akhir); belum di-commit.
+- Belum: ditonton/didengar, tahap 5-6, SIAP POSTING.
+
+## 2026-12-25 • Claude Code • kursi-biru-edb3d969 tahap 5-6 selesai
+- Final OUTPUT-REMOTION/SIAP POSTING/kursi-biru-final.mp4 (45,14 s, -16,6 LUFS). QC/kredit di PROJECTS/kursi-biru-edb3d969/final.
+- Batas: audio belum didengar pembuat, pratinjau Facebook belum dicek; tidak diterbitkan.
+- Layak dipakai lagi: caption pita atas, lapisan anak+kursi diseret dengan debu, titik zoom per adegan, jejak seretan. Perubahan templat belum di-commit.
+
+## 2026-12-25 • Claude Code • gua-natal-tidak-bocor-0f18e4c7 tahap 1 (belum diserahkan) dan draf storyboard
+- Sumber PROJECTS/MASUK/gua yang tidak bocor (69,5 s). Kalimat pembuka "Gua Natal kita tidak bocor" tidak ada di rekaman (dicek ulang dengan whisper); jeda berita 3-4 s juga belum ada.
+- Draf storyboard/storyboard-gua-natal-draf.md (Tokoh Hidup gaya Jahitan, sekitar 75 s). Menunggu jawaban Romo. Kuota Codex habis: PNG dan SVG ke Antigravity.
+- Batas: audio belum didengar, belum ada gambar atau render.
+
+## 2026-12-25 • Claude Code • gua-kita-tidak-bocor-f6effb43 rekaman ulang
+- Menggantikan gua-natal-tidak-bocor-0f18e4c7 (dibiarkan, tidak dipakai). Rekaman 80,4 s, transkrip cocok naskah. Tahap 1 belum diserahkan.
+- storyboard/storyboard-gua-natal.md (sekitar 84,4 s dengan jeda berita 4 s), menunggu persetujuan Romo. Audio belum didengar.
+
+## 2026-12-25 • Claude Code • gua-kita-tidak-bocor-jeda-berita-8816c9ed tahap 1-2 diserahkan
+- Episode yang dipakai (menggantikan -0f18e4c7 dan -f6effb43). Audio + jeda berita 4 s = 84,4 s. Storyboard 16 adegan disetujui Romo.
+- handoff/GAMBAR-CODEX-ANTIGRAVITY.md: dua blok untuk Antigravity (15 PNG, 7 SVG). Menunggu gambar.
+- Untuk tahap 4: 15 transisi bertema cerita (storyboard/creative-direction.md), klip Flow adegan 01, 06, 08, 12, 16; adegan 13 kartu berita dibuat kode.
+- Batas: audio belum didengar.
+
+## 2026-12-25 • Claude Code • gambar gua natal sebagian
+- Antigravity: 6/15 PNG (01-05, 08), 7/7 SVG; kuota gambar reset sekitar 26 Des 01.50. PNG diperiksa visual, lulus.
+- OUTPUT-REMOTION/flow-gua-natal/01.png + prompt-flow.txt (adegan 01). Klip 06, 08, 12, 16 menyusul.
+
+## 2026-12-25 • Claude Code • gua natal tahap 3 diserahkan
+- 15/15 PNG (6 Antigravity, 9 Gemini dari Romo, latar hijau dikeying) dan 7/7 SVG.
+- OUTPUT-REMOTION/flow-gua-natal: klip adegan 01, 05, 06, 08, 16 (12 diganti 05; terpal dianimasi kode). Menunggu klip Flow.
+- Berikutnya: adegan.json, transisi baru, render th-r01.
+
+## 2026-12-25 • Claude Code • gua natal tahap 4: draf th-r01
+- 85,9 s, OUTPUT-REMOTION/gua-natal/gua-natal-draf.mp4. Transisi g-* dan gerak 7 SVG di GuaNatal.tsx; opsi baru persis, warnaTeks, berita, hujan, gelap, skala, dy, teksBawah, latar musik/sesuaiBrief (belum di-commit).
+- Hujan jeda berita -27 LUFS (arahan brief, di atas batas SFX -38): tunggu penilaian Romo.
+- Belum: ditonton/didengar, tahap 5-6, SIAP POSTING.
+
+## 2026-12-25 • Claude Code • gua natal th-r02
+- Permintaan Romo: kartu penutup Ivanovich + RD Frederik Ivan Haryanto; jeda berita +3 s (opsi sisipJeda di tokoh-hidup.mjs, berkas tahap 1 tidak diubah). Angka 648 muncul 3,4 s sesudah judul.
+- OUTPUT-REMOTION/gua-natal/gua-natal-draf2.mp4, 92,9 s, -16,5 LUFS. preview/preview.mp4 (serah 4) masih th-r01; final harus memakai th-r02 bila disetujui.
+- Belum: ditonton/didengar, tahap 5-6, SIAP POSTING.
+
+## 2026-12-25 • Claude Code • gua natal tahap 5-6 selesai
+- Final OUTPUT-REMOTION/SIAP POSTING/gua-natal-tidak-bocor-final.mp4 (th-r02, 92,9 s, -16,5 LUFS). QC/kredit di PROJECTS/gua-kita-tidak-bocor-jeda-berita-8816c9ed/final.
+- Disetujui Romo ("mantap"). Audio belum didengar pembuat; tidak diterbitkan. Perubahan templat Tokoh Hidup dan GuaNatal.tsx belum di-commit.
+- Layak dipakai lagi: transisi g-*, kartu berita, hujan, sisipJeda, batas adegan persis.
+
+## 2026-12-25 • Claude Code • gua natal sampul, caption, git
+- Sampul Gemini (Romo) jadi 1080x1920 di SIAP POSTING; caption di final/CAPTION-DAN-SAMPUL.md.
+- Templat di-commit 50cdae7 dan digabung ke main (belum di-push).
