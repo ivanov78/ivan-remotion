@@ -34,5 +34,23 @@
   "license": "Sesuai paket ElevenLabs Romo",
   "credit": "Dibuat dengan ElevenLabs",
   "gain": -9
+ },
+ "sukacita-1": {
+  "lufs": -27.5,
+  "peak": -8.2,
+  "title": "Petik Sukacita 1",
+  "category": "Instrumen Romo",
+  "description": "Instrumen ElevenLabs pilihan Romo.",
+  "file": "musik/sukacita-1.mp3",
+  "music": true,
+  "seconds": 30,
+  "hz": 48000,
+  "channels": 2,
+  "sha256": "09606f707bbe2ccb7f3f4ea9c99ba82fb0de983c40fbeb6db7f98ce56d1b9a10",
+  "source": "ElevenLabs (Romo)",
+  "date": "2026-12-26",
+  "license": "Sesuai paket ElevenLabs Romo",
+  "credit": "Dibuat dengan ElevenLabs",
+  "gain": -9
  }
 }

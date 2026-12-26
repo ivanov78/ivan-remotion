@@ -169,7 +169,7 @@ for (const nama of [...new Set(cfg0.adegan.flatMap((a) => [a.klip, ...(a.pelaku 
     fs.rmSync(dir, { recursive: true, force: true });
     const raw = path.join(dir, "raw");
     fs.mkdirSync(raw, { recursive: true });
-    const k = run("ffmpeg", ["-v", "error", "-y", "-i", sumber, "-vf", "fps=30,scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2:color=0x00B140,chromakey=0x00B140:0.16:0.06,format=rgba,despill=type=green", path.join(raw, "%03d.png")]);
+    const k = run("ffmpeg", ["-v", "error", "-y", "-i", sumber, "-vf", "fps=30,scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2:color=0x00B140," + (cfg0.kunciWarna ? "format=rgba" : "chromakey=0x00B140:0.16:0.06,format=rgba,despill=type=green"), path.join(raw, "%03d.png")]);
     if (k.status !== 0) throw new Error("Chroma key klip gagal: " + (k.stderr || "").slice(0, 300));
     const pk = `
 import sys, json, glob, os
@@ -177,6 +177,16 @@ from PIL import Image
 raw, dst = sys.argv[1], sys.argv[2]
 fs = sorted(glob.glob(os.path.join(raw, "*.png")))
 bb = None
+if len(sys.argv) > 3:
+    # kunciWarna: hanya hijau yang dibuang, biru muda (air mata, wajah pucat) tetap utuh
+    from PIL import ImageChops
+    for f in fs:
+        r, g, b, _ = Image.open(f).convert("RGBA").split()
+        mx = ImageChops.lighter(r, b)
+        hijau = ImageChops.subtract(g, mx)
+        alfa = hijau.point(lambda v: max(0, min(255, (75 - v) * 255 // 45)))
+        g = Image.composite(ImageChops.darker(g, mx), g, hijau.point(lambda v: 255 if v > 18 else 0))
+        Image.merge("RGBA", (r, g, b, alfa)).save(f)
 for f in fs:
     b = Image.open(f).getchannel("A").point(lambda v: 255 if v > 10 else 0).getbbox()
     if b: bb = b if not bb else (min(bb[0], b[0]), min(bb[1], b[1]), max(bb[2], b[2]), max(bb[3], b[3]))
@@ -186,7 +196,7 @@ for f in fs:
     Image.open(f).crop(bb).save(os.path.join(dst, os.path.basename(f)))
 print(json.dumps({"n": len(fs), "x": bb[0], "y": bb[1], "w": bb[2] - bb[0], "h": bb[3] - bb[1]}))
 `;
-    const kp = run("python", ["-I", "-c", pk, raw, dir]);
+    const kp = run("python", ["-I", "-c", pk, raw, dir, ...(cfg0.kunciWarna ? ["warna"] : [])]);
     if (kp.status !== 0) throw new Error("Pemotongan klip gagal: " + (kp.stderr || "").slice(0, 300));
     fs.rmSync(raw, { recursive: true, force: true });
     wr(meta, JSON.parse(kp.stdout));

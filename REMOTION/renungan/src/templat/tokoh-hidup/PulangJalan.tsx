@@ -70,8 +70,24 @@ export const Para = ({ id, daftar, frame, durF, awal }: { id: string; daftar: Pe
         }
         const n = k ? (k.sekali ? Math.min(frame, k.n - 1) : k.bolak ? k.n - 1 - Math.abs((frame % (2 * k.n - 2)) - (k.n - 1)) : frame % k.n) : 0;
         const src = k ? staticFile("produksi/" + id + "/" + k.dir + "/" + String(n + 1).padStart(3, "0") + ".png") : staticFile("produksi/" + id + "/kartun/" + a.img);
+        // jalur [[detik, dx, dy, putar, skala], ...]: tokoh berpindah mengikuti titik-titik ini
+        let putar = 0;
+        let jsk = 1;
+        const jl = (a as { jalur?: number[][] }).jalur;
+        if (jl) {
+          const j = jl.findIndex((x) => x[0] > t);
+          const A = j < 0 ? jl[jl.length - 1] : jl[Math.max(0, j - 1)];
+          const B = j < 0 ? A : jl[j];
+          const [d0, x0, y0, r0 = 0, s0 = 1] = A;
+          const [d1, x1, y1, r1 = 0, s1 = 1] = B;
+          const u = halus(jepit((t - d0) / Math.max(0.001, d1 - d0)));
+          tx += x0 + (x1 - x0) * u;
+          ty += y0 + (y1 - y0) * u;
+          putar = r0 + (r1 - r0) * u;
+          jsk = s0 + (s1 - s0) * u;
+        }
         const isi = (
-          <div key={i} style={{ position: "absolute", left: a.x - a.w / 2 + gx + tx, top: a.bawah - h + (1 - pop) * 46 + ty, width: a.w, height: h, opacity: Math.min(1, pop * 1.5), transform: `scale(${sk})`, transformOrigin: "50% 100%" }}>
+          <div key={i} style={{ position: "absolute", left: a.x - a.w / 2 + gx + tx, top: a.bawah - h + (1 - pop) * 46 + ty, width: a.w, height: h, opacity: Math.min(1, pop * 1.5), transform: `scale(${sk * jsk}) rotate(${putar}deg)`, transformOrigin: "50% 100%" }}>
             <Img src={src} style={{ width: "100%", height: "100%", transformOrigin: "50% 100%", transform: `${a.balik ? "scaleX(-1) " : ""}scaleY(${napas})`, filter: (a.kuning ? (() => { const y = a.kuning[0] + (a.kuning[1] - a.kuning[0]) * jepit(p * 1.25); return `sepia(${(0.65 * y).toFixed(2)}) saturate(${(1 + 1.6 * y).toFixed(2)}) brightness(${(1 + 0.1 * y).toFixed(2)}) `; })() : "") + "drop-shadow(0 18px 22px rgba(10,5,10,0.45))", ...masker(a.pudarAtas, a.pudarBawah) }} />
           </div>
         );

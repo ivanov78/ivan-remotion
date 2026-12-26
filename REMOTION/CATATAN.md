@@ -856,3 +856,53 @@ Episode `santo-yosef-e07a24d5` (80,1 d, 9:16, Tokoh Hidup). Konsep A "Tangan Yos
 - Gerak yang layak dipakai lagi: daun pintu (intip, tutup, peralihan), peralihan piring, teks besar per kata.
 - Instrumen Romo dicatat di public/audio-v1/instrumen-romo.json (registry.json dikunci pipeline).
 - Batas: audio tidak didengar dan gerak penuh tidak ditonton pembuat. Kode templat dan dua musik belum di-commit.
+
+## 2026-12-26 — Claude Code — Kepiting dalam Ember, tahap 1-2
+- ID kepiting-dalam-ember-0326c234, audio 62,93 s. DIRECTED; konsep Dari Dasar Ember (tarik ke bawah dibalik jadi dorong ke atas); 18 adegan.
+- handoff/GAMBAR-CODEX-ANTIGRAVITY.md: Codex 5 latar + 13 PNG, Antigravity 6 SVG (motif-songke disalin dari episode Datang).
+- Batas: audio belum didengar. Belum ada gambar atau render.
+
+## 2026-12-26 — Claude Code — Kepiting dalam Ember, draf th-r01
+- 13 PNG Codex lolos cek; 6 SVG Antigravity XML sah, tanpa teks/bitmap (laporan-svg.md tidak ditulis Antigravity).
+- Baru: KepitingEmber.tsx (capit, balon mencapit, ember rebah, mata, peralihan e-); opsi pelaku `jalur` di PulangJalan.tsx (opsional). Musik sukacita-1 (petik) masuk instrumen-romo.json.
+- Draf: OUTPUT-REMOTION/pratinjau/kepiting-dalam-ember-th-r01.mp4, 69,93 dtk, -16,6 LUFS, puncak -3,6 dBFS, dekode bersih. Diperiksa lewat cuplikan bingkai; belum didengar dan ditonton utuh.
+- Menunggu 5 klip Flow (OUTPUT-REMOTION/flow-kepiting/): 01 ke kartun/flow, 05 ke kartun/sekali, 09, 12, 17 ke kartun/flow.
+
+## 2026-12-26 — Claude Code — Kepiting dalam Ember, th-r03
+- Lima klip Flow (dari PROJECTS/MASUK) dipasang: flow/01, 09, 12, 17 dan sekali/05. Kilatan h-sinar di adegan dorong dan akhir dilepas.
+- Pratinjau: OUTPUT-REMOTION/pratinjau/kepiting-dalam-ember-th-r03.mp4; 69,93 dtk, -16,6 LUFS, puncak -3,6 dBFS, dekode bersih. Cuplikan bingkai saja; belum didengar dan ditonton utuh.
+- Menunggu persetujuan Romo, lalu tahap 3-6, sampul, caption.
+
+## 2026-12-26 — Claude Code — Kepiting dalam Ember, final
+- Romo: "finalkan". th-r03 menjadi master; tahap 3-6 diserahkan.
+- Final: OUTPUT-REMOTION/SIAP POSTING/kepiting-dalam-ember-final.mp4 (69,93 dtk, -16,6 LUFS, puncak -3,6 dBFS). SHA-256 cde7aabf6a487ffd251990edb428171c13df8f3b81caf420c20ec000ebfa22eb.
+- Caption di final/CAPTION-DAN-SAMPUL.md; acuan sampul OUTPUT-REMOTION/sampul-kepiting/.
+- Gerak yang layak dipakai lagi: opsi jalur pelaku, balon bercapit yang menarik turun, capit menyentak, ember rebah.
+- Batas: audio tidak didengar dan gerak penuh tidak ditonton pembuat. Kode templat dan sukacita-1 belum di-commit.
+
+## 2026-12-26 — Claude Code — Jangan Kubur di Sini (humor), tahap 1
+- ID jangan-kubur-di-sini-9c1404a6; audio gabungan 64,78 s (--sinkron). CONSULT sesuai storyboard Romo: tiga gaya di consultation/konsep.json, menunggu pilihan.
+- "BANGUN" jatuh di 61,06 s (storyboard memperkirakan 58,2). Belum didengar; belum ada gambar atau render.
+- Kepiting dalam Ember: commit/push ditunda atas permintaan Romo sampai proyek ini dibuat.
+
+## 2026-12-26 — Claude Code — Jangan Kubur di Sini, tahap 2
+- Romo memilih gaya A (komik lucu). Storyboard 21 adegan mengikuti audio; handoff/GAMBAR-CODEX-ANTIGRAVITY.md: Codex 5 latar + 15 PNG, Antigravity 8 SVG.
+- Menunggu gambar dan bunyi ElevenLabs (cerocos, ting, jangkrik, rem). Belum ada render.
+
+## 2026-12-26 — Claude Code — Jangan Kubur di Sini, draf th-r01
+- 15 PNG Codex lolos cek, 8 SVG Antigravity sah. Baru: DomiKomik.tsx (teks komik, ledakan, garis kejut, kendaraan, papan harga, bayangan, panel).
+- Bunyi: cerocos ElevenLabs (-38 LUFS); "ting" dan "rem" diganti pustaka; jangkrik buatan ffmpeg.
+- Draf: OUTPUT-REMOTION/pratinjau/jangan-kubur-di-sini-th-r01.mp4, 73,28 dtk, -16,6 LUFS, puncak -3,7 dBFS, dekode bersih. Cuplikan bingkai saja; belum didengar dan ditonton utuh.
+- Menunggu 5 klip Flow (OUTPUT-REMOTION/flow-domi/): 02, 05, 06 ke kartun/flow; 13, 14 ke kartun/sekali. Jangkrik dinaikkan posisinya, masuk di render berikutnya.
+
+## 2026-12-26 — Claude Code — Jangan Kubur di Sini, th-r03
+- Lima klip Flow dipasang (flow/02, 05, 06; sekali/13, 14). Kunci hijau baru opsional `kunciWarna` di tokoh-hidup.mjs supaya air mata biru dan wajah pucat tidak pudar (episode lain tidak berubah).
+- Pratinjau: OUTPUT-REMOTION/pratinjau/jangan-kubur-di-sini-th-r03.mp4; 73,28 dtk, -16,6 LUFS, puncak -3,7 dBFS, dekode bersih. Cuplikan bingkai saja; belum didengar dan ditonton utuh.
+- Menunggu persetujuan Romo, lalu tahap 3-6, sampul, caption; kemudian commit dan push (termasuk Kepiting).
+
+## 2026-12-26 — Claude Code — Jangan Kubur di Sini, final
+- Romo: "mantap sekali. finalkan". th-r03 menjadi master; tahap 3-6 diserahkan.
+- Final: OUTPUT-REMOTION/SIAP POSTING/jangan-kubur-di-sini-final.mp4 (73,28 dtk, -16,6 LUFS, puncak -3,7 dBFS). SHA-256 81db05998e8878aae8136a6285802b5b5fc44984a272e82a8cd2ed545a017ec9.
+- Resep humor yang layak dipakai lagi: ocehan menumpuk lalu hening, callback topi, jeda panjang sebelum punchline, bayangan mendadak beku, ekor jangkrik.
+- Caption di final/CAPTION-DAN-SAMPUL.md; acuan sampul OUTPUT-REMOTION/sampul-domi/.
+- Batas: audio tidak didengar pembuat.
