@@ -759,3 +759,56 @@ Episode `santo-yosef-e07a24d5` (80,1 d, 9:16, Tokoh Hidup). Konsep A "Tangan Yos
 ## 2026-12-25 • Claude Code • gua natal sampul, caption, git
 - Sampul Gemini (Romo) jadi 1080x1920 di SIAP POSTING; caption di final/CAPTION-DAN-SAMPUL.md.
 - Templat di-commit 50cdae7 dan digabung ke main (belum di-push).
+
+## 2026-12-25 • Claude Code • pulang-lewat-jalan-lain-aee6ea55 draf storyboard
+- Sumber PROJECTS/MASUK/pulang lewat jalan lain (74,4 s), transkrip cocok naskah. Tahap 1 belum diserahkan (jeda +1 s dan diam akhir lewat sisipJeda).
+- storyboard/storyboard-pulang-draf.md menunggu persetujuan Romo (latar penuh bergerak baru, rekaman asli, pembuat gambar, kartu penutup).
+
+## 2026-12-25 • Claude Code • pulang lewat jalan lain tahap 1-2 diserahkan
+- Romo setuju: gambar Gemini, kartu penutup dipasang, bunyi langkah ElevenLabs.
+- handoff/GAMBAR-GEMINI.md: 8 latar, 13 potongan, 7 SVG (Antigravity), 3 bunyi. Menunggu bahan.
+
+## 2026-12-26 • Claude Code • pulang lewat jalan lain tahap 3 diserahkan
+- 8 latar + 13 potongan Gemini, 7 SVG Antigravity, 3 bunyi ElevenLabs.
+- OUTPUT-REMOTION/flow-pulang: klip adegan 01, 06, 07, 09, 12, 16. Menunggu klip.
+- Berikutnya: dukungan latar penuh di Tokoh Hidup, transisi baru, render th-r01.
+
+## 2026-12-26 • Claude Code • pulang lewat jalan lain render th-r01
+- Klip Flow (6) ke kartun/07.mp4 dan kartun/sekali/{01,06,09,12,16}.mp4; klip 16 dipotong detik 1,1-2,15 (kaki keluar bingkai).
+- Baru: src/templat/tokoh-hidup/PulangJalan.tsx (latar lukisan penuh, pelaku bebas tata, gerak SVG, transisi p-*). Hanya aktif bila adegan punya `latar`.
+- tokoh-hidup.mjs: latar, pelaku, ekorMs, tahanTeks, bunyi per peralihan, SFX berkas episode (assets/).
+- svg/istana-tanpa-salib.svg: salinan tanpa salib (berkas asli utuh).
+- Hasil: out/.../tokoh-hidup-th-r01.mp4, salinan OUTPUT-REMOTION/pratinjau/; 82,86 s, -16,6 LUFS. Musik tipis -32..-34 LUFS (diminta brief), SFX -38.
+- Belum: audio belum didengar; episode lama belum dirender ulang untuk uji regresi; tahap 4-6 menunggu persetujuan Romo.
+
+## 2026-12-26 • Claude Code • pulang lewat jalan lain final
+- Disetujui Romo. Tahap 4-6 diserahkan. SIAP POSTING/pulang-lewat-jalan-lain-final.mp4; caption di final/CAPTION-DAN-SAMPUL.md.
+- Menunggu sampul Gemini (acuan di OUTPUT-REMOTION/sampul-pulang/). Perubahan templat belum di-commit.
+- Sampul Gemini (Romo) jadi 1080x1920: SIAP POSTING/pulang-lewat-jalan-lain-sampul.png.
+
+## 2026-12-26 • Claude Code • pisang-karbitan-4e7c79ef tahap 1 dan konsep
+- Audio PROJECTS/MASUK/pisang karbitan (final 73,22 s, -17,2 LUFS); transkrip sama dengan naskah. Serah tahap 1; audio belum didengar.
+- Romo minta pilih dari 2-3 konsep: consultation/konsep.json (A meja makan, B satu kebun, C kata jadi karbit; saran C). Menunggu pilihan. Belum ada storyboard.
+- Untuk caption: kata.json menulis "kepala nya", tampilkan "kepalanya".
+- Keputusan Romo 26 Des: PNG oleh Codex, SVG oleh Antigravity; kartu penutup Ivanovich / RD Frederik Ivan Haryanto dipasang. Konsep A/B/C belum dipilih.
+
+## 2026-12-26 • Claude Code • pisang-karbitan-4e7c79ef tahap 1B-2
+- Romo minta variasi paling menarik: gabungan C (kata jadi karbit) + A (keluarga) + B (kebun). Storyboard 16 adegan, serah 2.
+- handoff/GAMBAR-CODEX-ANTIGRAVITY.md: Codex 3 latar + 11 PNG, Antigravity 6 SVG. Menunggu gambar.
+- Rencana: teks kinetik, sisipJeda +1 s sebelum 65,48 s, diam akhir 2 s, musik tipis, SFX -38, penutup Ivanovich. Audio belum didengar.
+
+## 2026-12-26 • Claude Code • pisang karbitan render draf th-r01
+- PNG Codex (11 + 3 latar) dan 6 SVG Antigravity diterima; periksa-kartun SEMUA OK.
+- Baru: src/templat/tokoh-hidup/PisangKarbitan.tsx (gerak SVG, hiasan k-*, transisi k-*); Episode.tsx, PulangJalan.tsx (opsi kuning), tokoh-hidup.mjs (tanpaKutipSesudahMs, kata kosong). Episode lama belum dirender ulang untuk uji regresi.
+- Hasil OUTPUT-REMOTION/pratinjau/pisang-karbitan-th-r01.mp4; diperiksa lewat bingkai diam saja, audio belum didengar.
+- OUTPUT-REMOTION/flow-pisang: gambar 01, 03, 07, 08 (ganti 11), 09 dan prompt-flow.txt. Menunggu klip; tahap 3-6 belum diserahkan.
+
+## 2026-12-26 • Claude Code • pisang karbitan th-r02 dengan klip Flow
+- 5 klip dari PROJECTS/MASUK/pisang karbitan disalin ke kartun/flow (01,03,07,09) dan kartun/sekali/08; dipasang di adegan.json.
+- OUTPUT-REMOTION/pratinjau/pisang-karbitan-th-r02.mp4, 81,72 s, -16,6 LUFS. Bingkai contoh: latar hijau bersih. Belum ditonton penuh dan belum didengar.
+- Menunggu persetujuan Romo sebelum tahap 3-6 dan SIAP POSTING.
+
+## 2026-12-26 • Claude Code • pisang karbitan final
+- Disetujui Romo. Tahap 3-6 diserahkan. SIAP POSTING/pisang-karbitan-final.mp4; caption di final/CAPTION-DAN-SAMPUL.md.
+- Menunggu sampul Gemini (acuan di OUTPUT-REMOTION/sampul-pisang/). Perubahan templat belum di-commit.
+- Sampul Gemini (Romo) 1080x1920 disalin ke SIAP POSTING/pisang-karbitan-sampul.png.

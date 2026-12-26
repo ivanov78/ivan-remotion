@@ -152,9 +152,11 @@ if (cfg0.sisipJeda) {
   for (const x of cfg0.sfxTambah ?? []) x.dariMs = geser(x.dariMs);
   for (const x of cfg0.sfxLatar ?? []) (x.dariMs = geser(x.dariMs)), (x.keMs = geser(x.keMs));
 }
+// ekorMs: hening tambahan sesudah narasi (adegan terakhir tetap tampil)
+if (cfg0.ekorMs) duck.durationMs += cfg0.ekorMs;
 // 1a. klip animasi berlatar hijau (#00B140) -> urutan PNG transparan terpotong ke kotak isi gabungan
 const klipInfo = {};
-for (const nama of [...new Set(cfg0.adegan.map((a) => a.klip).filter(Boolean))]) {
+for (const nama of [...new Set(cfg0.adegan.flatMap((a) => [a.klip, ...(a.pelaku ?? []).map((p) => p.klip)]).filter(Boolean))]) {
   const sumber = path.join(kartunDir, nama);
   if (!fs.existsSync(sumber)) {
     console.log("Peringatan: klip belum ada, adegan memakai PNG diam:", nama);
@@ -204,6 +206,10 @@ for (const k of cfg0.koreksi ?? []) {
   if (!w) throw new Error("Koreksi: tidak ada kata pada startMs " + k.startMs);
   w.t = k.t;
 }
+// tanpaKutipSesudahMs: buang tanda kutip transkrip sesudah waktu itu (kalimat kutipan pembuka tetap berkutip)
+if (cfg0.tanpaKutipSesudahMs !== undefined) for (const w of words) if (w.startMs > cfg0.tanpaKutipSesudahMs) w.t = w.t.replace(/["“”]/g, "");
+// kata yang dikosongkan lewat koreksi (suku kata terpisah di transkrip) tidak ditampilkan
+for (let i = words.length - 1; i >= 0; i--) if (!words[i].t) words.splice(i, 1);
 const chunk = (ws) => {
   const out = [];
   let c = [];
@@ -241,6 +247,13 @@ const adegan = cfg0.adegan.map((a0, i, all) => {
   const fi = a.foto ? fotoInfo[String(a.foto).replace(/\.[a-z]+$/i, "")] : null;
   if (a.foto && !fi) throw new Error("Foto tidak ada di PROJECTS/ID/foto: " + a.foto);
   if (a.file && !i0) console.log("Peringatan: PNG belum ada, adegan " + (i + 1) + " tanpa tokoh:", a.file);
+  // pelaku di atas lukisan: ukuran dihitung dari PNG atau klip
+  const pelaku = (a.pelaku ?? []).map((p) => {
+    const i1 = info[p.img];
+    if (!i1) throw new Error("PNG pelaku tidak ada: " + p.img);
+    const k = p.klip ? klipInfo[p.klip] : null;
+    return { ...p, klip: k ?? undefined, h: Math.round((p.w * (k ? k.h : i1.h)) / (k ? k.w : i1.w)) };
+  });
   // benda SVG bergerak: teks berkas dibaca dari PROJECTS/ID/svg, tinggi dihitung dari viewBox
   const benda = (a.benda ?? []).map((b) => {
     const sp = path.join(P, "svg", b.file);
@@ -262,10 +275,19 @@ const adegan = cfg0.adegan.map((a0, i, all) => {
     ...(a.koran ? { koran: a.koran } : {}),
     ...(a.titik ? { titik: a.titik } : {}),
     ...(benda.length ? { benda } : {}),
+    ...(pelaku.length ? { pelaku } : {}),
+    ...Object.fromEntries(["latar", "tint", "kam", "hiasan"].filter((x) => a[x] !== undefined).map((x) => [x, a[x]])),
     ...(a.efek ? { efek: a.efek } : {}),
-    potong: chunk(ws),
+    // tahanTeks: kalimat terakhir tetap di layar sampai adegan habis
+    potong: a.tahanTeks ? [{ ...chunk(ws)[0], endMs: endMs + 400, kata: chunk(ws).flatMap((p) => p.kata) }] : chunk(ws),
   };
 });
+
+// latar lukisan penuh: PROJECTS/ID/latar -> public/produksi/ID/latar
+for (const f of new Set(cfg0.adegan.map((a) => a.latar).filter(Boolean))) {
+  fs.mkdirSync(path.join(pub, "latar"), { recursive: true });
+  fs.copyFileSync(must(path.join(P, "latar", f)), path.join(pub, "latar", f));
+}
 
 // 3. data.json, entry.tsx, aset
 const data = { id, rev, ...(cfg0.teksBawah ? { teksBawah: cfg0.teksBawah } : {}), kertas: !!cfg0.kertas, durationMs: duck.durationMs, closingFrames: cfg0.penutup ? 165 : 45, ...(cfg0.penutup ? { penutup: cfg0.penutup } : {}), teks: cfg0.teks ?? "caption", ...(cfg0.efekKata ? { efekKata: cfg0.efekKata } : {}), ...(cfg0.kotakMs ? { kotakMs: cfg0.kotakMs } : {}), ...(cfg0.paralaks ? { paralaks: true } : {}), warna: cfg0.warna, adegan };
@@ -300,8 +322,13 @@ console.log("Siap:", path.relative(root, src), "| adegan", adegan.length);
 
 // 4. SFX lembut tiap ganti adegan
 const cfg = json(path.join(T, "aturan-sfx.json"));
-const sfx = adegan.slice(1).map((a) => ({ id: cfg.gantiPer?.[a.transisi] ?? cfg.ganti.id, at: Math.max(0, a.startMs + cfg.ganti.offset), dur: cfg.ganti.dur }));
-for (const x of cfg0.sfxTambah ?? []) sfx.push({ id: x.id, at: x.dariMs, dur: x.dur });
+// adegan.bunyi: id SFX untuk peralihan adegan itu, atau false untuk hening
+const sfx = adegan.slice(1).flatMap((a, i) => {
+  const b = cfg0.adegan[i + 1].bunyi;
+  return b === false ? [] : [{ id: b ?? cfg.gantiPer?.[a.transisi] ?? cfg.ganti.id, at: Math.max(0, a.startMs + cfg.ganti.offset), dur: cfg.ganti.dur }];
+});
+// berkas: bunyi milik episode (PROJECTS/ID/assets); asal = LUFS berkas, lufs = sasaran (tidak di atas level SFX baku)
+for (const x of cfg0.sfxTambah ?? []) sfx.push({ id: x.id, at: x.dariMs, dur: x.dur, ...(x.berkas ? { berkas: must(path.join(P, "assets", x.berkas)), asal: x.asal, lufs: Math.min(x.lufs ?? cfg.targetLufs, cfg.targetLufs), mulai: x.mulai ?? 0 } : {}) });
 // kilau lembut pada kata penting, paling banyak satu per adegan dan berjarak minimal 6 detik
 let akhirKilau = -1e9;
 for (const a of adegan)
@@ -343,7 +370,7 @@ if (flag("--render")) {
   const reg = json(path.join(here, "src/audio/registry.json"));
   const total = (duck.durationMs / 1000 + (cfg0.penutup ? 5.5 : 1.5)).toFixed(2);
   const a = ["-v", "error", "-y", "-i", narasi];
-  sfx.forEach((x) => a.push("-i", path.join(here, "public/audio-v1/sfx", x.id + ".wav")));
+  sfx.forEach((x) => a.push("-i", x.berkas ?? path.join(here, "public/audio-v1/sfx", x.id + ".wav")));
   latarSfx.forEach((x) => a.push("-stream_loop", "-1", "-i", path.join(here, "public/audio-v1", x.musik ? "musik" : "sfx", x.id + (x.musik ? ".mp3" : ".wav"))));
   const f = [`[0:a]aformat=sample_rates=48000:channel_layouts=stereo,apad=whole_dur=${total}[n]`];
   latarSfx.forEach((x, i) => {
@@ -353,8 +380,8 @@ if (flag("--render")) {
   });
   sfx.forEach((x, i) => {
     const d = x.dur / 1000;
-    const vol = Math.pow(10, (cfg.targetLufs - reg[x.id].lufs) / 20);
-    f.push(`[${i + 1}:a]aformat=sample_rates=48000:channel_layouts=stereo,atrim=0:${d},asetpts=PTS-STARTPTS,lowpass=f=${cfg.lowpassHz},afade=t=in:d=${cfg.fadeMasukDetik},afade=t=out:st=${Math.max(0.02, d - cfg.fadeKeluarDetik)}:d=${Math.min(cfg.fadeKeluarDetik, d - 0.02)},volume=${vol.toFixed(4)},adelay=${x.at}|${x.at}[s${i}]`);
+    const vol = Math.pow(10, ((x.lufs ?? cfg.targetLufs) - (x.asal ?? reg[x.id].lufs)) / 20);
+    f.push(`[${i + 1}:a]aformat=sample_rates=48000:channel_layouts=stereo,atrim=${x.mulai ?? 0}:${(x.mulai ?? 0) + d},asetpts=PTS-STARTPTS,asetpts=PTS-STARTPTS,lowpass=f=${cfg.lowpassHz},afade=t=in:d=${cfg.fadeMasukDetik},afade=t=out:st=${Math.max(0.02, d - cfg.fadeKeluarDetik)}:d=${Math.min(cfg.fadeKeluarDetik, d - 0.02)},volume=${vol.toFixed(4)},adelay=${x.at}|${x.at}[s${i}]`);
   });
   const semua = [...sfx.map((_, i) => `[s${i}]`), ...latarSfx.map((_, i) => `[l${i}]`)];
   f.push(semua.length ? `[n]${semua.join("")}amix=inputs=${semua.length + 1}:normalize=0:duration=first,alimiter=limit=0.95[a]` : `[n]anull[a]`);
