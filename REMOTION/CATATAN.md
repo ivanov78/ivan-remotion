@@ -812,3 +812,30 @@ Episode `santo-yosef-e07a24d5` (80,1 d, 9:16, Tokoh Hidup). Konsep A "Tangan Yos
 - Disetujui Romo. Tahap 3-6 diserahkan. SIAP POSTING/pisang-karbitan-final.mp4; caption di final/CAPTION-DAN-SAMPUL.md.
 - Menunggu sampul Gemini (acuan di OUTPUT-REMOTION/sampul-pisang/). Perubahan templat belum di-commit.
 - Sampul Gemini (Romo) 1080x1920 disalin ke SIAP POSTING/pisang-karbitan-sampul.png.
+
+## 2026-12-26 • Claude Code • periksa-dulu-dapurmu-0e968b91 tahap 1 dan konsep
+- Audio 43,96 s; serah tahap 1; belum didengar. Konsep A dasar tempat beras, B tagihan berteriak, C meja dari atas; saran A. Menunggu pilihan Romo.
+
+## 2026-12-26 • Claude Code • periksa dulu dapurmu tahap 1B-2
+- Konsep A + tagihan berjatuhan. Storyboard 15 adegan, serah 2. handoff/GAMBAR-CODEX-ANTIGRAVITY.md: Codex 4 latar + 11 PNG, Antigravity 5 SVG.
+- Terbuka: bunyi takaran (berkas ElevenLabs) dan levelnya.
+
+## 2026-12-26 • Claude Code • periksa dulu dapurmu render draf th-r01
+- PNG Codex (11+4 latar), 5 SVG Antigravity, takaran.mp3 ElevenLabs. Baru: DapurPeriksa.tsx; opsi bulat, tanpaTeks, guncang, sfxTambah.bebas.
+- Hantaman takaran pembuka sengaja lebih keras dari SFX baku (Romo tidak menolak saran; perlu dipastikan saat menonton). Jeda awal 0,7 s.
+- OUTPUT-REMOTION/pratinjau/periksa-dulu-dapurmu-th-r01.mp4; flow-dapur 01,03,04,07,11. Menunggu klip; belum didengar/ditonton.
+- Bunyi takaran diperbaiki (tanpa pudar-masuk); puncak 0 dBFS, diturunkan ke -22 LUFS untuk render berikutnya. Romo minta "Like & Share": dipasang di adegan terakhir sebelum kartu penutup (kartu tidak diubah).
+
+## 2026-12-26 — Claude Code — Periksa Dulu Dapurmu, th-r02
+- Ajakan "Like & Share" dibatalkan Romo dan dilepas; ekor kembali 1,5 dtk.
+- Lima klip Flow dipasang: 01, 04, 07, 11 (bolak-balik) dan 03 (putar sekali).
+- Render: 51,66 dtk, -16,6 LUFS, puncak -0,5 dBFS. Diperiksa lewat cuplikan bingkai; belum ditonton dan didengar utuh.
+- Pratinjau: OUTPUT-REMOTION/pratinjau/periksa-dulu-dapurmu-th-r02.mp4.
+- Belum: persetujuan Romo, lalu tahap 3-6, sampul, caption.
+
+## 2026-12-26 — Claude Code — Periksa Dulu Dapurmu, final
+- Romo: "finalkan". th-r02 menjadi master; tahap 3-6 diserahkan.
+- Final: OUTPUT-REMOTION/SIAP POSTING/periksa-dulu-dapurmu-final.mp4 (51,66 dtk, -16,6 LUFS, puncak -0,5 dBFS, dekode bersih). SHA-256 f04bb1c028e31d15848ff10b0df9928b72e527d31bbdc0f7340337dcbc8727e4.
+- Caption: PROJECTS/periksa-dulu-dapurmu-0e968b91/final/CAPTION-DAN-SAMPUL.md. Acuan sampul: OUTPUT-REMOTION/sampul-dapur/.
+- Gerak yang layak dipakai lagi: kamera dari dasar wadah (bulat), tagihan berjatuhan, guncang saat bunyi.
+- Batas: audio tidak didengar dan gerak penuh tidak ditonton pembuat. Kode templat belum di-commit.

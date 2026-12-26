@@ -276,7 +276,7 @@ const adegan = cfg0.adegan.map((a0, i, all) => {
     ...(a.titik ? { titik: a.titik } : {}),
     ...(benda.length ? { benda } : {}),
     ...(pelaku.length ? { pelaku } : {}),
-    ...Object.fromEntries(["latar", "tint", "kam", "hiasan"].filter((x) => a[x] !== undefined).map((x) => [x, a[x]])),
+    ...Object.fromEntries(["latar", "tint", "kam", "hiasan", "tanpaTeks", "guncang"].filter((x) => a[x] !== undefined).map((x) => [x, a[x]])),
     ...(a.efek ? { efek: a.efek } : {}),
     // tahanTeks: kalimat terakhir tetap di layar sampai adegan habis
     potong: a.tahanTeks ? [{ ...chunk(ws)[0], endMs: endMs + 400, kata: chunk(ws).flatMap((p) => p.kata) }] : chunk(ws),
@@ -328,7 +328,7 @@ const sfx = adegan.slice(1).flatMap((a, i) => {
   return b === false ? [] : [{ id: b ?? cfg.gantiPer?.[a.transisi] ?? cfg.ganti.id, at: Math.max(0, a.startMs + cfg.ganti.offset), dur: cfg.ganti.dur }];
 });
 // berkas: bunyi milik episode (PROJECTS/ID/assets); asal = LUFS berkas, lufs = sasaran (tidak di atas level SFX baku)
-for (const x of cfg0.sfxTambah ?? []) sfx.push({ id: x.id, at: x.dariMs, dur: x.dur, ...(x.berkas ? { berkas: must(path.join(P, "assets", x.berkas)), asal: x.asal, lufs: Math.min(x.lufs ?? cfg.targetLufs, cfg.targetLufs), mulai: x.mulai ?? 0 } : {}) });
+for (const x of cfg0.sfxTambah ?? []) sfx.push({ id: x.id, at: x.dariMs, dur: x.dur, ...(x.berkas ? { berkas: must(path.join(P, "assets", x.berkas)), asal: x.asal, bebas: !!x.bebas, lufs: x.bebas ? x.lufs : Math.min(x.lufs ?? cfg.targetLufs, cfg.targetLufs), mulai: x.mulai ?? 0 } : {}) });
 // kilau lembut pada kata penting, paling banyak satu per adegan dan berjarak minimal 6 detik
 let akhirKilau = -1e9;
 for (const a of adegan)
@@ -381,7 +381,7 @@ if (flag("--render")) {
   sfx.forEach((x, i) => {
     const d = x.dur / 1000;
     const vol = Math.pow(10, ((x.lufs ?? cfg.targetLufs) - (x.asal ?? reg[x.id].lufs)) / 20);
-    f.push(`[${i + 1}:a]aformat=sample_rates=48000:channel_layouts=stereo,atrim=${x.mulai ?? 0}:${(x.mulai ?? 0) + d},asetpts=PTS-STARTPTS,asetpts=PTS-STARTPTS,lowpass=f=${cfg.lowpassHz},afade=t=in:d=${cfg.fadeMasukDetik},afade=t=out:st=${Math.max(0.02, d - cfg.fadeKeluarDetik)}:d=${Math.min(cfg.fadeKeluarDetik, d - 0.02)},volume=${vol.toFixed(4)},adelay=${x.at}|${x.at}[s${i}]`);
+    f.push(`[${i + 1}:a]aformat=sample_rates=48000:channel_layouts=stereo,atrim=${x.mulai ?? 0}:${(x.mulai ?? 0) + d},asetpts=PTS-STARTPTS,asetpts=PTS-STARTPTS,${x.bebas ? "" : `lowpass=f=${cfg.lowpassHz},afade=t=in:d=${cfg.fadeMasukDetik},`}afade=t=out:st=${Math.max(0.02, d - cfg.fadeKeluarDetik)}:d=${Math.min(cfg.fadeKeluarDetik, d - 0.02)},volume=${vol.toFixed(4)},adelay=${x.at}|${x.at}[s${i}]`);
   });
   const semua = [...sfx.map((_, i) => `[s${i}]`), ...latarSfx.map((_, i) => `[l${i}]`)];
   f.push(semua.length ? `[n]${semua.join("")}amix=inputs=${semua.length + 1}:normalize=0:duration=first,alimiter=limit=0.95[a]` : `[n]anull[a]`);

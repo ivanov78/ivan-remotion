@@ -15,7 +15,7 @@ export type KlipPulang = { dir: string; sekali?: boolean; bolak?: boolean; n: nu
 export type Pelaku = {
   img: string; x: number; bawah: number; w: number; h: number; klip?: KlipPulang;
   balik?: boolean; pudarAtas?: number; pudarBawah?: number; geserX?: [number, number]; skala?: [number, number];
-  gerak?: "napas" | "diam" | "getar" | "langkah"; langkahDi?: number; kuning?: [number, number];
+  gerak?: "napas" | "diam" | "getar" | "langkah"; langkahDi?: number; kuning?: [number, number]; bulat?: [number, number, number];
 };
 // kam: [zoom awal, zoom akhir, geser-x awal, geser-x akhir, geser-y awal, geser-y akhir]
 export type Kam = number[];
@@ -70,11 +70,13 @@ export const Para = ({ id, daftar, frame, durF, awal }: { id: string; daftar: Pe
         }
         const n = k ? (k.sekali ? Math.min(frame, k.n - 1) : k.bolak ? k.n - 1 - Math.abs((frame % (2 * k.n - 2)) - (k.n - 1)) : frame % k.n) : 0;
         const src = k ? staticFile("produksi/" + id + "/" + k.dir + "/" + String(n + 1).padStart(3, "0") + ".png") : staticFile("produksi/" + id + "/kartun/" + a.img);
-        return (
+        const isi = (
           <div key={i} style={{ position: "absolute", left: a.x - a.w / 2 + gx + tx, top: a.bawah - h + (1 - pop) * 46 + ty, width: a.w, height: h, opacity: Math.min(1, pop * 1.5), transform: `scale(${sk})`, transformOrigin: "50% 100%" }}>
             <Img src={src} style={{ width: "100%", height: "100%", transformOrigin: "50% 100%", transform: `${a.balik ? "scaleX(-1) " : ""}scaleY(${napas})`, filter: (a.kuning ? (() => { const y = a.kuning[0] + (a.kuning[1] - a.kuning[0]) * jepit(p * 1.25); return `sepia(${(0.65 * y).toFixed(2)}) saturate(${(1 + 1.6 * y).toFixed(2)}) brightness(${(1 + 0.1 * y).toFixed(2)}) `; })() : "") + "drop-shadow(0 18px 22px rgba(10,5,10,0.45))", ...masker(a.pudarAtas, a.pudarBawah) }} />
           </div>
         );
+        // bulat [cx, cy, r]: pelaku hanya tampak di dalam lingkaran (mulut wadah)
+        return a.bulat ? <AbsoluteFill key={i} style={{ clipPath: `circle(${a.bulat[2]}px at ${a.bulat[0]}px ${a.bulat[1]}px)` }}>{isi}</AbsoluteFill> : isi;
       })}
     </>
   );
