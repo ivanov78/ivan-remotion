@@ -839,3 +839,20 @@ Episode `santo-yosef-e07a24d5` (80,1 d, 9:16, Tokoh Hidup). Konsep A "Tangan Yos
 - Caption: PROJECTS/periksa-dulu-dapurmu-0e968b91/final/CAPTION-DAN-SAMPUL.md. Acuan sampul: OUTPUT-REMOTION/sampul-dapur/.
 - Gerak yang layak dipakai lagi: kamera dari dasar wadah (bulat), tagihan berjatuhan, guncang saat bunyi.
 - Batas: audio tidak didengar dan gerak penuh tidak ditonton pembuat. Kode templat belum di-commit.
+
+## 2026-12-26 — Claude Code — Datang Waktu Masih Hidup, tahap 1
+- ID datang-waktu-masih-hidup-5e426275, audio 49,08 s. Tiga konsep di consultation/konsep.json; menunggu pilihan Romo.
+- Batas: audio belum didengar. Belum ada storyboard, gambar, atau render.
+- Tahap 2 selesai: Romo memilih A (celah pintu) ditambah piring dari B; 14 adegan. Menunggu PNG Codex dan SVG Antigravity (handoff/GAMBAR-CODEX-ANTIGRAVITY.md). Musik rencana duka-2 lalu harapan-4.
+- Gambar Codex dan SVG Antigravity masuk (05 diganti versi revisi Codex; lama di kartun-acuan/05-lama.png). Modul baru HidupPintu.tsx (daun pintu, peralihan piring, teks besar, ayat); duka-2 dan harapan-4 masuk pustaka musik (cabang belum di-commit).
+- Draf th-r01 (gambar diam, klip belum ada): OUTPUT-REMOTION/pratinjau/datang-waktu-masih-hidup-th-r01.mp4. Diperiksa lewat cuplikan bingkai; belum didengar dan ditonton utuh.
+- Menunggu 5 klip Flow (OUTPUT-REMOTION/flow-hidup/): 01 ke kartun/flow, 03 ke kartun, 05 dan 08 ke kartun/flow, 11 ke kartun/sekali.
+- th-r02: lima klip Flow dipasang (03 dipotong 2,3 dtk). 57,58 dtk, -16,6 LUFS, puncak -3,7 dBFS. OUTPUT-REMOTION/pratinjau/datang-waktu-masih-hidup-th-r02.mp4. Menunggu persetujuan Romo, lalu tahap 3-6.
+
+## 2026-12-26 — Claude Code — Datang Waktu Masih Hidup, final
+- Romo: "finalkan". th-r02 menjadi master; tahap 3-6 diserahkan.
+- Final: OUTPUT-REMOTION/SIAP POSTING/datang-waktu-masih-hidup-final.mp4 (57,58 dtk, -16,6 LUFS, puncak -3,7 dBFS).
+- Caption di final/CAPTION-DAN-SAMPUL.md; acuan sampul OUTPUT-REMOTION/sampul-hidup/.
+- Gerak yang layak dipakai lagi: daun pintu (intip, tutup, peralihan), peralihan piring, teks besar per kata.
+- Instrumen Romo dicatat di public/audio-v1/instrumen-romo.json (registry.json dikunci pipeline).
+- Batas: audio tidak didengar dan gerak penuh tidak ditonton pembuat. Kode templat dan dua musik belum di-commit.

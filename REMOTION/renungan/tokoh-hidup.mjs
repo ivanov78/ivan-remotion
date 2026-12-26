@@ -367,7 +367,8 @@ if (flag("--render")) {
     r = run("npx", ra.filter((x) => x !== "--gl=angle").map((x) => (x === "--concurrency=6" ? "--concurrency=4" : x)), { cwd: here, stdio: "inherit" });
   }
   if (r.status !== 0) throw new Error("Render gagal");
-  const reg = json(path.join(here, "src/audio/registry.json"));
+  // instrumen milik Romo dicatat terpisah: registry.json ikut dikunci oleh pipeline
+  const reg = { ...json(path.join(here, "src/audio/registry.json")), ...json(path.join(here, "public/audio-v1/instrumen-romo.json")) };
   const total = (duck.durationMs / 1000 + (cfg0.penutup ? 5.5 : 1.5)).toFixed(2);
   const a = ["-v", "error", "-y", "-i", narasi];
   sfx.forEach((x) => a.push("-i", x.berkas ?? path.join(here, "public/audio-v1/sfx", x.id + ".wav")));

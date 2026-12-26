@@ -1,0 +1,38 @@
+{
+ "duka-2": {
+  "lufs": -30.7,
+  "peak": -20.7,
+  "title": "Cello Duka 2",
+  "category": "Instrumen Romo",
+  "description": "Instrumen ElevenLabs pilihan Romo.",
+  "file": "musik/duka-2.mp3",
+  "music": true,
+  "seconds": 30,
+  "hz": 48000,
+  "channels": 2,
+  "sha256": "0df0030224090ba9716a0ce7d39aa2d8f3af2b0fba45ef04171f1756525c915c",
+  "source": "ElevenLabs (Romo)",
+  "date": "2026-12-26",
+  "license": "Sesuai paket ElevenLabs Romo",
+  "credit": "Dibuat dengan ElevenLabs",
+  "gain": -9
+ },
+ "harapan-4": {
+  "lufs": -15.1,
+  "peak": -2.8,
+  "title": "Petik Harapan 4",
+  "category": "Instrumen Romo",
+  "description": "Instrumen ElevenLabs pilihan Romo.",
+  "file": "musik/harapan-4.mp3",
+  "music": true,
+  "seconds": 30,
+  "hz": 48000,
+  "channels": 2,
+  "sha256": "8e5f09d553e5f3c94ffd7c0e0bbbe3abad6b5c5be90cd272a9cb3e2286bd6af8",
+  "source": "ElevenLabs (Romo)",
+  "date": "2026-12-26",
+  "license": "Sesuai paket ElevenLabs Romo",
+  "credit": "Dibuat dengan ElevenLabs",
+  "gain": -9
+ }
+}
