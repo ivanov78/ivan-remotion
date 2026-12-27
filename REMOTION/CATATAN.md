@@ -923,3 +923,43 @@ Episode `santo-yosef-e07a24d5` (80,1 d, 9:16, Tokoh Hidup). Konsep A "Tangan Yos
 - Romo: "finalkan". r02 menjadi master: OUTPUT-REMOTION/SIAP POSTING/dashboard-merah-final.mp4 (133,18 dtk, -16,8 LUFS, puncak -1,4 dBFS). SHA-256 6693e6df3677e681496598e3bdf60815391c261e6357b8964affd60de1f19101.
 - Sampul dashboard-merah-sampul.png; caption di PROJECTS/MASUK/dashboardmerah/final/CAPTION-DAN-SAMPUL.md.
 - Resep yang layak dipakai lagi: bersihkan suara dengan arnndn (RNNoise) sebelum EQ, pil di atas kepala saat Romo memegang benda, zoom berganti per kalimat.
+
+## 2026-12-27 — Claude Code — Anak Siapa Paling Tinggi Pangkatnya (humor), tahap 1-2
+- ID anak-siapa-hehe-9dcd5873 (MASUK/kebanggaan ibu-ibu), 60,03 dtk. DIRECTED, gaya komik lucu, 20 adegan.
+- Handoff gambar: Codex 5 latar + 18 PNG, Antigravity 8 SVG. Menunggu gambar; belum ada render. Audio belum didengar.
+
+## 2026-12-27 — Claude Code — Anak Siapa Paling Tinggi Pangkatnya, draf th-r01
+- 18 PNG Codex lolos cek, 5 latar, 8 SVG Antigravity. Baru: PangkatKomik.tsx (meter pangkat, stempel level, podium, kata membanting, meter jebol, pilihan komentar); hiasan "m-terang" mematikan tirai gelap. Adegan dibuat PROJECTS/ID/tokoh-hidup/buat-adegan.cjs; jeda 0,8 dtk sebelum "Oh my God".
+- Draf: OUTPUT-REMOTION/pratinjau/anak-siapa-paling-tinggi-th-r01.mp4, 69,83 dtk, -16,8 LUFS, puncak -3,3 dBFS, dekode bersih. Cuplikan bingkai saja; belum didengar dan ditonton utuh.
+- Menunggu 5 klip Flow (OUTPUT-REMOTION/flow-ibu/): 08, 09, 12 ke kartun/flow; 15, 18 ke kartun/sekali.
+
+## 2026-12-27 — Claude Code — Anak Siapa Paling Tinggi Pangkatnya, draf th-r02
+- Lima klip Flow dipasang (flow/08, 09, 12; sekali/15, 18); bunyi "dum" saat Mama Kardinal mendarat.
+- Draf: OUTPUT-REMOTION/pratinjau/anak-siapa-paling-tinggi-th-r02.mp4, 69,83 dtk, -16,8 LUFS, puncak -3,3 dBFS, dekode bersih. Cuplikan bingkai saja; belum didengar dan ditonton utuh.
+- Menunggu persetujuan Romo, lalu tahap 3-6, sampul, caption, dan final.
+
+## 2026-12-27 — Claude Code — Anak Siapa Paling Tinggi Pangkatnya, final
+- Romo: "hahahah....finalkan". th-r02 menjadi master; tahap 3-6 diserahkan.
+- Final: OUTPUT-REMOTION/SIAP POSTING/anak-siapa-paling-tinggi-final.mp4 dan -sampul.png (dirakit Claude Code dari PNG episode). Caption di final/CAPTION-DAN-SAMPUL.md.
+- Resep humor yang layak dipakai lagi: meter pangkat yang naik lalu jebol, podium pamer, tahan jeda sebelum punchline, kata membanting satu per satu, ekor tanpa kata.
+- Belum di-commit (PangkatKomik.tsx, sisipan di Episode.tsx, catatan).
+
+## 2026-12-27 — Claude Code — Kasih Umat (humor), tahap 1-2
+- ID kasih-umat-04311f94 (MASUK/kasih ibu), 31,48 dtk. DIRECTED, komik lucu. Handoff gambar: Codex 4 latar + 21 PNG, Antigravity 7 SVG.
+- Menunggu gambar; belum ada render. Audio belum didengar.
+
+## 2026-12-27 — Claude Code — Kasih Umat (Pisang Sedikit), draf th-r01
+- 21 PNG, 4 latar, 7 SVG diterima. Baru di PangkatKomik.tsx: timbangan muatan motor, kartu prakiraan cuaca wajah Mama, lonceng, awan, matahari, keringat, hati, bulu.
+- Draf: OUTPUT-REMOTION/pratinjau/pisang-sedikit-th-r01.mp4. Cuplikan bingkai saja; belum didengar dan ditonton utuh.
+- Menunggu 5 klip Flow (OUTPUT-REMOTION/flow-kasih/): 05, 06, 10, 15, 21 ke kartun/flow.
+
+## 2026-12-27 — Claude Code — Kasih Umat, draf th-r03
+- Lima klip Flow dipasang (flow/05, 06, 10, 15, 21); 15 dipotong mulai detik 1,7 (asli di kartun/asli). Bulu SVG di adegan ayam dibuang.
+- Draf: OUTPUT-REMOTION/pratinjau/pisang-sedikit-th-r03.mp4, 43,57 dtk, -16,5 LUFS, puncak -4,0 dBFS, dekode bersih. Cuplikan bingkai saja; belum didengar dan ditonton utuh.
+- Menunggu persetujuan Romo, lalu tahap 3-6, sampul, caption, final.
+
+## 2026-12-27 — Claude Code — Kasih Umat (Pisang Sedikit), final
+- Romo: "hahaha..finalkan". th-r03 menjadi master; tahap 3-6 diserahkan.
+- Final: OUTPUT-REMOTION/SIAP POSTING/pisang-sedikit-final.mp4 dan -sampul.png. Caption di final/CAPTION-DAN-SAMPUL.md.
+- Resep humor tambahan: ukuran ironis ("SEDIKIT." di depan tandan raksasa), kartu prakiraan cuaca wajah, barang menumpuk dan timbangan jebol, jeda haru lalu punchline.
+- Belum di-commit.

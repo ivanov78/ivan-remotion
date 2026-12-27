@@ -1,6 +1,7 @@
 // Templat baku "Tokoh Hidup": tokoh kartun PNG transparan, tanpa latar bergambar, dengan animasi halus.
 // Isi episode dari data.json (dibuat oleh tokoh-hidup.mjs). SFX dicampur terpisah lewat ffmpeg.
 import { cssKomik, HiasanKomik, PeralihanKomik } from "./DomiKomik";
+import { cssPangkat, HiasanPangkat } from "./PangkatKomik";
 import { cssEmber, HiasanEmber, PeralihanEmber } from "./KepitingEmber";
 import { useEffect, useState } from "react";
 import { Mark } from "../../shapes";
@@ -2538,7 +2539,7 @@ const SvgBenda = ({ b, i, frame, durF, ix }: { b: Benda; i: number; frame: numbe
         transform: `scale(${masuk * zoom}) rotate(${goyang + (b.rot ?? 0) + gosokR}deg)`,
         filter: b.buram ? `blur(${b.buram}px)` : "drop-shadow(0 12px 16px rgba(30,20,20,0.18))",
       }}
-      dangerouslySetInnerHTML={{ __html: `<style>${kidal("svg")}{width:100%;height:100%;display:block}${cssBenda(n, k, t, durF / FPS, tulisP, (b as { mode?: string }).mode)}${cssPulang(n, k, t, durF / FPS, (b as { mode?: string }).mode)}${cssPisang(n, k, t, durF / FPS, (b as { mode?: string }).mode, (b as { mulai?: number }).mulai)}${cssDapur(n, k, t, durF / FPS, (b as { mode?: string }).mode)}${cssHidup(n, k, t, durF / FPS, (b as { mode?: string }).mode)}${cssEmber(n, k, t, (b as { mode?: string }).mode)}${cssKomik(n, k, t, (b as { mode?: string }).mode)}</style>` + b.svg.replace(/id="(tulisan|retak|retak2|emas|emas2|batang|jalur|kabel|jejak|alir1|alir2|benang|lingkar|uap1|uap2|pusaran|jahitan|pita|istana|takhta|akar)"/g, 'id="$1" pathLength="100"') }}
+      dangerouslySetInnerHTML={{ __html: `<style>${kidal("svg")}{width:100%;height:100%;display:block}${cssBenda(n, k, t, durF / FPS, tulisP, (b as { mode?: string }).mode)}${cssPulang(n, k, t, durF / FPS, (b as { mode?: string }).mode)}${cssPisang(n, k, t, durF / FPS, (b as { mode?: string }).mode, (b as { mulai?: number }).mulai)}${cssDapur(n, k, t, durF / FPS, (b as { mode?: string }).mode)}${cssHidup(n, k, t, durF / FPS, (b as { mode?: string }).mode)}${cssEmber(n, k, t, (b as { mode?: string }).mode)}${cssKomik(n, k, t, (b as { mode?: string }).mode)}${cssPangkat(n, k, t, (b as { mode?: string }).mode)}</style>` + b.svg.replace(/id="(tulisan|retak|retak2|emas|emas2|batang|jalur|kabel|jejak|alir1|alir2|benang|lingkar|uap1|uap2|pusaran|jahitan|pita|istana|takhta|akar)"/g, 'id="$1" pathLength="100"') }}
     />
     </>
   );
@@ -2761,8 +2762,8 @@ const Shot = ({ a, d, ix, keluarTembus }: { a: Adegan; d: Data; ix: number; kelu
       {a.efek?.includes("bulu") ? <BuluJatuh frame={frame} /> : null}
       {a.gelap ? <AbsoluteFill style={{ background: "#03040A", opacity: a.gelap * Math.min(1, frame / Math.max(1, durF * 0.8)) }} /> : null}
       {a.hujan ? <Hujan frame={frame} kuat={a.hujan} /> : null}
-      {a.hiasan?.map((h) => (h.startsWith("j-") ? <HiasanKomik key={h} jenis={h} frame={frame} /> : h.startsWith("e-") ? <HiasanEmber key={h} jenis={h} frame={frame} /> : h.startsWith("h-") ? <HiasanHidup key={h} jenis={h} frame={frame} ms={ms} id={d.id} benda={a.benda} kata={a.potong.flatMap((p) => p.kata)} /> : h.startsWith("d-") ? <HiasanDapur key={h} jenis={h} frame={frame} ms={ms} kata={a.potong.flatMap((p) => p.kata)} /> : h.startsWith("k-") ? <HiasanPisang key={h} jenis={h} frame={frame} ms={ms} kata={a.potong.flatMap((p) => p.kata)} /> : <Hiasan key={h} jenis={h} frame={frame} durF={durF} />))}
-      {a.latar ? <Tirai /> : null}
+      {a.hiasan?.map((h) => (h.startsWith("m-") ? <HiasanPangkat key={h} jenis={h} frame={frame} /> : h.startsWith("j-") ? <HiasanKomik key={h} jenis={h} frame={frame} /> : h.startsWith("e-") ? <HiasanEmber key={h} jenis={h} frame={frame} /> : h.startsWith("h-") ? <HiasanHidup key={h} jenis={h} frame={frame} ms={ms} id={d.id} benda={a.benda} kata={a.potong.flatMap((p) => p.kata)} /> : h.startsWith("d-") ? <HiasanDapur key={h} jenis={h} frame={frame} ms={ms} kata={a.potong.flatMap((p) => p.kata)} /> : h.startsWith("k-") ? <HiasanPisang key={h} jenis={h} frame={frame} ms={ms} kata={a.potong.flatMap((p) => p.kata)} /> : <Hiasan key={h} jenis={h} frame={frame} durF={durF} />))}
+      {a.latar && !a.hiasan?.includes("m-terang") ? <Tirai /> : null}
       {a.berita ? <Berita frame={frame} /> : null}
       </AbsoluteFill>
       <AbsoluteFill style={{ opacity: (a as { tanpaTeks?: boolean }).tanpaTeks ? 0 : Math.max(0, 1 - q * 2.5) }}>{d.teks === "kinetik" ? <Kinetik a={a} ms={ms} frame={frame} d={a.warnaTeks ? { ...d, warna: { ...d.warna, teks: a.warnaTeks, aksen: "#A3321F", bayang: "0 3px 0 rgba(255,248,234,0.9)" } as Data["warna"] } : d} /> : <Caption a={a} ms={ms} d={d} />}</AbsoluteFill>
