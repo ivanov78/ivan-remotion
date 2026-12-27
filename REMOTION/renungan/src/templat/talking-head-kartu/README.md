@@ -20,3 +20,6 @@ Rujukan kode (jangan diubah; salin untuk episode baru): `rujukan-fp-r01/` di fol
 - Whisper mencatat kata pertama terlalu dini dan menambah ucapan palsu di keheningan akhir.
 - Kata yang tidak jelas (mis. "saya sangka") jangan diubah diam-diam: tanyakan Romo.
 - Jangan membuat Romo mengecil atau memasang UI buatan di atas Romo (ditolak di bm-r01). Sisipan menutup layar penuh sementara suara Romo jalan terus.
+
+## Rujukan kedua: `rujukan-dm-r01/` (Dashboard merah, 2026-12-27)
+Contoh pil teks di atas kepala saat Romo memegang benda, zoom berganti per kalimat, kartu penutup Ivanovich, serta potong dan perbesar video sumber di `dm.mjs siapkan`. Untuk suara berderau: ffmpeg `arnndn` (model `bd.rnnn` dari GregorR/rnnoise-models, mix 0,92) sebelum EQ, kompresor dan loudnorm; `alimiter` pakai `level=disabled`.

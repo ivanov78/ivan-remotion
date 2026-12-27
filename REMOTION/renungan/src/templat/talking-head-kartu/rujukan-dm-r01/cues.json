@@ -1,0 +1,25 @@
+{
+ "ilus": [
+  {
+   "id": "penonton-suka",
+   "a": 33.2,
+   "b": 41.8,
+   "label": "Disukai penonton",
+   "file": "penonton-suka.png"
+  },
+  {
+   "id": "mesin-algoritma",
+   "a": 66.4,
+   "b": 75.6,
+   "label": "Ada algoritma",
+   "file": "mesin-algoritma.svg"
+  },
+  {
+   "id": "gembok-terbuka",
+   "a": 114.2,
+   "b": 124.8,
+   "label": "Konten yang memikat",
+   "file": "gembok-terbuka.svg"
+  }
+ ]
+}

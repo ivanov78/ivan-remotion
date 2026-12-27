@@ -906,3 +906,20 @@ Episode `santo-yosef-e07a24d5` (80,1 d, 9:16, Tokoh Hidup). Konsep A "Tangan Yos
 - Resep humor yang layak dipakai lagi: ocehan menumpuk lalu hening, callback topi, jeda panjang sebelum punchline, bayangan mendadak beku, ekor jangkrik.
 - Caption di final/CAPTION-DAN-SAMPUL.md; acuan sampul OUTPUT-REMOTION/sampul-domi/.
 - Batas: audio tidak didengar pembuat.
+
+## 2026-12-27 — Claude Code — Dashboard merah, draf dm-r01 (Talking Head Kartu)
+- Sumber PROJECTS/MASUK/dashboardmerah/dashboard-merah.mp4 (478x850, 131 dtk). Kode src/produksi/dashboard-merah/dm-r01 (dm.mjs siapkan | still | render | sfx).
+- Audio dibersihkan: RNNoise (arnndn, model bd dari GregorR/rnnoise-models, mix 0,92), EQ, kompresor. Berkas OUTPUT-REMOTION/dashboardmerah/suara-bersih.wav.
+- Tiga kartu, empat pil di atas kepala, zoom bergantian, kartu penutup Ivanovich. Draf: OUTPUT-REMOTION/dashboardmerah/dashboard-merah-draf-r01.mp4 (133,18 dtk).
+- Menunggu 1 PNG Codex dan 2 SVG Antigravity (handoff di folder MASUK), lalu `siapkan`, render, sfx. Kata meragukan: "saya sangka", "Semoga Tuhan senantiasa memberkati kita".
+- Batas: audio belum didengar dan gerak penuh belum ditonton pembuat; hanya cuplikan bingkai dan ukuran audio.
+
+## 2026-12-27 — Claude Code — Dashboard merah, draf r02 (gambar terpasang)
+- PNG penonton-suka (Codex) dan SVG mesin-algoritma, gembok-terbuka (Antigravity) lolos cek dan terpasang.
+- Draf: OUTPUT-REMOTION/dashboardmerah/dashboard-merah-draf-r02.mp4. Menunggu persetujuan Romo, lalu salin ke SIAP POSTING/dashboard-merah-final.mp4.
+- Batas: tidak didengar atau ditonton utuh oleh pembuat.
+
+## 2026-12-27 — Claude Code — Dashboard merah, final
+- Romo: "finalkan". r02 menjadi master: OUTPUT-REMOTION/SIAP POSTING/dashboard-merah-final.mp4 (133,18 dtk, -16,8 LUFS, puncak -1,4 dBFS). SHA-256 6693e6df3677e681496598e3bdf60815391c261e6357b8964affd60de1f19101.
+- Sampul dashboard-merah-sampul.png; caption di PROJECTS/MASUK/dashboardmerah/final/CAPTION-DAN-SAMPUL.md.
+- Resep yang layak dipakai lagi: bersihkan suara dengan arnndn (RNNoise) sebelum EQ, pil di atas kepala saat Romo memegang benda, zoom berganti per kalimat.
