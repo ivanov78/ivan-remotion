@@ -963,3 +963,47 @@ Episode `santo-yosef-e07a24d5` (80,1 d, 9:16, Tokoh Hidup). Konsep A "Tangan Yos
 - Final: OUTPUT-REMOTION/SIAP POSTING/pisang-sedikit-final.mp4 dan -sampul.png. Caption di final/CAPTION-DAN-SAMPUL.md.
 - Resep humor tambahan: ukuran ironis ("SEDIKIT." di depan tandan raksasa), kartu prakiraan cuaca wajah, barang menumpuk dan timbangan jebol, jeda haru lalu punchline.
 - Belum di-commit.
+
+## 2026-12-28 — Claude Code — Salah Masuk Kolekte, draf th-r01
+- 21 PNG, 5 latar (Codex) dan 10 SVG (Antigravity) diterima; roh dipisah dari 07.png menjadi kartun/22.png.
+- Baru: templat/tokoh-hidup/KolekteKomik.tsx (hiasan dan mode "q-": profil, meter, angka slot, kartu Koster, formulir retur, notifikasi surga, hitungan cicilan) disambungkan di Episode.tsx.
+- Susunan adegan: PROJECTS/salah-masuk-kolekte-e020a432/tokoh-hidup/buat-adegan.cjs. Bunyi surga, detak, jangkrik, slot: ffmpeg.
+- Draf: OUTPUT-REMOTION/pratinjau/salah-masuk-kolekte-th-r01.mp4, 55,13 dtk, -16,6 LUFS, puncak -4,0 dBFS, dekode bersih. Cuplikan bingkai saja; belum didengar dan ditonton utuh.
+- Menunggu 5 klip Flow (OUTPUT-REMOTION/flow-kolekte/): 08, 09, 13, 14, 17 ke kartun/flow.
+
+## 2026-12-28 — Claude Code — Salah Masuk Kolekte, draf th-r02
+- Lima klip Flow dipasang (flow/08, 09, 13, 14, 17); klip malaikat juga dipakai di adegan penutup.
+- Draf: OUTPUT-REMOTION/pratinjau/salah-masuk-kolekte-th-r02.mp4. Cuplikan bingkai saja; belum didengar dan ditonton utuh.
+- Menunggu persetujuan Romo, lalu tahap 3-6, sampul, caption, final.
+
+## 2026-12-28 — Claude Code — Salah Masuk Kolekte, final
+- Romo: "finalkan". th-r02 menjadi master; tahap 3-6 diserahkan.
+- Final: OUTPUT-REMOTION/SIAP POSTING/salah-masuk-kolekte-final.mp4 dan -sampul.png. Caption di final/CAPTION-DAN-SAMPUL.md.
+- Resep humor tambahan: angka mesin slot, meter konyol, "notifikasi surga" dengan tombol mati, hitungan cicilan.
+- Belum di-commit.
+
+## 2026-12-28 — Claude Code — Novena Jodoh, final
+- 16 PNG, 4 latar (Codex), 8 SVG (Antigravity). Baru: templat/tokoh-hidup/NovenaKomik.tsx (hiasan dan mode "n-"). Tanpa klip Flow.
+- Final: OUTPUT-REMOTION/SIAP POSTING/novena-jodoh-final.mp4 dan -sampul.png, 41,13 dtk. Belum ditonton Romo; audio belum didengar. Belum di-commit.
+
+## 2026-12-29 — Claude Code — Omong nama orang, tahap 1-2
+- ID omong-nama-orang-3285ede7 (MASUK/omong nama orang), 64,37 dtk. DIRECTED, Tokoh Hidup, motif balon kata yang membesar, 20 adegan.
+- Handoff gambar: Codex 8 latar + 20 PNG, Antigravity 8 SVG. Menunggu gambar; belum ada render. Audio belum didengar.
+
+## 2026-12-29 — Claude Code — Omong nama orang, draf th-r03
+- 20 PNG, 8 latar (Codex), 8 SVG (Antigravity). Baru: templat/tokoh-hidup/GosipKomik.tsx (hiasan, mode dan transisi "o-": teks mengikuti ucapan, balon membesar, beban, pengungkapan), disambungkan di Episode.tsx. Susunan: PROJECTS/omong-nama-orang-3285ede7/tokoh-hidup/buat-adegan.cjs.
+- Draf: OUTPUT-REMOTION/pratinjau/omong-nama-orang-th-r03.mp4. Cuplikan bingkai saja; belum didengar dan ditonton utuh. Tanpa klip Flow.
+- Menunggu persetujuan Romo, lalu tahap 3-6, sampul, caption, final.
+
+## 2026-12-29 — Claude Code — Omong nama orang, final
+- th-r03 menjadi master (dirakit sampai final sesuai kebiasaan; Romo belum menonton).
+- Final: OUTPUT-REMOTION/SIAP POSTING/omong-nama-orang-final.mp4 (72,07 dtk, -16,5 LUFS, puncak -4,1 dBFS) dan -sampul.png. Caption di PROJECTS/omong-nama-orang-3285ede7/final/CAPTION-DAN-SAMPUL.md.
+- Resep yang layak dipakai lagi: teks frasa mengikuti ucapan, benda yang membesar antar tempat, beban di punggung, orang yang dibicarakan muncul di belakang.
+- Belum di-commit.
+
+## 2026-12-29 — Claude Code — Omong nama orang, final th-r04 (klip Flow)
+- Lima klip Flow dipasang (flow/01, 12, 13; sekali/09 mulai detik 1,2; sekali/20), kunciWarna dinyalakan. Klip awalnya terlewat; Romo menegur.
+- Final diganti: OUTPUT-REMOTION/SIAP POSTING/omong-nama-orang-final.mp4 = th-r04 (72.066667 dtk;  I: -16.5 LUFS  Peak: -4.1 dBFS ). Belum ditonton Romo; audio belum didengar. Belum di-commit.
+
+## 2026-12-29 — Claude Code — Omong nama orang disetujui
+- Romo: "finnalkan. lalu commit dan push". th-r04 ditetapkan final; ikut di-commit juga kode Salah Masuk Kolekte dan Novena Jodoh yang belum di-commit.
