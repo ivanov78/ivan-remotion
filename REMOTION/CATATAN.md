@@ -1007,3 +1007,45 @@ Episode `santo-yosef-e07a24d5` (80,1 d, 9:16, Tokoh Hidup). Konsep A "Tangan Yos
 
 ## 2026-12-29 — Claude Code — Omong nama orang disetujui
 - Romo: "finnalkan. lalu commit dan push". th-r04 ditetapkan final; ikut di-commit juga kode Salah Masuk Kolekte dan Novena Jodoh yang belum di-commit.
+
+## 2026-12-29 — Claude Code — Lupa terima kasih, tahap 1-2
+- ID terimakasih-tuhan-6f861e8d (MASUK/lupa terimakasih), 51,07 dtk. DIRECTED, Tokoh Hidup, 17 adegan.
+- Handoff gambar: Codex 7 latar + 17 PNG, Antigravity 8 SVG. Menunggu gambar; belum ada render. Audio belum didengar.
+
+## 2026-12-29 — Claude Code — Lupa terima kasih, draf th-r02
+- 17 PNG, 7 latar (Codex), 8 SVG (Antigravity). Baru: templat/tokoh-hidup/LupaKomik.tsx (ombak, ikan, uang, kartu janji, sepuluh orang, kontak telepon, transisi "t-"), disambungkan di Episode.tsx. Jeda jangkrik 1,5 dtk sesudah "lupa".
+- Draf: OUTPUT-REMOTION/pratinjau/lupa-terimakasih-th-r02.mp4. Cuplikan bingkai saja; belum didengar dan ditonton utuh.
+- Menunggu 5 klip Flow (OUTPUT-REMOTION/flow-lupa/: 01, 03, 07, 11, 17), lalu render ulang dan final.
+
+## 2026-12-29 — Claude Code — Lupa terima kasih, final th-r03
+- Lima klip Flow dipasang (flow/01, 03, 17; sekali/07, 11; 17 dipotong 2 dtk, asli di kartun/asli). Tahap 1-6 diserahkan.
+- Final: OUTPUT-REMOTION/SIAP POSTING/lupa-terimakasih-final.mp4 (60,07 dtk, -16,5 LUFS, puncak -4,0 dBFS, dekode bersih) dan -sampul.png. Caption di PROJECTS/terimakasih-tuhan-6f861e8d/final/CAPTION-DAN-SAMPUL.md.
+- Cuplikan bingkai saja; audio belum didengar, Romo belum menonton. Belum di-commit.
+
+## 2026-12-29 — Claude Code — Ramalan, tahap 1-2
+- ID ramalan-e2ddbbcd (MASUK/ramalan), 49,32 dtk. DIRECTED, Tokoh Hidup, 17 adegan. Variasi: kabut takut, video keluar dari ponsel, hati yang kembali.
+- Handoff gambar: Codex 7 latar + 18 PNG, Antigravity 8 SVG. Menunggu gambar; belum ada render. Audio belum didengar.
+
+## 2026-12-29 — Claude Code — Ramalan, draf th-r03
+- 18 PNG, 7 latar (Codex), 8 SVG (Antigravity). Baru: templat/tokoh-hidup/RamalKomik.tsx (awalan "r-": kabut takut, ponsel, awas, gigi, bola kristal, jejak, salib, hati, transisi), disambungkan di Episode.tsx. Susunan: PROJECTS/ramalan-e2ddbbcd/tokoh-hidup/buat-adegan.cjs.
+- Draf: OUTPUT-REMOTION/pratinjau/ramalan-th-r03.mp4 (56,8 dtk, -16,7 LUFS, puncak -3,7 dBFS, dekode bersih). Cuplikan bingkai saja; belum didengar dan ditonton utuh.
+- Menunggu 5 klip Flow (OUTPUT-REMOTION/flow-ramalan/: 02, 03, 09, 14, 17), lalu render ulang dan final.
+
+## 2026-12-29 — Claude Code — Ramalan, final th-r04
+- Lima klip Flow dipasang (kartun/sekali/02, 03, 09, 14, 17; asli di kartun/asli). 09 dipercepat; 17 hanya dahi ke dada (Flow membalik urutan bahu; salib cahaya kode menunjukkan urutan benar). Tahap 1-6 diserahkan.
+- Final: OUTPUT-REMOTION/SIAP POSTING/ramalan-final.mp4 dan ramalan-sampul.png. Caption di PROJECTS/ramalan-e2ddbbcd/final/CAPTION-DAN-SAMPUL.md.
+- Cuplikan bingkai saja; audio belum didengar, Romo belum menonton. Belum di-commit.
+
+## 2026-12-30 — Claude Code — Misa akhir tahun, tahap 1-2
+- ID misa-akhir-tahun-c15cfe56 (MASUK/misa akhir tahun), 40,52 dtk. DIRECTED, Tokoh Hidup, 17 adegan. Benang: kursi biru; transisi pintu kapel, kain songke, kalender, kembang api, piring.
+- Handoff gambar: Codex 7 latar + 17 PNG, Antigravity 9 SVG. Menunggu gambar; belum ada render. Audio belum didengar.
+
+## 2026-12-30 — Claude Code — Misa akhir tahun, render th-r02
+- 17 PNG, 7 latar (Codex), 9 SVG (Antigravity). Baru: templat/tokoh-hidup/MisaKomik.tsx (awalan "a-": lampu bintang, mata, ngengat dompet, kursi biru, kalender, kembang api, piring; transisi pintu kapel, kain songke, kursi, kalender, kembang api, piring). Disambungkan di Episode.tsx. Susunan: PROJECTS/misa-akhir-tahun-c15cfe56/tokoh-hidup/buat-adegan.cjs.
+- Final: OUTPUT-REMOTION/SIAP POSTING/misa-akhir-tahun-final.mp4 (48 dtk, dekode bersih, puncak -3,2 dBFS) dan -sampul.png. Cuplikan bingkai saja; audio belum didengar, gerak penuh belum ditonton.
+- Klip Flow opsional disiapkan di OUTPUT-REMOTION/flow-misa/ (01, 03, 07, 09, 17). Serah tahap 3-6 menunggu keputusan soal klip. Belum di-commit.
+
+## 2026-12-30 — Claude Code — Misa akhir tahun, final th-r04 (klip Flow)
+- Lima klip Flow dipasang (kartun/sekali/01, 03, 07, 09, 17; asli di kartun/asli). 03 dipotong 1 dtk awal, 17 dipakai 2,6 dtk awal. Adegan kaki diperbesar agar tepi potong keluar layar. Tahap 3-6 diserahkan.
+- Final diganti: OUTPUT-REMOTION/SIAP POSTING/misa-akhir-tahun-final.mp4 (48 dtk, -16,6 LUFS, puncak -3,2 dBFS, dekode bersih) dan -sampul.png.
+- Cuplikan bingkai saja; audio belum didengar, Romo belum menonton. Belum di-commit.

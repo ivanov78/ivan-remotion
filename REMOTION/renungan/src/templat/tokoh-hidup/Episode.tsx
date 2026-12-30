@@ -4,6 +4,9 @@ import { cssKomik, HiasanKomik, PeralihanKomik } from "./DomiKomik";
 import { cssPangkat, HiasanPangkat } from "./PangkatKomik";
 import { cssKolekte, HiasanKolekte } from "./KolekteKomik";
 import { cssNovena, HiasanNovena } from "./NovenaKomik";
+import { cssLupa, HiasanLupa, PeralihanLupa } from "./LupaKomik";
+import { cssRamal, HiasanRamal, PeralihanRamal } from "./RamalKomik";
+import { cssMisa, HiasanMisa, PeralihanMisa } from "./MisaKomik";
 import { cssGosip, HiasanGosip, PeralihanGosip } from "./GosipKomik";
 import { cssEmber, HiasanEmber, PeralihanEmber } from "./KepitingEmber";
 import { useEffect, useState } from "react";
@@ -347,6 +350,9 @@ const Peralihan = ({ jenis, lf, warnaLega, judul, idEp = "" }: { jenis: Transisi
   const DUR: Record<string, [number, number]> = { koran: [6, 15], pintu: [8, 17], bulu: [9, 15], cahaya: [7, 15], piring: [9, 17], taplak: [8, 15], tuang: [10, 18], pesan: [9, 15], beku: [10, 18], uap: [9, 17], angin: [9, 16], daun: [10, 19], tunas: [10, 18], film: [8, 15], glitch: [7, 13], buku: [10, 16], bola: [10, 17], kabut: [10, 18], riak: [9, 17], tabrak: [5, 12], lensa: [9, 14], geser: [8, 13], piksel: [8, 13], nada: [9, 15], polaroid: [10, 16], tembus: [6, 10], ketuk: [8, 14], aduk: [10, 16], jahit: [12, 15], label: [10, 14], rem: [9, 13], pecah: [8, 16], kintsugi: [12, 16], serutkayu: [10, 16], lampu: [9, 16], mobil: [8, 14], cat: [9, 15], kursigeser: [8, 14], senja: [9, 16], bantal: [8, 14], bintang: [9, 16], turun: [10, 16] };
   const TUT = DUR[jenis]?.[0] ?? TUTUP;
   const BUK = DUR[jenis]?.[1] ?? BUKA;
+  if (jenis.startsWith("a-")) return <PeralihanMisa jenis={jenis} lf={lf} />;
+  if (jenis.startsWith("r-")) return <PeralihanRamal jenis={jenis} lf={lf} />;
+  if (jenis.startsWith("t-")) return <PeralihanLupa jenis={jenis} lf={lf} />;
   if (jenis.startsWith("o-")) return <PeralihanGosip jenis={jenis} lf={lf} />;
   if (jenis.startsWith("j-")) return <PeralihanKomik jenis={jenis} lf={lf} />;
   if (jenis.startsWith("e-")) return <PeralihanEmber jenis={jenis} lf={lf} />;
@@ -2543,7 +2549,7 @@ const SvgBenda = ({ b, i, frame, durF, ix }: { b: Benda; i: number; frame: numbe
         transform: `scale(${masuk * zoom}) rotate(${goyang + (b.rot ?? 0) + gosokR}deg)`,
         filter: b.buram ? `blur(${b.buram}px)` : "drop-shadow(0 12px 16px rgba(30,20,20,0.18))",
       }}
-      dangerouslySetInnerHTML={{ __html: `<style>${kidal("svg")}{width:100%;height:100%;display:block}${cssBenda(n, k, t, durF / FPS, tulisP, (b as { mode?: string }).mode)}${cssPulang(n, k, t, durF / FPS, (b as { mode?: string }).mode)}${cssPisang(n, k, t, durF / FPS, (b as { mode?: string }).mode, (b as { mulai?: number }).mulai)}${cssDapur(n, k, t, durF / FPS, (b as { mode?: string }).mode)}${cssHidup(n, k, t, durF / FPS, (b as { mode?: string }).mode)}${cssEmber(n, k, t, (b as { mode?: string }).mode)}${cssKomik(n, k, t, (b as { mode?: string }).mode)}${cssPangkat(n, k, t, (b as { mode?: string }).mode)}${cssKolekte(n, k, t, (b as { mode?: string }).mode)}${cssNovena(n, k, t, (b as { mode?: string }).mode)}${cssGosip(n, k, t, (b as { mode?: string }).mode)}</style>` + b.svg.replace(/id="(tulisan|retak|retak2|emas|emas2|batang|jalur|kabel|jejak|alir1|alir2|benang|lingkar|uap1|uap2|pusaran|jahitan|pita|istana|takhta|akar)"/g, 'id="$1" pathLength="100"') }}
+      dangerouslySetInnerHTML={{ __html: `<style>${kidal("svg")}{width:100%;height:100%;display:block}${cssBenda(n, k, t, durF / FPS, tulisP, (b as { mode?: string }).mode)}${cssPulang(n, k, t, durF / FPS, (b as { mode?: string }).mode)}${cssPisang(n, k, t, durF / FPS, (b as { mode?: string }).mode, (b as { mulai?: number }).mulai)}${cssDapur(n, k, t, durF / FPS, (b as { mode?: string }).mode)}${cssHidup(n, k, t, durF / FPS, (b as { mode?: string }).mode)}${cssEmber(n, k, t, (b as { mode?: string }).mode)}${cssKomik(n, k, t, (b as { mode?: string }).mode)}${cssPangkat(n, k, t, (b as { mode?: string }).mode)}${cssKolekte(n, k, t, (b as { mode?: string }).mode)}${cssNovena(n, k, t, (b as { mode?: string }).mode)}${cssLupa(n, k, t, (b as { mode?: string }).mode)}${cssRamal(n, k, t, (b as { mode?: string }).mode)}${cssGosip(n, k, t, (b as { mode?: string }).mode)}${cssMisa(n, k, t, (b as { mode?: string }).mode)}</style>` + b.svg.replace(/id="(tulisan|retak|retak2|emas|emas2|batang|jalur|kabel|jejak|alir1|alir2|benang|lingkar|uap1|uap2|pusaran|jahitan|pita|istana|takhta|akar|garis1|garis2)"/g, 'id="$1" pathLength="100"') }}
     />
     </>
   );
@@ -2766,7 +2772,7 @@ const Shot = ({ a, d, ix, keluarTembus }: { a: Adegan; d: Data; ix: number; kelu
       {a.efek?.includes("bulu") ? <BuluJatuh frame={frame} /> : null}
       {a.gelap ? <AbsoluteFill style={{ background: "#03040A", opacity: a.gelap * Math.min(1, frame / Math.max(1, durF * 0.8)) }} /> : null}
       {a.hujan ? <Hujan frame={frame} kuat={a.hujan} /> : null}
-      {a.hiasan?.map((h) => (h.startsWith("o-") ? <HiasanGosip key={h} jenis={h} frame={frame} ms={ms} kata={a.potong.flatMap((p) => p.kata)} /> : h.startsWith("n-") ? <HiasanNovena key={h} jenis={h} frame={frame} /> : h.startsWith("q-") ? <HiasanKolekte key={h} jenis={h} frame={frame} /> : h.startsWith("m-") ? <HiasanPangkat key={h} jenis={h} frame={frame} /> : h.startsWith("j-") ? <HiasanKomik key={h} jenis={h} frame={frame} /> : h.startsWith("e-") ? <HiasanEmber key={h} jenis={h} frame={frame} /> : h.startsWith("h-") ? <HiasanHidup key={h} jenis={h} frame={frame} ms={ms} id={d.id} benda={a.benda} kata={a.potong.flatMap((p) => p.kata)} /> : h.startsWith("d-") ? <HiasanDapur key={h} jenis={h} frame={frame} ms={ms} kata={a.potong.flatMap((p) => p.kata)} /> : h.startsWith("k-") ? <HiasanPisang key={h} jenis={h} frame={frame} ms={ms} kata={a.potong.flatMap((p) => p.kata)} /> : <Hiasan key={h} jenis={h} frame={frame} durF={durF} />))}
+      {a.hiasan?.map((h) => (h.startsWith("a-") ? <HiasanMisa key={h} jenis={h} frame={frame} ms={ms} potong={a.potong} /> : h.startsWith("r-") ? <HiasanRamal key={h} jenis={h} frame={frame} ms={ms} potong={a.potong} /> : h.startsWith("t-") ? <HiasanLupa key={h} jenis={h} frame={frame} ms={ms} potong={a.potong} /> : h.startsWith("o-") ? <HiasanGosip key={h} jenis={h} frame={frame} ms={ms} kata={a.potong.flatMap((p) => p.kata)} /> : h.startsWith("n-") ? <HiasanNovena key={h} jenis={h} frame={frame} /> : h.startsWith("q-") ? <HiasanKolekte key={h} jenis={h} frame={frame} /> : h.startsWith("m-") ? <HiasanPangkat key={h} jenis={h} frame={frame} /> : h.startsWith("j-") ? <HiasanKomik key={h} jenis={h} frame={frame} /> : h.startsWith("e-") ? <HiasanEmber key={h} jenis={h} frame={frame} /> : h.startsWith("h-") ? <HiasanHidup key={h} jenis={h} frame={frame} ms={ms} id={d.id} benda={a.benda} kata={a.potong.flatMap((p) => p.kata)} /> : h.startsWith("d-") ? <HiasanDapur key={h} jenis={h} frame={frame} ms={ms} kata={a.potong.flatMap((p) => p.kata)} /> : h.startsWith("k-") ? <HiasanPisang key={h} jenis={h} frame={frame} ms={ms} kata={a.potong.flatMap((p) => p.kata)} /> : <Hiasan key={h} jenis={h} frame={frame} durF={durF} />))}
       {a.latar && !a.hiasan?.includes("m-terang") ? <Tirai /> : null}
       {a.berita ? <Berita frame={frame} /> : null}
       </AbsoluteFill>
