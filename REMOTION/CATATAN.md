@@ -1049,3 +1049,30 @@ Episode `santo-yosef-e07a24d5` (80,1 d, 9:16, Tokoh Hidup). Konsep A "Tangan Yos
 - Lima klip Flow dipasang (kartun/sekali/01, 03, 07, 09, 17; asli di kartun/asli). 03 dipotong 1 dtk awal, 17 dipakai 2,6 dtk awal. Adegan kaki diperbesar agar tepi potong keluar layar. Tahap 3-6 diserahkan.
 - Final diganti: OUTPUT-REMOTION/SIAP POSTING/misa-akhir-tahun-final.mp4 (48 dtk, -16,6 LUFS, puncak -3,2 dBFS, dekode bersih) dan -sampul.png.
 - Cuplikan bingkai saja; audio belum didengar, Romo belum menonton. Belum di-commit.
+
+## 2026-12-30 • soal-pamer-ee8baa91 • tahap 1, 1B, 2
+- Claude Code. Konsep A "Dari Layar ke Ladang" (dipilih Romo); storyboard 18 adegan; handoff/GAMBAR-CODEX-ANTIGRAVITY.md (16 PNG, 7 latar, 9 SVG). Belum ada gambar atau render; audio belum didengar.
+
+## 2026-12-30 • soal-pamer-ee8baa91 • draf th-r02
+- Claude Code. PanenKomik.tsx (awalan b-) baru dan disambungkan di Episode.tsx; 18 adegan; SFX buatan Romo (tepuk, cangkul, daun, tawa). Draf out/soal-pamer-ee8baa91/tokoh-hidup-th-r02.mp4, 60,8 s, -16,6 LUFS, decode bersih. Belum: klip Flow (OUTPUT-REMOTION/flow-pamer), tahap 3-6, dengar audio. Posisi tunas sesudah r02 diubah, belum dirender.
+
+## 2026-12-30 • soal-pamer-ee8baa91 • final th-r03
+- Claude Code. Tanpa klip Flow (Romo); gerak tokoh lewat jalur di buat-adegan.cjs. Final OUTPUT-REMOTION/SIAP POSTING/panen-bersama-final.mp4 (60,8 s, -16,6 LUFS, decode bersih), tahap 3-6 diserahkan. Audio tidak didengar pembuat; Romo belum memberi penilaian. Belum di-commit.
+
+## 2026-12-30 • jangkauan-kasih-kita-60e1a057 • tahap 1, 1B, 2
+- Claude Code. Konsep "Jendela Sebelah", teks Komik Songke (disetujui), storyboard 16 adegan; handoff/GAMBAR-CODEX-ANTIGRAVITY.md (16 PNG, 6 latar, 8 SVG). Belum ada gambar atau render; audio belum didengar.
+
+## 2026-12-30 • jangkauan-kasih • gambar masuk, bahan Flow
+- Claude Code. 16 PNG, 6 latar, 8 SVG diterima; lima gambar hijau dan prompt-flow.txt di OUTPUT-REMOTION/flow-jangkauan. Menunggu klip Flow Romo sebelum perakitan.
+
+## 2026-12-30 • jangkauan-kasih-kita-60e1a057 • final th-r03
+- Claude Code. JendelaKomik.tsx (awalan s-) baru; 16 adegan, 5 klip Flow. Final OUTPUT-REMOTION/SIAP POSTING/jangkauan-kasih-final.mp4 dan sampul, tahap 3-6 diserahkan. Audio tidak didengar; Romo belum menonton. Belum di-commit (juga episode pamer).
+
+## 2026-12-31 — Claude Code — Iklan earbuds (iklan-c8b079c6)
+- Uji gambar Qwen untuk Jangkauan Kasih dibatalkan Romo.
+- Tahap 1 selesai; foto produk biru dipotong dari foto asli (assets/produk). Menawarkan 3 gaya (consultation/konsep.json).
+- Belum: pilihan gaya, storyboard, gambar, rakit.
+- Romo memilih gabungan A+B. Tahap 2 selesai: 15 adegan, handoff gambar (Codex: cari foto asli + 14 PNG + 4 latar; Antigravity: 5 SVG). Menunggu hasil.
+- Tahap 3-6 selesai: final th-r02 (51,4 dtk, -16,6 LUFS) di OUTPUT-REMOTION/SIAP POSTING/dengar-dulu-iklan-earbuds-final.mp4. Kode baru DengarKomik.tsx. Folder foto-produk dari Codex kosong. Belum di-commit.
+- th-r03: pemanggil di pintu diganti bapak (suara pemanggil laki-laki; prompt awal Claude yang salah). Bahan Flow hijau di OUTPUT-REMOTION/flow-earbuds, menunggu klip.
+- th-r05: 4 klip Flow terpasang (05, 07, 13, 14), video final dan sampul di SIAP POSTING diperbarui. Belum di-commit.
